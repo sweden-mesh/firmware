@@ -502,6 +502,16 @@ globalThis.FAQ = {
      "a": "Not from lou. A mesh-only board is updated by USB, or on nRF52 by Bluetooth with the DFU package and the nRF Connect or nRF DFU app, as stock MeshCore. There is no update over the mesh."
     },
     {
+     "id": "ot-4a",
+     "q": "Why can nodes not be updated over the mesh?",
+     "a": "It takes too long and costs too much airtime. We measured the difference between two of our releases (lou-20 and lou-21rc): even as the smallest possible patch an update is 47 kB for a RAK4631, 99 kB for a Heltec V3 without Wi-Fi and 135 kB for a Heltec V3 Observer. That is 270 to 770 packets of 1.7 seconds each, 8 to 22 minutes of airtime to a single neighbour. At 1 % of airtime, which is what a node can reasonably use, it takes 13 to 37 hours per neighbour and hop, and every node in range hears it."
+    },
+    {
+     "id": "ot-4b",
+     "q": "How big is a whole firmware file compared with an update?",
+     "a": "A whole file is 0.5 to 1.75 MB. Compressed it is still 0.3 to 1 MB, that is 50 to 170 minutes of airtime per neighbour. That is why nodes without Wi-Fi are updated over USB or, on nRF52, over Bluetooth."
+    },
+    {
      "id": "ot-5",
      "q": "Can I try a test version on one node? <span class=\"tag\">lou-21</span>",
      "a": "Yes: <code>ota branch beta</code>, then <code>ota update</code>; <code>ota branch prod</code> puts the node back on the normal releases. A pre-release is never offered to nodes on the normal channel."
@@ -1082,6 +1092,16 @@ globalThis.FAQ = {
      "id": "ot-4",
      "q": "Kan noder utan wifi uppdateras trådlöst?",
      "a": "Inte från lou. Ett kort utan wifi uppdateras via USB, eller på nRF52 via Bluetooth med DFU-paketet och appen nRF Connect eller nRF DFU, som vanlig MeshCore. Det finns ingen uppdatering över meshet."
+    },
+    {
+     "id": "ot-4a",
+     "q": "Varför går det inte att uppdatera noder över meshet?",
+     "a": "För att det tar för lång tid och för mycket sändningstid. Vi mätte skillnaden mellan två av våra versioner (lou-20 och lou-21rc): även som minsta möjliga ändringspaket är en uppdatering 47 kB för en RAK4631, 99 kB för en Heltec V3 utan wifi och 135 kB för en Heltec V3 Observer. Det blir 270 till 770 paket på 1,7 sekunder vardera, 8 till 22 minuter sändningstid till en enda granne. Med 1 % av sändningstiden, vilket är vad en nod rimligen får använda, tar det 13 till 37 timmar per granne och hopp, och alla noder i närheten hör det."
+    },
+    {
+     "id": "ot-4b",
+     "q": "Hur stor är en hel firmwarefil jämfört med en uppdatering?",
+     "a": "En hel fil är 0,5 till 1,75 MB. Komprimerad är den fortfarande 0,3 till 1 MB, alltså 50 till 170 minuter sändningstid per granne. Därför uppdateras noder utan wifi via USB eller, på nRF52, via Bluetooth."
     },
     {
      "id": "ot-5",
