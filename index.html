@@ -38,6 +38,8 @@ code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
 header.hero{background:var(--hero);color:#fff;padding:44px 0 56px}
 .hero .top{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:0 0 10px}
 .langs{display:flex;gap:4px;font-size:.88rem}
+.hero .faqlink{color:#fff;font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:6px 8px;border-radius:6px;margin-right:auto}
+.hero .faqlink:hover{background:rgb(255 255 255/.08)}
 .langs a{color:#fff;opacity:.78;text-decoration:none;padding:6px 8px;border-radius:6px}
 .langs a:hover{opacity:1;background:rgb(255 255 255/.08)}
 .langs a[aria-current]{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:4px}
@@ -153,6 +155,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
 <header class="hero">
   <div class="wrap">
     <div class="top">
+      <a class="faqlink" href="faq.html" data-i18n="nav.faq"></a>
       <nav class="langs" id="langs" data-i18n-label="lang.label">
         <a href="?lang=sv" hreflang="sv" lang="sv" data-lang="sv">Svenska</a>
         <a href="?lang=en" hreflang="en" lang="en" data-lang="en">English</a>
@@ -330,7 +333,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=7"></script>
+<script src="strings.js?v=8"></script>
 <script src="releases.js?v=6"></script>
 
 <script>
@@ -370,6 +373,7 @@ function applyStrings(){
   // The example version is the newest release, once the list is read (v1.18.0-lou-20 until then).
   const newest = index && offered(index.releases)[0];
   document.querySelector('[data-i18n="hero.p2"]').innerHTML = t('hero.p2', {tag: newest ? newest.tag : 'v1.18.0-lou-20'});
+  document.querySelector('.faqlink').href = 'faq.html?lang=' + lang;
   for (const e of document.querySelectorAll('[data-i18n-ph]')) e.placeholder = t(e.dataset.i18nPh);
   for (const e of document.querySelectorAll('[data-i18n-label]')) e.setAttribute('aria-label', t(e.dataset.i18nLabel));
   for (const a of document.querySelectorAll('#langs a')){

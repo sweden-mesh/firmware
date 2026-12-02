@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanliga frågor om lou-firmware</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 22l7-12 7 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Frågor och svar om lou-firmware för MeshCore: Observer, strömsparläge, companion, autosvar, fjärrstyrning och uppdateringar.">
+<link rel="alternate" hreflang="sv" href="https://sweden-mesh.github.io/firmware/faq.html?lang=sv">
+<link rel="alternate" hreflang="en" href="https://sweden-mesh.github.io/firmware/faq.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://sweden-mesh.github.io/firmware/faq.html">
+<style>
+:root{
+  --bg:#f6f8f7;--surface:#fff;--fg:#14201c;--muted:#5b6b66;--line:#dfe6e3;
+  --accent:#0f766e;--accent-fg:#fff;--accent-soft:#e3f3f1;--accent-line:#9fd8d1;
+  --shadow:0 1px 2px rgb(16 32 28/.06),0 4px 16px rgb(16 32 28/.06);
+  --hero:linear-gradient(135deg,#0f766e 0%,#115e59 55%,#134e4a 100%);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1311;--surface:#131c19;--fg:#e4ecea;--muted:#93a6a0;--line:#24322e;
+  --accent:#2dd4bf;--accent-fg:#06221e;--accent-soft:#0f2a26;--accent-line:#1f5d55;
+  --shadow:0 1px 2px rgb(0 0 0/.3),0 4px 16px rgb(0 0 0/.25);
+  --hero:linear-gradient(135deg,#0d3d38 0%,#0b2f2b 60%,#0a2522 100%);
+}}
+:root[data-theme="dark"]{
+  --bg:#0c1311;--surface:#131c19;--fg:#e4ecea;--muted:#93a6a0;--line:#24322e;
+  --accent:#2dd4bf;--accent-fg:#06221e;--accent-soft:#0f2a26;--accent-line:#1f5d55;
+  --shadow:0 1px 2px rgb(0 0 0/.3),0 4px 16px rgb(0 0 0/.25);
+  --hero:linear-gradient(135deg,#0d3d38 0%,#0b2f2b 60%,#0a2522 100%);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--accent-soft);padding:1px 5px;border-radius:5px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--hero);color:#fff;padding:32px 0 44px}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.hero .top a.back{color:#fff;opacity:.85;font-size:.9rem;text-decoration:none}
+.hero .top a.back:hover{opacity:1;text-decoration:underline}
+.langs{display:flex;gap:4px;font-size:.88rem}
+.langs a{color:#fff;opacity:.78;text-decoration:none;padding:6px 8px;border-radius:6px}
+.langs a:hover{opacity:1;background:rgb(255 255 255/.08)}
+.langs a[aria-current]{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.hero h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.hero p{max-width:680px;margin:0;opacity:.92}
+.hero p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+main{margin-top:-24px;padding-bottom:40px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px 20px 12px;margin-bottom:22px}
+.group h2{font-size:1.15rem;margin:14px 0 6px;letter-spacing:-.01em}
+details.qa{border-top:1px solid var(--line)}
+details.qa:first-of-type{border-top:0}
+details.qa summary{cursor:pointer;list-style:none;padding:12px 28px 12px 0;font-weight:600;position:relative}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"+";position:absolute;right:4px;top:10px;font-weight:400;font-size:1.2rem;color:var(--muted)}
+details.qa[open] summary::after{content:"−"}
+details.qa summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+details.qa .a{padding:0 0 14px;color:var(--fg)}
+details.qa .a p{margin:0 0 8px}
+.tag{font:600 .72rem ui-monospace,Menlo,Consolas,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="back" id="back" href="./" data-i18n="faq.back"></a>
+      <nav class="langs" id="langs" data-i18n-label="lang.label">
+        <a href="?lang=sv" hreflang="sv" lang="sv" data-lang="sv">Svenska</a>
+        <a href="?lang=en" hreflang="en" lang="en" data-lang="en">English</a>
+      </nav>
+    </div>
+    <h1 data-i18n="faq.h1"></h1>
+    <p data-i18n="faq.intro"></p>
+  </div>
+</header>
+<main class="wrap" id="faq"></main>
+<footer><div class="wrap" data-i18n="faq.footer"></div></footer>
+
+<script src="strings.js?v=8"></script>
+<script src="faq.js?v=1"></script>
+<script>
+// The language as on the picker: ?lang= in the address, else the visitor's last choice, else the browser's.
+const LANGS = ['sv', 'en'];
+function savedLang(){ try { return localStorage.getItem('lang'); } catch { return null; } }
+function saveLang(l){ try { localStorage.setItem('lang', l); } catch {} }
+let lang = [new URLSearchParams(location.search).get('lang'), savedLang(),
+            /^sv\b/i.test(navigator.language || '') ? 'sv' : 'en'].find(l => LANGS.includes(l));
+const t = key => translate(lang, key);
+
+// One section per group; each question a <details> whose answer folds out. The id is the
+// item's own, so a link such as faq.html#observer opens that answer.
+function render(){
+  document.documentElement.lang = lang;
+  document.title = t('faq.title');
+  document.querySelector('meta[name="description"]').content = t('faq.description');
+  for (const e of document.querySelectorAll('[data-i18n]')) e.innerHTML = t(e.dataset.i18n);
+  for (const e of document.querySelectorAll('[data-i18n-label]')) e.setAttribute('aria-label', t(e.dataset.i18nLabel));
+  for (const a of document.querySelectorAll('#langs a')){
+    if (a.dataset.lang === lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  }
+  document.getElementById('back').href = './?lang=' + lang;
+  const open = new Set([...document.querySelectorAll('details.qa[open]')].map(d => d.id));
+  const main = document.getElementById('faq');
+  main.innerHTML = '';
+  for (const g of FAQ[lang]){
+    const sec = document.createElement('section');
+    sec.className = 'group';
+    sec.innerHTML = `<h2>${g.h}</h2>`;
+    for (const q of g.items){
+      const d = document.createElement('details');
+      d.className = 'qa';
+      d.id = q.id;
+      d.innerHTML = `<summary>${q.q}</summary><div class="a">${q.a}</div>`;
+      if (open.has(q.id) || location.hash === '#' + q.id) d.open = true;
+      sec.appendChild(d);
+    }
+    main.appendChild(sec);
+  }
+}
+
+function setLang(l){
+  lang = l;
+  saveLang(l);
+  const u = new URL(location.href);
+  u.searchParams.set('lang', l);
+  history.replaceState(null, '', u);
+  render();
+}
+for (const a of document.querySelectorAll('#langs a')){
+  a.addEventListener('click', e => { e.preventDefault(); setLang(a.dataset.lang); });
+}
+render();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>
