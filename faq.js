@@ -17,19 +17,24 @@ globalThis.FAQ = {
      "a": "Probably not. Start with the standard firmware from the official MeshCore flasher. If you only want the node to report to MQTT, take agessaman's Observer firmware. lou is for those who want auto-reply on the county's test channel or remote control, with or without the Observer's MQTT reporting."
     },
     {
+     "id": "gs-3a",
+     "q": "Do I need a special companion firmware for lou repeaters?",
+     "a": "No. Your usual companion works with lou repeaters exactly as with any other MeshCore repeater, whether it runs the official MeshCore firmware or another one. Everything lou adds happens in the repeater, and the app sees an ordinary repeater."
+    },
+    {
      "id": "gs-3",
-     "q": "Do I need a separate companion firmware?",
-     "a": "Yes. lou builds repeater images only: no companion and no room-server images today. The radio you pair with the app keeps a companion firmware, for example from the official MeshCore flasher. Companion images are planned to come with auto-scope (lou-22)."
+     "q": "Is there lou firmware for companions?",
+     "a": "Not today. lou builds files for repeaters only, none for companion, room server or sensor. Keep the companion firmware you have, for example from the official MeshCore flasher. lou companion files are planned to come with auto-scope in lou-22, and they will be optional too."
     },
     {
      "id": "gs-4",
      "q": "Does my phone app work with lou repeaters?",
-     "a": "Yes. A lou repeater is a MeshCore repeater, so the app logs in to it and administers it as any other. For auto-reply you only add a hashtag channel such as <code>#test-se-jkp</code> and send <code>test</code>: the key comes from the channel name, so nothing has to be shared."
+     "a": "Yes. A lou repeater is a MeshCore repeater, so the app logs in to it and administers it as any other. For auto-reply you only add a hashtag channel such as <code>#test-se-jkp</code> and send <code>test</code>: the channel's encryption key is derived from its name, so no password has to be shared."
     },
     {
      "id": "gs-5",
      "q": "Is everything switched on after flashing?",
-     "a": "No. Each feature is off until the owner turns it on: <code>set autoreply on</code> for auto-reply, and a command key plus <code>set cmd on</code> for remote control. A file that holds both keeps the one you did not choose off."
+     "a": "No. Each feature is off until the owner turns it on: <code>set autoreply on</code> for auto-reply, and a command key (see Remote control) plus <code>set cmd on</code> for remote control. A file that holds both keeps the one you did not choose off."
     },
     {
      "id": "gs-6",
@@ -54,12 +59,12 @@ globalThis.FAQ = {
     {
      "id": "hw-2",
      "q": "Which image is right for my board?",
-     "a": "Let the picker choose: node type, features, update or new install, and your hardware give one file. A board with Wi-Fi can take the Observer image; any supported board can take a mesh-only image."
+     "a": "Let the picker choose: node type, features, update or new install, and your hardware give one file. A board with Wi-Fi can become an Observer node, and any supported board can become a node without Wi-Fi."
     },
     {
      "id": "hw-3",
-     "q": "What is the difference between an Observer image and a mesh-only (core) image?",
-     "a": "An Observer image is for 33 ESP32 boards: it has Wi-Fi, reports to MQTT and updates itself over Wi-Fi. A core image is stock MeshCore plus our features, for 93 boards (ESP32, nRF52, RP2040, STM32): no Wi-Fi and no MQTT, and it is updated by USB or Bluetooth."
+     "q": "What is the difference between an Observer node and a node without Wi-Fi (core)?",
+     "a": "An Observer node has Wi-Fi, reports to MQTT and updates itself over Wi-Fi. The Observer file exists for 33 ESP32 boards. A node without Wi-Fi runs a core file: plain MeshCore with our features, for 93 boards (ESP32, nRF52, RP2040, STM32). It has neither Wi-Fi nor MQTT and is updated over USB or Bluetooth."
     },
     {
      "id": "hw-4",
@@ -68,7 +73,7 @@ globalThis.FAQ = {
     },
     {
      "id": "hw-5",
-     "q": "My board has Wi-Fi, but I do not want Wi-Fi on a solar site. Can I use a mesh-only image?",
+     "q": "My board has Wi-Fi, but I do not want Wi-Fi on a solar site. Can I use a file without Wi-Fi?",
      "a": "Yes. The core images include ESP32 boards built as plain repeaters, without Wi-Fi or MQTT. Remote control then works over the mesh only, and RX power saving is available."
     },
     {
@@ -109,7 +114,7 @@ globalThis.FAQ = {
     {
      "id": "mc-4",
      "q": "How do I see the node's neighbours?",
-     "a": "<code>neighbors</code> lists the most recent ones (8 at most), <code>discover.neighbors</code> asks for zero-hop neighbours, and <code>neighbor.remove &lt;key prefix&gt;</code> removes one."
+     "a": "<code>neighbors</code> lists the most recent ones (8 at most), <code>discover.neighbors</code> asks for zero-hop neighbours, and <code>neighbor.remove &lt;start of the node's public key&gt;</code> removes one."
     },
     {
      "id": "mc-5",
@@ -134,12 +139,12 @@ globalThis.FAQ = {
     {
      "id": "mc-9",
      "q": "Does it read sensors and battery?",
-     "a": "Yes, where the board has them: <code>sensor list</code> and <code>sensor get &lt;key&gt;</code> on the console, and GPS commands on boards built with GPS. Over remote control, <code>get sensors</code> returns battery, MCU temperature and sensor values on one line, without the position."
+     "a": "Yes, where the board has them: <code>sensor list</code> and <code>sensor get &lt;name&gt;</code> on the console, and GPS commands on boards built with GPS. Over remote control, <code>get sensors</code> returns battery, MCU temperature and sensor values on one line, without the position."
     },
     {
      "id": "mc-10",
      "q": "Can the node listen without repeating?",
-     "a": "Yes: <code>set repeat off</code>. It cannot be sent over remote control, so a leaked key cannot silence a region."
+     "a": "Yes: <code>set repeat off</code>. It cannot be sent over remote control, so a leaked command key cannot silence a region."
     },
     {
      "id": "mc-11",
@@ -149,7 +154,7 @@ globalThis.FAQ = {
     {
      "id": "mc-12",
      "q": "What about bridges?",
-     "a": "MeshCore's bridge setting <code>bridge.enabled</code> is there. In an Observer image the bridge is the MQTT uplink, chosen per direction with <code>mqtt.rx</code> and <code>mqtt.tx</code>."
+     "a": "MeshCore's bridge setting <code>bridge.enabled</code> is there. On an Observer node the bridge is the MQTT uplink, chosen per direction with <code>mqtt.rx</code> and <code>mqtt.tx</code>."
     }
    ]
   },
@@ -159,7 +164,7 @@ globalThis.FAQ = {
     {
      "id": "ob-1",
      "q": "Can I run it as an observer?",
-     "a": "Yes, with an Observer image on a board with Wi-Fi. Set <code>set wifi.ssid &lt;name&gt;</code>, <code>set wifi.pwd &lt;password&gt;</code>, <code>set mqtt.iata &lt;IATA&gt;</code> and <code>set mqtt1.preset meshat.se</code>, then <code>reboot</code>. The node then sends what it hears to the Swedish map."
+     "a": "Yes. A board with Wi-Fi becomes an Observer node with the Observer file. Set <code>set wifi.ssid &lt;name&gt;</code>, <code>set wifi.pwd &lt;password&gt;</code>, <code>set mqtt.iata &lt;IATA&gt;</code> and <code>set mqtt1.preset meshat.se</code>, then <code>reboot</code>. The node then sends what it hears to the Swedish map."
     },
     {
      "id": "ob-2",
@@ -174,7 +179,7 @@ globalThis.FAQ = {
     {
      "id": "ob-4",
      "q": "What does the Observer send?",
-     "a": "Status, the packets it hears with RF data, and on boards built for it a list of zero-hop neighbours, under <code>meshcore/&lt;IATA&gt;/&lt;public key&gt;/</code>. Raw packets are off by default (<code>set mqtt.raw on</code>)."
+     "a": "Status, the packets it hears with RF data, and on boards built for it a list of zero-hop neighbours, under <code>meshcore/&lt;IATA&gt;/&lt;the node's public key&gt;/</code>. Raw packets are off by default (<code>set mqtt.raw on</code>)."
     },
     {
      "id": "ob-5",
@@ -219,7 +224,7 @@ globalThis.FAQ = {
     {
      "id": "ps-1",
      "q": "Does it have a power-saving mode?",
-     "a": "Two. MeshCore's own <code>powersaving on</code> lets the processor sleep between events. The images without Wi-Fi also have RX power saving from IoTThinks' PowerSaving 18 (EasySkyMesh), which lets the radio sleep between short listening windows: <code>set radio.rxps balanced</code>. Both are off by default, and both are needed for the full saving."
+     "a": "Two. MeshCore's own <code>powersaving on</code> lets the processor sleep between events. Nodes without Wi-Fi also have RX power saving from IoTThinks' PowerSaving 18 (EasySkyMesh), which lets the radio sleep between short listening windows: <code>set radio.rxps balanced</code>. Both are off by default, and both are needed for the full saving."
     },
     {
      "id": "ps-2",
@@ -229,7 +234,7 @@ globalThis.FAQ = {
     {
      "id": "ps-3",
      "q": "Which boards and radios have it?",
-     "a": "Mesh-only images with an SX1262 or LR1110 radio. Other radios answer <code>supported=no</code> and keep listening all the time. Observer images do not have it, because Wi-Fi draws far more than the radio, and nor do the STM32 images (RAK3172, Wio-E5)."
+     "a": "Nodes without Wi-Fi with an SX1262 or LR1110 radio. Other radios answer <code>supported=no</code> and keep listening all the time. Observer nodes do not have it, because Wi-Fi draws far more than the radio, and nor do the STM32 boards (RAK3172, Wio-E5)."
     },
     {
      "id": "ps-4",
@@ -289,12 +294,12 @@ globalThis.FAQ = {
     {
      "id": "ar-6",
      "q": "Does it still answer on the old <code>#test-&lt;iata&gt;</code> channel?",
-     "a": "On an Observer image, yes, while <code>autoreply.legacy</code> is on (the default); <code>set autoreply.legacy off</code> ends it. A mesh-only image has no IATA code and answers only on the region's channel."
+     "a": "On an Observer node, yes, while <code>autoreply.legacy</code> is on (the default); <code>set autoreply.legacy off</code> ends it. A node without Wi-Fi has no IATA code and answers only on the region's channel."
     },
     {
      "id": "ar-7",
-     "q": "Can I get a reply only I see?",
-     "a": "Yes, with a mode letter: <code>test P &lt;your 64-hex key&gt;</code> answers with a private message, <code>test D &lt;key&gt;</code> sends it back along the request's own path, and <code>test S</code> asks for no reply. A bare <code>test</code> is always answered on the channel. You must have the repeater as a contact to read a private reply."
+     "q": "Can I get a reply only I can see?",
+     "a": "Yes. Type <code>test P</code> followed by your own public key, the 64-character code that identifies your companion in the app. The repeater then replies with a private message to you. <code>test D &lt;your public key&gt;</code> sends the reply back down the request's own path, and <code>test S</code> asks for no reply. A plain <code>test</code> is always answered in the channel. To read the private reply you need the repeater as a contact."
     }
    ]
   },
@@ -304,12 +309,17 @@ globalThis.FAQ = {
     {
      "id": "rc-1",
      "q": "What is remote control?",
-     "a": "The owner sends console commands signed with a key only the owner has, using mccontrol. An Observer node takes them over MQTT; a node without Wi-Fi takes them over the mesh, from your companion radio or through an Observer node. The node runs a command only if the signature is valid."
+     "a": "The owner sends console commands signed with the owner's private command key, using mccontrol. An Observer node takes them over MQTT; a node without Wi-Fi takes them over the mesh, from your companion radio or through an Observer node. The node runs a command only if the signature is valid."
     },
     {
      "id": "rc-2",
      "q": "How do I set it up?",
      "a": "Make a key pair, in the picker (\"Generate new\") or with <code>mccontrol keygen</code>, and keep the private half yourself. On the node's console: <code>set cmd.pubkey &lt;64 hex, the public half&gt;</code> and <code>set cmd on</code>. An Observer node then needs a <code>reboot</code>; a mesh-only node does not."
+    },
+    {
+     "id": "rc-2a",
+     "q": "What is the command key, and is it the node's key?",
+     "a": "No. The command key is a key pair of its own, used only for remote control. It is not the node's identity (the node's public and private key) and not your companion's key. The public half is not secret: you put it on the node with <code>set cmd.pubkey</code>, and the same public key can be on all your nodes, Observer nodes and nodes without Wi-Fi alike. The private half stays with you and is used only in mccontrol, which signs the commands with it. It never leaves your computer or browser."
     },
     {
      "id": "rc-3",
@@ -319,22 +329,22 @@ globalThis.FAQ = {
     {
      "id": "rc-4",
      "q": "Can the broker or other users read or fake my commands?",
-     "a": "No. Commands and results are sealed between your key and the node, and a command runs only with a valid signature. The broker still sees which node a message is for, when it was sent and its padded length."
+     "a": "No. Commands and results are sealed between your command key and the node, and a command runs only with a valid signature. The broker still sees which node a message is for, when it was sent and its padded length."
     },
     {
      "id": "rc-5",
-     "q": "What if I lose my key?",
-     "a": "Then you can no longer control the node remotely; only a new key set over a cable helps. While you still have the old key, <code>rekey &lt;new public key&gt;</code> replaces it remotely, and the new key takes over when it first signs a command."
+     "q": "What if I lose my private command key?",
+     "a": "Then you can no longer control the node remotely; only a new command key set over a cable helps. While you still have the old command key, <code>rekey &lt;new public command key&gt;</code> replaces it remotely, and the new key takes over when it first signs a command."
     },
     {
      "id": "rc-6",
-     "q": "My node is on a mast. Can I give it a key without a cable?",
-     "a": "Yes, the first key only. Log in as admin over the mesh and run <code>set cmd.pubkey &lt;key&gt;</code>. The node refuses while the admin password is still <code>password</code>, shorter than 8 characters or the same as the guest password. Replacing a key needs the cable."
+     "q": "My node is on a mast. Can I give it a command key without a cable?",
+     "a": "Yes, the first command key only. Log in as admin over the mesh and run <code>set cmd.pubkey &lt;public command key&gt;</code>. The node refuses while the admin password is still <code>password</code>, shorter than 8 characters or the same as the guest password. Replacing an existing command key needs the cable, or <code>rekey</code> while you still have the old one."
     },
     {
      "id": "rc-7",
      "q": "How many commands can I send?",
-     "a": "50 commands an hour per node, and separately 2 transmissions, in a sliding hour. The limit applies even to correctly signed commands, so a stolen key cannot turn a node into a flood source."
+     "a": "50 commands an hour per node, and separately 2 transmissions, in a sliding hour. The limit applies even to correctly signed commands, so a stolen command key cannot turn a node into a flood source."
     },
     {
      "id": "rc-8",
@@ -374,7 +384,7 @@ globalThis.FAQ = {
     {
      "id": "an-2",
      "q": "What does the node need to announce itself? <span class=\"tag\">lou-21</span>",
-     "a": "An <code>rc</code> or <code>arrc</code> mesh-only image, a command key, <code>set cmd on</code>, and a region (<code>region home</code>, else <code>region default</code>). Without a region it does not announce, since an unscoped flood would cross every county."
+     "a": "A node without Wi-Fi running an <code>rc</code> or <code>arrc</code> file, a command key, <code>set cmd on</code>, and a region (<code>region home</code>, else <code>region default</code>). Without a region it does not announce, since an unscoped flood would cross every county."
     },
     {
      "id": "an-3",
@@ -414,7 +424,7 @@ globalThis.FAQ = {
     {
      "id": "up-3",
      "q": "What if the radio hangs? <span class=\"tag\">lou-21</span>",
-     "a": "In images without Wi-Fi a watchdog resets a radio that has heard nothing for longer than three times the longest quiet stretch of the last day, and at least 30 minutes. If that does not help, the node restarts, at most once a day. <code>set watchdog &lt;minutes&gt;</code>, 0 for off."
+     "a": "On nodes without Wi-Fi a watchdog restarts a radio that has heard nothing for longer than three times the longest quiet stretch of the last day, and at least 30 minutes. If that does not help, the node restarts, at most once a day. <code>set watchdog &lt;minutes&gt;</code>, 0 for off."
     },
     {
      "id": "up-4",
@@ -474,7 +484,7 @@ globalThis.FAQ = {
     {
      "id": "ot-1",
      "q": "Can the node update itself?",
-     "a": "An Observer image can: <code>ota check</code> reports what is on offer and <code>ota update</code> installs it. <code>set ota.auto on</code> (off by default) makes it check every 24 hours and install by itself, after a random wait of up to an hour and never between 00 and 06 local time (<code>set timezone.offset</code>)."
+     "a": "An Observer node can: <code>ota check</code> reports what is on offer and <code>ota update</code> installs it. <code>set ota.auto on</code> (off by default) makes it check every 24 hours and install by itself, after a random wait of up to an hour and never between 00 and 06 local time (<code>set timezone.offset</code>)."
     },
     {
      "id": "ot-2",
@@ -589,19 +599,24 @@ globalThis.FAQ = {
      "a": "Troligen inte. Börja med den vanliga firmwaren i MeshCores officiella flasher. Vill du bara att noden rapporterar till MQTT räcker agessamans Observer-firmware. lou är till för dig som vill ha autosvar på länets testkanal eller fjärrstyrning, med eller utan Observerns MQTT-rapportering."
     },
     {
+     "id": "gs-3a",
+     "q": "Behöver jag en särskild companion-firmware för lou-repeatrar?",
+     "a": "Nej. Din vanliga companion fungerar med lou-repeatrar precis som med andra MeshCore-repeatrar, oavsett om den kör MeshCores officiella firmware eller en annan. Allt lou lägger till sker i repeatern, och appen ser en vanlig repeater."
+    },
+    {
      "id": "gs-3",
-     "q": "Behöver jag en separat companion-firmware?",
-     "a": "Ja. lou bygger bara repeater-filer, inga för companion eller rumsserver i dag. Radion du parar med appen behåller sin companion-firmware, till exempel från MeshCores officiella flasher. Companion-filer är tänkta att komma med auto-scope (lou-22)."
+     "q": "Finns det lou-firmware för companions?",
+     "a": "Inte i dag. lou bygger bara filer för repeatrar, inga för companion, room server eller sensor. Behåll den companion-firmware du har, till exempel från MeshCores officiella flasher. Companion-filer från lou är tänkta att komma med auto-scope i lou-22, och även de blir valfria."
     },
     {
      "id": "gs-4",
      "q": "Fungerar min app med lou-repeatrar?",
-     "a": "Ja. En lou-repeater är en MeshCore-repeater, så appen loggar in och administrerar den som vilken annan som helst. För autosvar lägger du bara till en hashtagkanal, till exempel <code>#test-se-jkp</code>, och skickar <code>test</code>. Nyckeln kommer från kanalens namn, så inget behöver delas."
+     "a": "Ja. En lou-repeater är en MeshCore-repeater, så appen loggar in och administrerar den som vilken annan som helst. För autosvar lägger du bara till en hashtagkanal, till exempel <code>#test-se-jkp</code>, och skickar <code>test</code>. Kanalens krypteringsnyckel räknas fram ur namnet, så inget lösenord behöver delas."
     },
     {
      "id": "gs-5",
      "q": "Är allt påslaget efter flashningen?",
-     "a": "Nej. Varje funktion är avstängd tills ägaren slår på den: <code>set autoreply on</code> för autosvar, och en kommandonyckel plus <code>set cmd on</code> för fjärrstyrning. En fil med båda funktionerna låter den du inte valt vara avstängd."
+     "a": "Nej. Varje funktion är avstängd tills ägaren slår på den: <code>set autoreply on</code> för autosvar, och en kommandonyckel (se Fjärrstyrning) plus <code>set cmd on</code> för fjärrstyrning. En fil med båda funktionerna låter den du inte valt vara avstängd."
     },
     {
      "id": "gs-6",
@@ -626,12 +641,12 @@ globalThis.FAQ = {
     {
      "id": "hw-2",
      "q": "Vilken fil passar mitt kort?",
-     "a": "Låt sidan välja: typ av nod, funktioner, uppdatering eller ny installation och din hårdvara ger en fil. Ett kort med wifi kan ta Observer-filen, och alla kort som stöds kan ta en fil utan wifi."
+     "a": "Låt sidan välja: typ av nod, funktioner, uppdatering eller ny installation och din hårdvara ger en fil. Ett kort med wifi kan bli en Observer-nod, och alla kort som stöds kan bli en nod utan wifi."
     },
     {
      "id": "hw-3",
-     "q": "Vad skiljer en Observer-fil från en fil utan wifi (core)?",
-     "a": "En Observer-fil finns för 33 ESP32-kort: den har wifi, rapporterar till MQTT och uppdaterar sig själv över wifi. En core-fil är vanlig MeshCore med våra funktioner, för 93 kort (ESP32, nRF52, RP2040, STM32). Den har varken wifi eller MQTT och uppdateras via USB eller Bluetooth."
+     "q": "Vad skiljer en Observer-nod från en nod utan wifi (core)?",
+     "a": "En Observer-nod har wifi, rapporterar till MQTT och uppdaterar sig själv över wifi. Observer-filen finns för 33 ESP32-kort. En nod utan wifi kör en core-fil: vanlig MeshCore med våra funktioner, för 93 kort (ESP32, nRF52, RP2040, STM32). Den har varken wifi eller MQTT och uppdateras via USB eller Bluetooth."
     },
     {
      "id": "hw-4",
@@ -655,7 +670,7 @@ globalThis.FAQ = {
     },
     {
      "id": "hw-8",
-     "q": "Finns det en fil för rumsserver eller sensor?",
+     "q": "Finns det en fil för room server eller sensor?",
      "a": "Nej. lou bygger bara repeatrar."
     }
    ]
@@ -666,7 +681,7 @@ globalThis.FAQ = {
     {
      "id": "mc-1",
      "q": "Är det fortfarande en vanlig MeshCore-repeater?",
-     "a": "Ja. Vår kod ligger i egna filer och anropas från några få ställen i repeatern. Några underhållsregler är på från början och skiljer sig från vanlig MeshCore: vidarebefordringen stannar vid låg batterinivå, nodens egen flood-advert skickas vid en slumpad tid upp till 60 minuter efter att den ska gå, och i filer utan wifi återställer en vakthund en tyst radio."
+     "a": "Ja. Vår kod ligger i egna filer och anropas från några få ställen i repeatern. Några underhållsregler är på från början och skiljer sig från vanlig MeshCore: vidarebefordringen stannar vid låg batterinivå, nodens egen flood-advert skickas vid en slumpad tid upp till 60 minuter efter att den ska gå, och på noder utan wifi startar en watchdog om en tyst radio."
     },
     {
      "id": "mc-2",
@@ -681,7 +696,7 @@ globalThis.FAQ = {
     {
      "id": "mc-4",
      "q": "Hur ser jag nodens grannar?",
-     "a": "<code>neighbors</code> listar de senaste (högst 8), <code>discover.neighbors</code> frågar efter grannar på noll hopp, och <code>neighbor.remove &lt;början av nyckeln&gt;</code> tar bort en."
+     "a": "<code>neighbors</code> listar de senaste (högst 8), <code>discover.neighbors</code> frågar efter grannar på noll hopp, och <code>neighbor.remove &lt;början av nodens publika nyckel&gt;</code> tar bort en."
     },
     {
      "id": "mc-5",
@@ -706,12 +721,12 @@ globalThis.FAQ = {
     {
      "id": "mc-9",
      "q": "Läser den sensorer och batteri?",
-     "a": "Ja, om kortet har dem: <code>sensor list</code> och <code>sensor get &lt;nyckel&gt;</code> i konsolen, och GPS-kommandon på kort byggda med GPS. Med fjärrstyrning ger <code>get sensors</code> batteri, processorns temperatur och sensorvärden på en rad, utan position."
+     "a": "Ja, om kortet har dem: <code>sensor list</code> och <code>sensor get &lt;namn&gt;</code> i konsolen, och GPS-kommandon på kort byggda med GPS. Med fjärrstyrning ger <code>get sensors</code> batteri, processorns temperatur och sensorvärden på en rad, utan position."
     },
     {
      "id": "mc-10",
      "q": "Kan noden lyssna utan att repetera?",
-     "a": "Ja: <code>set repeat off</code>. Det går inte att skicka med fjärrstyrning, så en läckt nyckel kan inte tysta en region."
+     "a": "Ja: <code>set repeat off</code>. Det går inte att skicka med fjärrstyrning, så en läckt kommandonyckel kan inte tysta en region."
     },
     {
      "id": "mc-11",
@@ -720,8 +735,8 @@ globalThis.FAQ = {
     },
     {
      "id": "mc-12",
-     "q": "Hur är det med bryggor?",
-     "a": "MeshCores bryggläge <code>bridge.enabled</code> finns kvar. I en Observer-fil är bryggan MQTT-anslutningen, som styrs per riktning med <code>mqtt.rx</code> och <code>mqtt.tx</code>."
+     "q": "Hur är det med bridge-läget?",
+     "a": "MeshCores bridge-läge <code>bridge.enabled</code> finns kvar. På en Observer-nod är bridge MQTT-anslutningen, som styrs per riktning med <code>mqtt.rx</code> och <code>mqtt.tx</code>."
     }
    ]
   },
@@ -731,7 +746,7 @@ globalThis.FAQ = {
     {
      "id": "ob-1",
      "q": "Kan jag köra den som observer?",
-     "a": "Ja, med en Observer-fil på ett kort med wifi. Kör <code>set wifi.ssid &lt;namn&gt;</code>, <code>set wifi.pwd &lt;lösenord&gt;</code>, <code>set mqtt.iata &lt;IATA&gt;</code> och <code>set mqtt1.preset meshat.se</code>, och sedan <code>reboot</code>. Noden skickar då det den hör till den svenska kartan."
+     "a": "Ja. Ett kort med wifi blir en Observer-nod med Observer-filen. Kör <code>set wifi.ssid &lt;namn&gt;</code>, <code>set wifi.pwd &lt;lösenord&gt;</code>, <code>set mqtt.iata &lt;IATA&gt;</code> och <code>set mqtt1.preset meshat.se</code>, och sedan <code>reboot</code>. Noden skickar då det den hör till den svenska kartan."
     },
     {
      "id": "ob-2",
@@ -746,7 +761,7 @@ globalThis.FAQ = {
     {
      "id": "ob-4",
      "q": "Vad skickar Observern?",
-     "a": "Status, paketen den hör med radiodata och, på kort byggda för det, en lista över grannar på noll hopp, under <code>meshcore/&lt;IATA&gt;/&lt;publik nyckel&gt;/</code>. Råa paket är avstängda som standard (<code>set mqtt.raw on</code>)."
+     "a": "Status, paketen den hör med radiodata och, på kort byggda för det, en lista över grannar på noll hopp, under <code>meshcore/&lt;IATA&gt;/&lt;nodens publika nyckel&gt;/</code>. Råa paket är avstängda som standard (<code>set mqtt.raw on</code>)."
     },
     {
      "id": "ob-5",
@@ -780,7 +795,7 @@ globalThis.FAQ = {
     },
     {
      "id": "ob-11",
-     "q": "Har Observern en egen vakthund för radion?",
+     "q": "Har Observern en egen watchdog för radion?",
      "a": "Ja: <code>set radio.watchdog &lt;0-120&gt;</code> (minuter, 5 som standard, 0 för av) startar om mottagningen när radion inte rapporterat något på så lång tid. I ett mesh som är tyst länge åt gången: höj värdet eller sätt 0."
     }
    ]
@@ -791,7 +806,7 @@ globalThis.FAQ = {
     {
      "id": "ps-1",
      "q": "Finns det ett strömsparläge?",
-     "a": "Två. MeshCores eget <code>powersaving on</code> låter processorn sova mellan händelserna. Filerna utan wifi har också radions strömsparläge från IoTThinks PowerSaving 18 (EasySkyMesh), som låter radion sova mellan korta lyssningsfönster: <code>set radio.rxps balanced</code>. Båda är avstängda från början, och båda behövs för hela besparingen."
+     "a": "Två. MeshCores eget <code>powersaving on</code> låter processorn sova mellan händelserna. Noder utan wifi har också radions strömsparläge från IoTThinks PowerSaving 18 (EasySkyMesh), som låter radion sova mellan korta lyssningsfönster: <code>set radio.rxps balanced</code>. Båda är avstängda från början, och båda behövs för hela besparingen."
     },
     {
      "id": "ps-2",
@@ -801,7 +816,7 @@ globalThis.FAQ = {
     {
      "id": "ps-3",
      "q": "Vilka kort och radioenheter har det?",
-     "a": "Filer utan wifi med radion SX1262 eller LR1110. Andra radioenheter svarar <code>supported=no</code> och lyssnar hela tiden. Observer-filerna saknar det, eftersom wifi drar mycket mer än radion, och det gör även STM32-filerna (RAK3172, Wio-E5)."
+     "a": "Noder utan wifi med radion SX1262 eller LR1110. Andra radioenheter svarar <code>supported=no</code> och lyssnar hela tiden. Observer-noder saknar det, eftersom wifi drar mycket mer än radion, och det gör även STM32-korten (RAK3172, Wio-E5)."
     },
     {
      "id": "ps-4",
@@ -811,7 +826,7 @@ globalThis.FAQ = {
     {
      "id": "ps-5",
      "q": "Kan jag missa paket när det är på?",
-     "a": "De namngivna nivåerna räknar med avsändare med 16 symbolers ingress (MeshCore 1.15 och äldre), så de fångar alla. En profil med <code>preamble 32</code> sover längre men missar en del paket från avsändare med 1.15. På T-Echo rapporterade PowerSaving 18 ett mottagningsfel, och där hjälper <code>set radio.rxps off</code>."
+     "a": "De namngivna nivåerna räknar med avsändare med en preamble på 16 symboler (MeshCore 1.15 och äldre), så de fångar alla. En profil med <code>preamble 32</code> sover längre men missar en del paket från avsändare med 1.15. På T-Echo rapporterade PowerSaving 18 ett mottagningsfel, och där hjälper <code>set radio.rxps off</code>."
     },
     {
      "id": "ps-6",
@@ -861,12 +876,12 @@ globalThis.FAQ = {
     {
      "id": "ar-6",
      "q": "Svarar den fortfarande i den gamla kanalen <code>#test-&lt;iata&gt;</code>?",
-     "a": "På en Observer-fil ja, så länge <code>autoreply.legacy</code> är på (standard). <code>set autoreply.legacy off</code> stänger av det. En fil utan wifi har ingen IATA-kod och svarar bara i regionens kanal."
+     "a": "På en Observer-nod ja, så länge <code>autoreply.legacy</code> är på (standard). <code>set autoreply.legacy off</code> stänger av det. En nod utan wifi har ingen IATA-kod och svarar bara i regionens kanal."
     },
     {
      "id": "ar-7",
      "q": "Kan jag få ett svar som bara jag ser?",
-     "a": "Ja, med en lägesbokstav: <code>test P &lt;din nyckel, 64 hextecken&gt;</code> svarar med ett privat meddelande, <code>test D &lt;nyckel&gt;</code> skickar det tillbaka längs frågans egen väg, och <code>test S</code> ber om inget svar. Ett vanligt <code>test</code> besvaras alltid i kanalen. Du behöver ha repeatern som kontakt för att kunna läsa ett privat svar."
+     "a": "Ja. Skriv <code>test P</code> följt av din egen publika nyckel, den 64 tecken långa koden som identifierar din companion i appen. Då svarar repeatern med ett privat meddelande till dig. <code>test D &lt;din publika nyckel&gt;</code> skickar svaret tillbaka längs frågans egen väg, och <code>test S</code> ber om inget svar. Ett vanligt <code>test</code> besvaras alltid i kanalen. För att kunna läsa det privata svaret behöver du ha repeatern som kontakt."
     }
    ]
   },
@@ -876,12 +891,17 @@ globalThis.FAQ = {
     {
      "id": "rc-1",
      "q": "Vad är fjärrstyrning?",
-     "a": "Ägaren skickar konsolkommandon signerade med en nyckel som bara ägaren har, med verktyget mccontrol. En Observer-nod tar emot dem via MQTT. En nod utan wifi tar emot dem över meshet, från din companion-radio eller via en Observer-nod. Noden kör ett kommando bara om signaturen stämmer."
+     "a": "Ägaren skickar konsolkommandon signerade med ägarens privata kommandonyckel, med verktyget mccontrol. En Observer-nod tar emot dem via MQTT. En nod utan wifi tar emot dem över meshet, från din companion-radio eller via en Observer-nod. Noden kör ett kommando bara om signaturen stämmer."
     },
     {
      "id": "rc-2",
      "q": "Hur ställer jag in det?",
      "a": "Skapa ett nyckelpar, på sidan (”Generera ny”) eller med <code>mccontrol keygen</code>, och behåll den privata halvan själv. I nodens konsol: <code>set cmd.pubkey &lt;64 hextecken, den publika halvan&gt;</code> och <code>set cmd on</code>. En Observer-nod behöver sedan <code>reboot</code>, en nod utan wifi behöver det inte."
+    },
+    {
+     "id": "rc-2a",
+     "q": "Vad är kommandonyckeln, och är det nodens nyckel?",
+     "a": "Nej. Kommandonyckeln är ett eget nyckelpar som bara används för fjärrstyrning. Det är inte nodens egen identitet (nodens publika och privata nyckel) och inte din companions nyckel. Den publika halvan är inte hemlig: den lägger du in på noden med <code>set cmd.pubkey</code>, och samma publika nyckel kan stå på alla dina noder, både Observer-noder och noder utan wifi. Den privata halvan behåller du själv och använder bara i mccontrol, som signerar kommandona med den. Den lämnar aldrig din dator eller webbläsare."
     },
     {
      "id": "rc-3",
@@ -891,22 +911,22 @@ globalThis.FAQ = {
     {
      "id": "rc-4",
      "q": "Kan servern eller andra användare läsa eller förfalska mina kommandon?",
-     "a": "Nej. Kommandon och svar är krypterade mellan din nyckel och noden, och ett kommando körs bara med giltig signatur. Servern ser ändå vilken nod ett meddelande gäller, när det skickades och dess utfyllda längd."
+     "a": "Nej. Kommandon och svar är krypterade mellan din kommandonyckel och noden, och ett kommando körs bara med giltig signatur. Servern ser ändå vilken nod ett meddelande gäller, när det skickades och dess utfyllda längd."
     },
     {
      "id": "rc-5",
-     "q": "Vad händer om jag tappar nyckeln?",
-     "a": "Då kan du inte längre styra noden på distans, och bara en ny nyckel via kabel hjälper. Så länge du har den gamla nyckeln byter <code>rekey &lt;ny publik nyckel&gt;</code> den på distans, och den nya tar över när den första gången signerar ett kommando."
+     "q": "Vad händer om jag tappar min privata kommandonyckel?",
+     "a": "Då kan du inte längre styra noden på distans, och bara en ny kommandonyckel via kabel hjälper. Så länge du har den gamla kommandonyckeln byter <code>rekey &lt;ny publik kommandonyckel&gt;</code> den på distans, och den nya tar över när den första gången signerar ett kommando."
     },
     {
      "id": "rc-6",
-     "q": "Min nod sitter i en mast. Kan jag ge den en nyckel utan kabel?",
-     "a": "Ja, men bara den första. Logga in som admin över meshet och kör <code>set cmd.pubkey &lt;nyckel&gt;</code>. Noden vägrar så länge adminlösenordet är <code>password</code>, kortare än 8 tecken eller samma som gästlösenordet. Att byta en nyckel kräver kabel."
+     "q": "Min nod sitter i en mast. Kan jag ge den en kommandonyckel utan kabel?",
+     "a": "Ja, men bara den första. Logga in som admin över meshet och kör <code>set cmd.pubkey &lt;publik kommandonyckel&gt;</code>. Noden vägrar så länge adminlösenordet är <code>password</code>, kortare än 8 tecken eller samma som gästlösenordet. Att byta en befintlig kommandonyckel görs med kabel, eller med <code>rekey</code> så länge du har den gamla."
     },
     {
      "id": "rc-7",
      "q": "Hur många kommandon kan jag skicka?",
-     "a": "50 kommandon i timmen per nod, och för sig 2 sändningar, räknat över en glidande timme. Gränsen gäller även korrekt signerade kommandon, så en stulen nyckel kan inte göra en nod till en källa för floods."
+     "a": "50 kommandon i timmen per nod, och för sig 2 sändningar, räknat över en glidande timme. Gränsen gäller även korrekt signerade kommandon, så en stulen kommandonyckel kan inte göra en nod till en källa för floods."
     },
     {
      "id": "rc-8",
@@ -946,7 +966,7 @@ globalThis.FAQ = {
     {
      "id": "an-2",
      "q": "Vad behöver noden för att meddela sig? <span class=\"tag\">lou-21</span>",
-     "a": "En <code>rc</code>- eller <code>arrc</code>-fil utan wifi, en kommandonyckel, <code>set cmd on</code> och en region (<code>region home</code>, annars <code>region default</code>). Utan region skickar den inget, eftersom en flood utan region skulle gå genom alla län."
+     "a": "En nod utan wifi som kör en <code>rc</code>- eller <code>arrc</code>-fil, en kommandonyckel, <code>set cmd on</code> och en region (<code>region home</code>, annars <code>region default</code>). Utan region skickar den inget, eftersom en flood utan region skulle gå genom alla län."
     },
     {
      "id": "an-3",
@@ -986,7 +1006,7 @@ globalThis.FAQ = {
     {
      "id": "up-3",
      "q": "Vad händer om radion hänger sig? <span class=\"tag\">lou-21</span>",
-     "a": "I filer utan wifi återställer en vakthund en radio som inte hört något på längre tid än tre gånger den längsta tysta perioden senaste dygnet, och minst 30 minuter. Hjälper inte det startar noden om, högst en gång per dygn. <code>set watchdog &lt;minuter&gt;</code>, 0 för av."
+     "a": "På noder utan wifi startar en watchdog om en radio som inte hört något på längre tid än tre gånger den längsta tysta perioden senaste dygnet, och minst 30 minuter. Hjälper inte det startar noden om, högst en gång per dygn. <code>set watchdog &lt;minuter&gt;</code>, 0 för av."
     },
     {
      "id": "up-4",
@@ -1046,7 +1066,7 @@ globalThis.FAQ = {
     {
      "id": "ot-1",
      "q": "Kan noden uppdatera sig själv?",
-     "a": "En Observer-fil kan det: <code>ota check</code> visar vad som finns och <code>ota update</code> installerar det. <code>set ota.auto on</code> (avstängt från början) gör att den kollar var 24:e timme och installerar själv, efter en slumpad väntan på upp till en timme och aldrig mellan 00 och 06 lokal tid (<code>set timezone.offset</code>)."
+     "a": "En Observer-nod kan det: <code>ota check</code> visar vad som finns och <code>ota update</code> installerar det. <code>set ota.auto on</code> (avstängt från början) gör att den kollar var 24:e timme och installerar själv, efter en slumpad väntan på upp till en timme och aldrig mellan 00 och 06 lokal tid (<code>set timezone.offset</code>)."
     },
     {
      "id": "ot-2",
