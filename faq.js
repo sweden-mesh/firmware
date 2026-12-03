@@ -294,7 +294,7 @@ globalThis.FAQ = {
     {
      "id": "ar-6",
      "q": "Does it still answer on the old <code>#test-&lt;iata&gt;</code> channel?",
-     "a": "On an Observer node, yes, while <code>autoreply.legacy</code> is on (the default); <code>set autoreply.legacy off</code> ends it. A node without Wi-Fi has no IATA code and answers only on the region's channel."
+     "a": "On an Observer node, yes, while <code>autoreply.legacy</code> is on (the default); <code>set autoreply.legacy off</code> ends it. A node without Wi-Fi has no IATA code and answers only on the region's channel. From lou-22 a reply there also ends with the new channel's name, for example <code>- use #test-se-jkp</code>, at most once a day per sender and in the same message; <code>set autoreply.hint off</code> ends that."
     },
     {
      "id": "ar-7",
@@ -886,7 +886,7 @@ globalThis.FAQ = {
     {
      "id": "ar-6",
      "q": "Svarar den fortfarande i den gamla kanalen <code>#test-&lt;iata&gt;</code>?",
-     "a": "På en Observer-nod ja, så länge <code>autoreply.legacy</code> är på (standard). <code>set autoreply.legacy off</code> stänger av det. En nod utan wifi har ingen IATA-kod och svarar bara i regionens kanal."
+     "a": "På en Observer-nod ja, så länge <code>autoreply.legacy</code> är på (standard). <code>set autoreply.legacy off</code> stänger av det. En nod utan wifi har ingen IATA-kod och svarar bara i regionens kanal. Från lou-22 avslutas ett svar där också med den nya kanalens namn, till exempel <code>- use #test-se-jkp</code>, högst en gång per dygn och avsändare och i samma meddelande. <code>set autoreply.hint off</code> stänger av det."
     },
     {
      "id": "ar-7",
