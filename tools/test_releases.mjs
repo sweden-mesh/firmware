@@ -42,3 +42,21 @@ test('an Observer board is offered the full image when the release has no exact 
   assert.equal(imageCode(undefined, 'observer', 'rc'), 'rc');
 });
 
+test('from lou-22 every board is offered the one image that holds what is ticked', () => {
+  const img = (base, features) => ({base, features, hw: 'Board'});
+  const lou22 = [img('observer', 'asarrc'), img('core', 'asarrc')];
+  for (const base of ['observer', 'core'])
+    for (const code of ['as', 'ar', 'rc', 'asar', 'asrc', 'arrc', 'asarrc'])
+      assert.equal(imageCode(lou22, base, code), 'asarrc');
+  // The STM32WLE5 boards: 'asar' and 'asrc' only; the smaller image that holds the ticked ones.
+  const small = [img('core', 'asar'), img('core', 'asrc')];
+  assert.equal(imageCode(small, 'core', 'ar'), 'asar');
+  assert.equal(imageCode(small, 'core', 'rc'), 'asrc');
+  assert.equal(imageCode(small, 'core', 'as'), 'asar');               // both hold it: the first by name
+  assert.equal(imageCode(small, 'core', 'arrc'), 'arrc');             // none holds both: nothing invented
+  // Fewest features first: a release with 'arrc' and 'asarrc' offers 'arrc' for 'ar'.
+  assert.equal(imageCode([img('core', 'asarrc'), img('core', 'arrc')], 'core', 'ar'), 'arrc');
+  // The other base's images never count.
+  assert.equal(imageCode([img('core', 'asarrc')], 'observer', 'ar'), 'ar');
+});
+
