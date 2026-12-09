@@ -54,7 +54,7 @@ globalThis.FAQ = {
     {
      "id": "hw-1",
      "q": "What do <code>ar</code>, <code>rc</code> and <code>arrc</code> mean?",
-     "a": "<code>ar</code> is auto-reply, <code>rc</code> is remote control and <code>arrc</code> is both. The code is in the file name and in what <code>ver</code> prints, for example <code>esp32s3-v1.18.0-lou-20-arrc-&lt;hash&gt;</code>."
+     "a": "<code>ar</code> is auto-reply, <code>rc</code> is remote control and <code>arrc</code> is both. From lou-22 there is also <code>as</code>, auto-scope, and every board gets one file with all three, <code>asarrc</code>, each part off until you switch it on; the four smallest boards (RAK3x72, Tiny Relay, Wio-E5, Wio-E5 mini) get <code>asar</code> and <code>asrc</code>, since all three do not fit. The code is in the file name and in what <code>ver</code> prints, for example <code>esp32s3-v1.18.0-lou-20-arrc-&lt;hash&gt;</code>."
     },
     {
      "id": "hw-2",
@@ -646,7 +646,7 @@ globalThis.FAQ = {
     {
      "id": "hw-1",
      "q": "Vad betyder <code>ar</code>, <code>rc</code> och <code>arrc</code>?",
-     "a": "<code>ar</code> är autosvar, <code>rc</code> är fjärrstyrning och <code>arrc</code> är båda. Koden står i filnamnet och i det <code>ver</code> skriver ut, till exempel <code>esp32s3-v1.18.0-lou-20-arrc-&lt;hash&gt;</code>."
+     "a": "<code>ar</code> är autosvar, <code>rc</code> är fjärrstyrning och <code>arrc</code> är båda. Från lou-22 finns också <code>as</code>, auto-scope, och varje kort får en fil med alla tre, <code>asarrc</code>, där varje del är avstängd tills du slår på den; de fyra minsta korten (RAK3x72, Tiny Relay, Wio-E5, Wio-E5 mini) får <code>asar</code> och <code>asrc</code>, eftersom alla tre inte får plats. Koden står i filnamnet och i det <code>ver</code> skriver ut, till exempel <code>esp32s3-v1.18.0-lou-20-arrc-&lt;hash&gt;</code>."
     },
     {
      "id": "hw-2",
