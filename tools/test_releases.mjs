@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../releases.js';
 
-const {offered, imageCode} = globalThis;
+const {offered, imageCode, boardCodes} = globalThis;
 const rel = (tag, published, more = {}) => ({tag, published, prerelease: false, images: [], ...more});
 const pre = (tag, published) => rel(tag, published, {prerelease: true});
 const tags = list => list.map(r => r.tag);
@@ -60,3 +60,21 @@ test('from lou-22 every board is offered the one image that holds what is ticked
   assert.equal(imageCode([img('core', 'asarrc')], 'observer', 'ar'), 'ar');
 });
 
+
+test('lou-22: each board is offered its own image, the STM32WLE5 boards included', () => {
+  const img = (hw, features) => ({hw, base: 'core', features});
+  const lou22 = [img('wio-e5', 'asar'), img('wio-e5', 'asrc'), img('wio-e5-mini', 'asar'),
+                 img('RAK_4631', 'asarrc'), img('Xiao_nrf52', 'asarrc')];
+  const map = code => Object.fromEntries(boardCodes(lou22, 'core', code));
+  assert.deepEqual(map('ar'), {'wio-e5': 'asar', 'wio-e5-mini': 'asar', RAK_4631: 'asarrc', Xiao_nrf52: 'asarrc'});
+  assert.deepEqual(map('rc'), {'wio-e5': 'asrc', RAK_4631: 'asarrc', Xiao_nrf52: 'asarrc'});   // the mini has no rc
+  assert.deepEqual(map('arrc'), {RAK_4631: 'asarrc', Xiao_nrf52: 'asarrc'});                  // no STM32WLE5 image holds both
+  assert.deepEqual(map(''), {});
+});
+
+test('lou-21 boards keep the image they had', () => {
+  const lou21 = [{hw: 'Heltec_v3', base: 'observer', features: 'arrc'}, {hw: 'RAK_4631', base: 'core', features: 'ar'},
+                 {hw: 'RAK_4631', base: 'core', features: 'rc'}, {hw: 'RAK_4631', base: 'core', features: 'arrc'}];
+  assert.deepEqual(Object.fromEntries(boardCodes(lou21, 'observer', 'ar')), {Heltec_v3: 'arrc'});
+  assert.deepEqual(Object.fromEntries(boardCodes(lou21, 'core', 'ar')), {RAK_4631: 'ar'});
+});

@@ -434,10 +434,10 @@ function pickRelease(tag){
 }
 
 function fillBoards(keep){
-  const {base, image} = wanted();
+  const {base, code} = wanted();
   const q = $('filter').value.toLowerCase().replace(/[\s_-]+/g, ' ').trim();
   const sel = $('boards'), want = keep || sel.value;
-  const hws = [...new Set((release ? release.images : []).filter(i => i.base === base && i.features === image).map(i => i.hw))]
+  const hws = [...boardCodes(release ? release.images : [], base, code).keys()]
     .sort((a, b) => a.localeCompare(b, 'sv', {sensitivity: 'base'}));
   sel.innerHTML = '';
   let group = null, shown = 0;
@@ -472,7 +472,7 @@ function render(){
 function renderResult(){
   if (flashing) return;
   writeHash();
-  const out = $('out'), {base, code, image, f} = wanted();
+  const out = $('out'), {base, code, f} = wanted();
   if (!release){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('load.none')}</p></div>`; return; }
   if (!code){
     out.innerHTML = f.has('obs')
@@ -482,6 +482,7 @@ function renderResult(){
   }
   const hw = $('boards').value;
   if (!hw){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('res.pickhw')}</p></div>`; return; }
+  const image = boardCodes(release.images, base, code).get(hw);
   const set = release.images.filter(i => i.hw === hw && i.base === base && i.features === image);
   if (!set.length){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('res.nofile')}</p></div>`; return; }
   const fresh = checked('install')[0] === 'new';

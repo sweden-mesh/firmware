@@ -24,4 +24,18 @@
       .sort((a, b) => parts(a).length - parts(b).length || a.localeCompare(b));
     return holding.length ? holding[0] : code;
   };
+  // The same choice made board by board: in one release the four STM32WLE5 boards have 'asar' and
+  // 'asrc' while every other core board has only 'asarrc', so one code for the whole release would
+  // list only the boards that have it. Each board whose images hold what is ticked, with its own code.
+  globalThis.boardCodes = (images, base, code) => {
+    const out = new Map();
+    if (!code) return out;
+    const mine = (images || []).filter(i => i.base === base);
+    for (const hw of new Set(mine.map(i => i.hw))) {
+      const own = mine.filter(i => i.hw === hw);
+      const c = imageCode(own, base, code);
+      if (own.some(i => i.features === c)) out.set(hw, c);
+    }
+    return out;
+  };
 }
