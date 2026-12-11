@@ -338,6 +338,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
 
 <script>
 const INDEX = 'index.json';
+// The Companion choice (lou-22, L22-X39). Off until the operator says the public page may offer
+// companion images; with it off the page is as before, whatever the index holds.
+const COMPANIONS = false;
 const STOCK_FLASHER = 'https://meshcore.io/flasher';
 const OBSERVER_HOME = 'https://observer.gessaman.com/';
 
@@ -400,6 +403,7 @@ function mb(n){ return (n / 1048576).toLocaleString(lang === 'sv' ? 'sv-SE' : 'e
 // The features ticked, as the image's base and feature code; an empty code when no image of ours fits.
 function wanted(){
   const f = new Set(checked('f'));
+  if (companionChosen()) return {base: 'companion', code: 'co', image: 'co', f};
   const base = f.has('obs') ? 'observer' : 'core';
   const code = (f.has('ar') ? 'ar' : '') + (f.has('rc') ? 'rc' : '');
   // `code` is what is ticked (the commands follow it); `image` is the code of the file offered.
@@ -412,18 +416,30 @@ function readHash(){
     const f = h.get('f').split(',');
     for (const i of document.querySelectorAll('input[name="f"]')) i.checked = !i.disabled && f.includes(i.value);
   }
+  if (h.get('type') === 'companion') document.querySelector('input[name="type"][value="companion"]').checked = true;
   if (h.get('install') === 'new') document.querySelector('input[name="install"][value="new"]').checked = true;
   if (COUNTIES.includes(h.get('lan'))) $('lan').value = h.get('lan');
   return {hw: h.get('hw'), r: h.get('r')};
 }
 function writeHash(){
   const h = new URLSearchParams();
+  if (companionChosen()) h.set('type', 'companion');
   h.set('f', checked('f').join(','));
   h.set('install', checked('install')[0]);
   if ($('boards').value) h.set('hw', $('boards').value);
   if ($('lan').value) h.set('lan', $('lan').value);
   if (release && release !== offered(index.releases)[0]) h.set('r', release.tag);
   history.replaceState(null, '', '#' + h);
+}
+
+// A companion is offered only with the switch on and when the release has companion images.
+function companionsOffered(){ return COMPANIONS && !!release && release.images.some(i => i.type === 'companion'); }
+function companionChosen(){ return companionsOffered() && checked('type')[0] === 'companion'; }
+function syncType(){
+  const ok = companionsOffered(), comp = document.querySelector('input[name="type"][value="companion"]');
+  comp.disabled = !ok;
+  if (!ok && comp.checked) document.querySelector('input[name="type"][value="repeater"]').checked = true;
+  $('s-features').disabled = companionChosen();   // a companion image has no features to tick
 }
 
 // The release shown: the one asked for when it is offered, else the newest. None when there is none.
@@ -563,7 +579,7 @@ async function startFlash(img, fresh){
 // Step 5: the console commands for the features chosen, after flashing.
 function renderConfig(){
   const {code, base} = wanted();
-  const ready = release && code && $('boards').value && !$('out').querySelector('.neutral');
+  const ready = release && code && base !== 'companion' && $('boards').value && !$('out').querySelector('.neutral');
   $('cfg').hidden = $('done').hidden = !ready;
   if (!ready) return;
   const ar = code.includes('ar'), rc = code.includes('rc');
@@ -608,7 +624,7 @@ function renderConfig(){
   $('done-text').innerHTML = t('done.congrats') + (ar ? t('done.ar', {channel}) : t('done.rc'));
 }
 
-function update(keepBoard){ fillBoards(keepBoard); render(); }
+function update(keepBoard){ syncType(); fillBoards(keepBoard); render(); }
 
 async function load(){
   try {
@@ -676,6 +692,7 @@ for (const i of document.querySelectorAll('input[name="f"]')){
   });
 }
 for (const i of document.querySelectorAll('input[name="install"]')) i.addEventListener('change', render);
+for (const i of document.querySelectorAll('input[name="type"]')) i.addEventListener('change', () => update());
 $('lan').addEventListener('change', render);
 $('pubkey').addEventListener('input', renderConfig);
 for (const id of ['ssid', 'wifipwd', 'iata']) $(id).addEventListener('input', renderConfig);
