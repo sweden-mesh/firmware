@@ -27,6 +27,13 @@ NAME = re.compile(
     r"-[0-9a-f]+(?P<merged>-merged)?\.(?P<ext>bin|uf2|zip|hex)$")
 
 
+# lou-22's companion images carry no MCU or features: the app shows 20 characters of the
+# version, so the release's name comes first (scripts/build-matrix.sh -k companion).
+COMPANION = re.compile(
+    r"^(?P<board>.+?_companion_radio_\w+?)-v(?P<base_version>\d+\.\d+\.\d+)-lou-(?P<rev>\d+(?:rc\d*)?)"
+    r"-[0-9a-f]+(?P<merged>-merged)?\.(?P<ext>bin|uf2|zip|hex)$")
+
+
 def get(url):
     req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
     token = os.environ.get("GITHUB_TOKEN")
@@ -36,10 +43,41 @@ def get(url):
         return json.load(resp)
 
 
+def companion(asset):
+    m = COMPANION.match(asset["name"])
+    if not m:
+        return None
+    board = m["board"]
+    return {
+        "board": board,
+        "hw": re.sub(r"_companion_radio_\w+$", "", board),
+        "type": "companion",
+        "base": "companion",
+        "features": "co",
+        # the chip family from the file form; main() names the exact ESP32 from the board's repeater
+        "mcu": "nrf52840" if m["ext"] in ("uf2", "zip") else "esp32",
+        "form": "merged" if m["merged"] else m["ext"],
+        "file": asset["name"],
+        "url": asset["browser_download_url"],
+        "size": asset["size"],
+        "sha256": (asset.get("digest") or "").removeprefix("sha256:"),
+    }
+
+
+def exact_mcus(images):
+    """A companion .bin says only 'esp32': take the chip of the same board's repeater image in the
+    release (the same hw name, case aside), when there is one."""
+    chips = {i["hw"].lower(): i["mcu"] for i in images if i["type"] == "repeater" and i["mcu"].startswith("esp32")}
+    for i in images:
+        if i["type"] == "companion" and i["mcu"] == "esp32":
+            i["mcu"] = chips.get(i["hw"].lower(), "esp32")
+    return images
+
+
 def image(asset):
     m = NAME.match(asset["name"])
     if not m:
-        return None
+        return companion(asset)
     board = m["board"]
     form = "merged" if m["merged"] else m["ext"]
     return {
@@ -67,7 +105,7 @@ def main():
         for r in batch:
             if r["draft"]:
                 continue
-            images = [i for i in map(image, r["assets"]) if i]
+            images = exact_mcus([i for i in map(image, r["assets"]) if i])
             if images:
                 releases.append({
                     "tag": r["tag_name"],
