@@ -48,7 +48,7 @@ sv: {
   'feat.rc.mind': 'En nod utan Observer kräver en Observer-nod med fjärrstyrning i samma mesh, eller en companion-radio inom räckhåll (från lou-20). En Observer-nod nås via MQTT bara när MQTT-servern gör det. Tappar du nyckeln kan du inte längre styra noden på distans. Nyckeln läggs in via kabel; en nod som ännu inte har någon nyckel kan också få sin första av en admin som är inloggad över meshet. Kommandona skickas med <a href="https://mccontrol.meshcoresverige.se">mccontrol</a>.',
   'feat.rc.more': 'Dokumentation om fjärrstyrning (på engelska) →',
   'feat.obs.p': 'Skickar det noden hör till en MQTT-server, till exempel meshat.se. Kräver wifi. Våra Observer-filer uppdaterar sig själva över wifi, med signerade uppdateringar. <a href="https://github.com/sweden-mesh/MeshCore-lou/blob/fork/observer/docs/ota.md">Om uppdateringarna (på engelska)</a> · <a href="https://observer.gessaman.com/">Observer-firmware</a>',
-  'feat.as.p': 'Ställer in nodens region automatiskt, för repeatrar och för companions. Kommer snart.',
+  'feat.as.p': 'Ställer in nodens region automatiskt, för repeatrar och för companions. Finns i testversionen lou-22rc, inte här än.',
 
   'pick.h': 'Hitta din fil',
   'pick.sub': 'Fyra val, sedan får du en fil och hur du flashar den.',
@@ -238,7 +238,7 @@ en: {
   'feat.rc.mind': 'A node without the Observer needs an Observer node with remote control in the same mesh, or a companion radio in range (from lou-20). An Observer node is reached over MQTT only while the MQTT server can be. If you lose the key you can no longer control the node remotely. The key is set over a cable; a node that has no key yet can also get its first one from an admin logged in over the mesh. The commands are sent with <a href="https://mccontrol.meshcoresverige.se">mccontrol</a>.',
   'feat.rc.more': 'Remote control documentation →',
   'feat.obs.p': 'Sends what the node hears to an MQTT server, for example meshat.se. Needs Wi-Fi. Our Observer images update themselves over Wi-Fi (OTA), with signed updates. <a href="https://github.com/sweden-mesh/MeshCore-lou/blob/fork/observer/docs/ota.md">About the updates</a> · <a href="https://observer.gessaman.com/">Observer firmware</a>',
-  'feat.as.p': 'Sets the node\'s region automatically, for repeaters and for companions. Coming soon.',
+  'feat.as.p': 'Sets the node\'s region automatically, for repeaters and for companions. In the test release lou-22rc, not here yet.',
 
   'pick.h': 'Find your file',
   'pick.sub': 'Four choices, then you get one file and how to flash it.',

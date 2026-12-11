@@ -24,7 +24,7 @@ globalThis.FAQ = {
     {
      "id": "gs-3",
      "q": "Is there lou firmware for companions?",
-     "a": "Not today. lou builds files for repeaters only, none for companion, room server or sensor. Keep the companion firmware you have, for example from the official MeshCore flasher. lou companion files are planned to come with auto-scope in lou-22, and they will be optional too."
+     "a": "Not on this page yet. The test release lou-22rc, on GitHub, has lou companion files for 90 boards, with auto-scope; this page does not offer them yet. lou has no files for room servers or sensors. Until then, keep the companion firmware you have, for example from the official MeshCore flasher. lou companion files are optional."
     },
     {
      "id": "gs-4",
@@ -524,12 +524,12 @@ globalThis.FAQ = {
    ]
   },
   {
-   "h": "lou: auto-scope (coming in lou-22)",
+   "h": "lou: auto-scope (in lou-22rc)",
    "items": [
     {
      "id": "as-1",
      "q": "What is auto-scope?",
-     "a": "It is coming in lou-22 and is not released yet. A repeater declares the scope that companions near it should use when nothing else sets one, so the node's region is set automatically for repeaters and companions. Companion images are planned to come with it."
+     "a": "It is in the test release lou-22rc, on GitHub, which this page does not offer. A repeater declares the scope that companions near it should use when nothing else sets one, so the node's region is set automatically for repeaters and companions. The test release has companion files with it."
     }
    ]
   },
@@ -616,7 +616,7 @@ globalThis.FAQ = {
     {
      "id": "gs-3",
      "q": "Finns det lou-firmware för companions?",
-     "a": "Inte i dag. lou bygger bara filer för repeatrar, inga för companion, room server eller sensor. Behåll den companion-firmware du har, till exempel från MeshCores officiella flasher. Companion-filer från lou är tänkta att komma med auto-scope i lou-22, och även de blir valfria."
+     "a": "Inte på den här sidan än. Testversionen lou-22rc, på GitHub, har companion-filer från lou för 90 kort, med auto-scope; den här sidan erbjuder dem inte än. lou har inga filer för room server eller sensor. Behåll tills vidare den companion-firmware du har, till exempel från MeshCores officiella flasher. Companion-filer från lou är valfria."
     },
     {
      "id": "gs-4",
@@ -1116,12 +1116,12 @@ globalThis.FAQ = {
    ]
   },
   {
-   "h": "lou: auto-scope (kommer i lou-22)",
+   "h": "lou: auto-scope (i lou-22rc)",
    "items": [
     {
      "id": "as-1",
      "q": "Vad är auto-scope?",
-     "a": "Det kommer i lou-22 och är inte släppt än. En repeater talar om vilken scope companions i närheten ska använda när inget annat är inställt, så att regionen ställs in automatiskt för repeatrar och companions. Companion-filer är tänkta att komma samtidigt."
+     "a": "Det finns i testversionen lou-22rc, på GitHub, som den här sidan inte erbjuder. En repeater talar om vilken scope companions i närheten ska använda när inget annat är inställt, så att regionen ställs in automatiskt för repeatrar och companions. Testversionen har companion-filer med det."
     }
    ]
   },
