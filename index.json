@@ -1,6 +1,6 @@
 {
  "repo": "sweden-mesh/MeshCore-lou",
- "generated": "2026-12-11T17:38:22Z",
+ "generated": "2026-12-12T11:09:03Z",
  "releases": [
   {
    "tag": "v1.19.0-lou-22rc",
@@ -8,6 +8,58 @@
    "published": "2026-12-11T17:35:25Z",
    "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/tag/v1.19.0-lou-22rc",
    "images": [
+    {
+     "board": "DFRobot_LoRaWAN_ESP32S3_companion_radio_ble",
+     "hw": "DFRobot_LoRaWAN_ESP32S3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "DFRobot_LoRaWAN_ESP32S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/DFRobot_LoRaWAN_ESP32S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1267120,
+     "sha256": "ab1b847215035bab997e250cc49c4eb6884371a8f0a9c1618947ebe1ab548832"
+    },
+    {
+     "board": "DFRobot_LoRaWAN_ESP32S3_companion_radio_ble",
+     "hw": "DFRobot_LoRaWAN_ESP32S3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "DFRobot_LoRaWAN_ESP32S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/DFRobot_LoRaWAN_ESP32S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1332656,
+     "sha256": "363c3d778eeef9e5b8d6f2d0f2dd8a38fd889de1b93be2de7712a8193a56d13b"
+    },
+    {
+     "board": "Ebyte_EoRa-S3_companion_radio_ble",
+     "hw": "Ebyte_EoRa-S3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "Ebyte_EoRa-S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Ebyte_EoRa-S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1234048,
+     "sha256": "13c9f1f87324704bef13050c88c6264fa1c543d5671dee9872ccd598872f6baf"
+    },
+    {
+     "board": "Ebyte_EoRa-S3_companion_radio_ble",
+     "hw": "Ebyte_EoRa-S3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "Ebyte_EoRa-S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Ebyte_EoRa-S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1299584,
+     "sha256": "39e03af7947d80922e38187c7b99a4f8c9f674d30159001fd03861bed1845b2b"
+    },
     {
      "board": "Ebyte_EoRa-S3_repeater_observer_mqtt",
      "hw": "Ebyte_EoRa-S3",
@@ -33,6 +85,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Ebyte_EoRa-S3_repeater_observer_mqtt-esp32s3-v1.19.0-lou-22rc-asarrc-d73db49-merged.bin",
      "size": 1772688,
      "sha256": "a6dd2dbdfc7c3d2b5b84392e627eacac36552307257413fee3b64a9d6e2be0fd"
+    },
+    {
+     "board": "GAT562_30S_Mesh_Kit_companion_radio_ble",
+     "hw": "GAT562_30S_Mesh_Kit",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "GAT562_30S_Mesh_Kit_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/GAT562_30S_Mesh_Kit_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 1013248,
+     "sha256": "0024ae972e324ad7f4bcb1b64d739eae5e8146bd451f8791a9af40e439d9c3db"
+    },
+    {
+     "board": "GAT562_30S_Mesh_Kit_companion_radio_ble",
+     "hw": "GAT562_30S_Mesh_Kit",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "GAT562_30S_Mesh_Kit_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/GAT562_30S_Mesh_Kit_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 507219,
+     "sha256": "7c0152b3ce68014c04727770877039f8578422ef6395c8db0a4a6e1d656c58a5"
     },
     {
      "board": "GAT562_30S_Mesh_Kit_repeater",
@@ -87,6 +165,32 @@
      "sha256": "4c70d5a4675a5dace4d7c0cc194f50d0696602bc111ca4626f12efe197c8835d"
     },
     {
+     "board": "GAT562_Mesh_Tracker_Pro_companion_radio_ble",
+     "hw": "GAT562_Mesh_Tracker_Pro",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "GAT562_Mesh_Tracker_Pro_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/GAT562_Mesh_Tracker_Pro_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 932864,
+     "sha256": "802802fedb1ecd911c08b66275f13c5b646e9f77a4d32138db7886b67ab77a13"
+    },
+    {
+     "board": "GAT562_Mesh_Tracker_Pro_companion_radio_ble",
+     "hw": "GAT562_Mesh_Tracker_Pro",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "GAT562_Mesh_Tracker_Pro_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/GAT562_Mesh_Tracker_Pro_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 467227,
+     "sha256": "fb485f4c3b32e2d0cddb84068c77f37207cbed09f72a117d08df04ced8d4bbe4"
+    },
+    {
      "board": "GAT562_Mesh_Tracker_Pro_repeater",
      "hw": "GAT562_Mesh_Tracker_Pro",
      "type": "repeater",
@@ -111,6 +215,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/GAT562_Mesh_Tracker_Pro_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 495991,
      "sha256": "820f318c8925f66fc65ba8ef587ba831ceae3c4b9e6fdfd7e25904d71f7ad960"
+    },
+    {
+     "board": "GAT562_Mesh_Watch13_companion_radio_ble",
+     "hw": "GAT562_Mesh_Watch13",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "GAT562_Mesh_Watch13_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/GAT562_Mesh_Watch13_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 901120,
+     "sha256": "c37d384d97417ee0c1eecd957a47e47eeb6ea00c9b01998190bf9db23388a542"
+    },
+    {
+     "board": "GAT562_Mesh_Watch13_companion_radio_ble",
+     "hw": "GAT562_Mesh_Watch13",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "GAT562_Mesh_Watch13_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/GAT562_Mesh_Watch13_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 451259,
+     "sha256": "c8e74fa52abdd5abdd0a616329b090ae9f0f6472fda1ce00ec55660487259670"
     },
     {
      "board": "Generic_E22_sx1262_repeater",
@@ -163,6 +293,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Generic_E22_sx1268_repeater-esp32-v1.19.0-lou-22rc-asarrc-a3c149c-merged.bin",
      "size": 1301312,
      "sha256": "ef4f2618be1f9fdcdf2adace2dcff98c865162082ec92f4b3f38ad22ed92b030"
+    },
+    {
+     "board": "Heltec_E213_companion_radio_ble",
+     "hw": "Heltec_E213",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "Heltec_E213_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_E213_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1288272,
+     "sha256": "576c622b14a51194aa2c17079c1830f25a7052c8eb5c904bb5de5bcda1f879bc"
+    },
+    {
+     "board": "Heltec_E213_companion_radio_ble",
+     "hw": "Heltec_E213",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "Heltec_E213_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_E213_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1353808,
+     "sha256": "da57cee8009e11f2026949a9b779d5af16b325c0fb3de8a324258548d86a8e0b"
     },
     {
      "board": "Heltec_E213_repeater",
@@ -295,6 +451,32 @@
      "sha256": "7e6e8718672a9eabd08f07d6d0a77ae7f74f45e2e7d5706d4d484641f7d338cf"
     },
     {
+     "board": "Heltec_WSL3_companion_radio_ble",
+     "hw": "Heltec_WSL3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "Heltec_WSL3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_WSL3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1654112,
+     "sha256": "83d81e30655515395cfe01416f583cd1e86bf783e193b7bcdc0d3bfcfb8ab07a"
+    },
+    {
+     "board": "Heltec_WSL3_companion_radio_ble",
+     "hw": "Heltec_WSL3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "Heltec_WSL3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_WSL3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1719648,
+     "sha256": "c8e4f12506e41912869d772fa86a3a643eeb3dce54f0eb798e54b59e540cbb2a"
+    },
+    {
      "board": "Heltec_WSL3_repeater",
      "hw": "Heltec_WSL3",
      "type": "repeater",
@@ -345,6 +527,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_WSL3_repeater_observer_mqtt-esp32s3-v1.19.0-lou-22rc-asarrc-d73db49-merged.bin",
      "size": 1819712,
      "sha256": "f9fe568b08b95646c87837e6fce30d416258ccf248fe99256aeffee184121a69"
+    },
+    {
+     "board": "Heltec_Wireless_Paper_companion_radio_ble",
+     "hw": "Heltec_Wireless_Paper",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "Heltec_Wireless_Paper_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_Wireless_Paper_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1620416,
+     "sha256": "045aa83cab415860cccf3ffe02c43876ee778297b49211c822a3dbb07b6f14fe"
+    },
+    {
+     "board": "Heltec_Wireless_Paper_companion_radio_ble",
+     "hw": "Heltec_Wireless_Paper",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "Heltec_Wireless_Paper_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_Wireless_Paper_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1685952,
+     "sha256": "5800d4924cb28d81f32a2efaff2c6f384769db545857480e9fa5f5524ccd227c"
     },
     {
      "board": "Heltec_Wireless_Paper_repeater",
@@ -399,6 +607,32 @@
      "sha256": "56b74fb86070f12f3f787e51de8c27c055e458332eee4d5de2075141983ba267"
     },
     {
+     "board": "Heltec_Wireless_Tracker_companion_radio_ble",
+     "hw": "Heltec_Wireless_Tracker",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "Heltec_Wireless_Tracker_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_Wireless_Tracker_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1285664,
+     "sha256": "945ab2d7b8ec2bbde6aec527dc9ac47d3dc783e7a54e6f33193b5a03f8d935d4"
+    },
+    {
+     "board": "Heltec_Wireless_Tracker_companion_radio_ble",
+     "hw": "Heltec_Wireless_Tracker",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "Heltec_Wireless_Tracker_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_Wireless_Tracker_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1351200,
+     "sha256": "1d5bc9f09d8246e7a57f6a3bf11fadcd67e53bec465d0c0c1ee9d89fe09210b3"
+    },
+    {
      "board": "Heltec_Wireless_Tracker_repeater",
      "hw": "Heltec_Wireless_Tracker",
      "type": "repeater",
@@ -451,6 +685,32 @@
      "sha256": "d58d703c355e8abc93d08f8a8726c21d632e655e32bbf7e4b8585de0719b1d83"
     },
     {
+     "board": "Heltec_ct62_companion_radio_ble",
+     "hw": "Heltec_ct62",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32c3",
+     "form": "bin",
+     "file": "Heltec_ct62_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_ct62_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1355872,
+     "sha256": "a79666b25b4586fd303ccc045642d9cca3e559f0cbeb88945f051e4fc1ece495"
+    },
+    {
+     "board": "Heltec_ct62_companion_radio_ble",
+     "hw": "Heltec_ct62",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32c3",
+     "form": "merged",
+     "file": "Heltec_ct62_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_ct62_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1421408,
+     "sha256": "1f4dd6d0078f02ea6fed56e2faf2251cbb3d874f32aca49b6bb60d8ebc064ca4"
+    },
+    {
      "board": "Heltec_ct62_repeater",
      "hw": "Heltec_ct62",
      "type": "repeater",
@@ -475,6 +735,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_ct62_repeater-esp32c3-v1.19.0-lou-22rc-asarrc-a3c149c-merged.bin",
      "size": 1395792,
      "sha256": "d1b605b479b3819d32eeda97737121e1ebe6797cf66113c88831f1d983b0f5c3"
+    },
+    {
+     "board": "Heltec_mesh_solar_companion_radio_ble",
+     "hw": "Heltec_mesh_solar",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Heltec_mesh_solar_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_mesh_solar_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 840192,
+     "sha256": "36f1469759f9be7cdc2dc873900a258157c6ca689c1d617e36beb719b02fa745"
+    },
+    {
+     "board": "Heltec_mesh_solar_companion_radio_ble",
+     "hw": "Heltec_mesh_solar",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Heltec_mesh_solar_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_mesh_solar_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 420695,
+     "sha256": "f80d2a4fea246422e0a1fab4118c5ba2c50e417b2723c0a536fb06792f232c27"
     },
     {
      "board": "Heltec_mesh_solar_repeater",
@@ -503,6 +789,32 @@
      "sha256": "ba7ea1d1025b88b8ef1ceca29110fc774d6ccfc338a1ca1620438e1ba60af497"
     },
     {
+     "board": "Heltec_t096_companion_radio_ble",
+     "hw": "Heltec_t096",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Heltec_t096_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t096_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 994816,
+     "sha256": "88dbf2a260853a1f3387240dd679ec8067b721936a4f189d39d2130424f371a0"
+    },
+    {
+     "board": "Heltec_t096_companion_radio_ble",
+     "hw": "Heltec_t096",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Heltec_t096_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t096_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 498063,
+     "sha256": "fc9c872f3b7d7960bc1b0b227b284a83a0e4439ef9bd54f9c431f372f857559c"
+    },
+    {
      "board": "Heltec_t096_repeater",
      "hw": "Heltec_t096",
      "type": "repeater",
@@ -527,6 +839,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t096_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 526843,
      "sha256": "a0c7564db7a0392315de0864224905fc80e3524da41c9bc7f486c6aec0e54020"
+    },
+    {
+     "board": "Heltec_t114_companion_radio_ble",
+     "hw": "Heltec_t114",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Heltec_t114_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t114_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 961536,
+     "sha256": "0106802bad44ab23c3af06e48d124344c9bc3ce873017553bdd20d7147b5d415"
+    },
+    {
+     "board": "Heltec_t114_companion_radio_ble",
+     "hw": "Heltec_t114",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Heltec_t114_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t114_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 481330,
+     "sha256": "d4b8d47140019d6da4fb2c2e8a77efcd191945ada8d117a2f6b7a10e05a03e13"
     },
     {
      "board": "Heltec_t114_repeater",
@@ -555,6 +893,32 @@
      "sha256": "7bbebe33326ec810acb9b642b601a92e20fb96a9199a52a932359f1ae2871df6"
     },
     {
+     "board": "Heltec_t114_without_display_companion_radio_ble",
+     "hw": "Heltec_t114_without_display",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Heltec_t114_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t114_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 909312,
+     "sha256": "123eed481ab7de31de75c59a5b3f1e656a82c0ca0549288476c9c1e03b28de5b"
+    },
+    {
+     "board": "Heltec_t114_without_display_companion_radio_ble",
+     "hw": "Heltec_t114_without_display",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Heltec_t114_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t114_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 455339,
+     "sha256": "f9a3a436edc4717299453c6cd2b587c4dd4c7cbfe538329a79e730f0c7752ae8"
+    },
+    {
      "board": "Heltec_t114_without_display_repeater",
      "hw": "Heltec_t114_without_display",
      "type": "repeater",
@@ -579,6 +943,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t114_without_display_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 478055,
      "sha256": "baec9f399e63c1bde4a838dded510ddfd0b1c3b1d40a840e44dbec5a5a81edee"
+    },
+    {
+     "board": "Heltec_t1_companion_radio_ble",
+     "hw": "Heltec_t1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Heltec_t1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 996352,
+     "sha256": "51c5e31b717506edd8bbd93f1327c835c7fe8bc4093e51c537dc611fa50c92f5"
+    },
+    {
+     "board": "Heltec_t1_companion_radio_ble",
+     "hw": "Heltec_t1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Heltec_t1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_t1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 498955,
+     "sha256": "61d5eb3eb5f246a8813d1031aeab659884ca5f3ca6342a1759a57dac9564d6c8"
     },
     {
      "board": "Heltec_t1_repeater",
@@ -607,6 +997,32 @@
      "sha256": "22cd81da9db4d6da487d5c0dfd9e76ee0a305298968393ba73aaf342310a1161"
     },
     {
+     "board": "Heltec_tower_v2_companion_radio_ble",
+     "hw": "Heltec_tower_v2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Heltec_tower_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_tower_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 797184,
+     "sha256": "c0a180feae32e78ddc916511ac7f5cdc152a55d420452971290e16980db4bbbd"
+    },
+    {
+     "board": "Heltec_tower_v2_companion_radio_ble",
+     "hw": "Heltec_tower_v2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Heltec_tower_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_tower_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 399159,
+     "sha256": "b1cffd2cbb3ee88066d10653f6959fc1a4c4ab9b126e3397fea76e0188826034"
+    },
+    {
      "board": "Heltec_tower_v2_repeater",
      "hw": "Heltec_tower_v2",
      "type": "repeater",
@@ -633,6 +1049,32 @@
      "sha256": "2437b9c78548a00c9f214de7083469c37654a9cb7ad59b9ec8083e3fdc5ed560"
     },
     {
+     "board": "Heltec_v2_companion_radio_ble",
+     "hw": "Heltec_v2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Heltec_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1449456,
+     "sha256": "2f3850588437763994476b756391e28f8401e8ed1ca1f117438af709f9c2663d"
+    },
+    {
+     "board": "Heltec_v2_companion_radio_ble",
+     "hw": "Heltec_v2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "Heltec_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1514992,
+     "sha256": "799f68bc0cf161980e29ce7fbe84be897d37160f9d1c8e11e9612114d05339f9"
+    },
+    {
      "board": "Heltec_v2_repeater",
      "hw": "Heltec_v2",
      "type": "repeater",
@@ -657,6 +1099,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_v2_repeater-esp32-v1.19.0-lou-22rc-asarrc-a3c149c-merged.bin",
      "size": 1310784,
      "sha256": "a8a1331cf2dec19ef48b40912f7b9582eef8b5722db6c6e96c3fa4142dbbaab3"
+    },
+    {
+     "board": "Heltec_v3_companion_radio_ble",
+     "hw": "Heltec_v3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "Heltec_v3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_v3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1679824,
+     "sha256": "d3db8567686fcfa6a482408513a63a255a256f251d0dfd103b0d6455d51d3ea5"
+    },
+    {
+     "board": "Heltec_v3_companion_radio_ble",
+     "hw": "Heltec_v3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "Heltec_v3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Heltec_v3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1745360,
+     "sha256": "5040bd48a956df3047d063ba6601ed9974d056ece63ffbf28c68aa7e89338586"
     },
     {
      "board": "Heltec_v3_repeater",
@@ -711,6 +1179,32 @@
      "sha256": "5eed6bbe335dfa51e49ea2755c97c4119f0b2922313eee4fc062645a31394c65"
     },
     {
+     "board": "KeepteenLT1_companion_radio_ble",
+     "hw": "KeepteenLT1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "KeepteenLT1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/KeepteenLT1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 813056,
+     "sha256": "9660c76a1e135063867f9f0ffe2e30676f56774711e0e3c3024874b39bfa4d62"
+    },
+    {
+     "board": "KeepteenLT1_companion_radio_ble",
+     "hw": "KeepteenLT1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "KeepteenLT1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/KeepteenLT1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 407115,
+     "sha256": "daf7d7730df70b84e9f8022ddae510bcb37694ff3243e917d1cffdc97a70a90c"
+    },
+    {
      "board": "KeepteenLT1_repeater",
      "hw": "KeepteenLT1",
      "type": "repeater",
@@ -735,6 +1229,58 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/KeepteenLT1_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 436671,
      "sha256": "b4a77c08d39e0ada7db69b0623a7256bd3f81b31d269c2d4fb04d94ac8602a1b"
+    },
+    {
+     "board": "LilyGo_T-Echo-Lite_companion_radio_ble",
+     "hw": "LilyGo_T-Echo-Lite",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "LilyGo_T-Echo-Lite_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T-Echo-Lite_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 846336,
+     "sha256": "98536d61da91d658f35cfea9c27e553850dc3c566f601ff47e222f6cdb29763e"
+    },
+    {
+     "board": "LilyGo_T-Echo-Lite_companion_radio_ble",
+     "hw": "LilyGo_T-Echo-Lite",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "LilyGo_T-Echo-Lite_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T-Echo-Lite_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 423762,
+     "sha256": "4064766dbca857c5c5a247b7c3739815a2851f834bea026032ce233d0cf4905e"
+    },
+    {
+     "board": "LilyGo_T-Echo-Lite_non_shell_companion_radio_ble",
+     "hw": "LilyGo_T-Echo-Lite_non_shell",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "LilyGo_T-Echo-Lite_non_shell_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T-Echo-Lite_non_shell_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 726016,
+     "sha256": "b87682ff1a461eb93cedd240e9d3999b5764a1fd6748433adab756f856e8bc4e"
+    },
+    {
+     "board": "LilyGo_T-Echo-Lite_non_shell_companion_radio_ble",
+     "hw": "LilyGo_T-Echo-Lite_non_shell",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "LilyGo_T-Echo-Lite_non_shell_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T-Echo-Lite_non_shell_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 363603,
+     "sha256": "b52a8f85e9a11a68fb65b205b4772de42f087a69daae24d178ad7395883e0529"
     },
     {
      "board": "LilyGo_T-Echo-Lite_repeater",
@@ -763,6 +1309,32 @@
      "sha256": "ea7c4463f9498e6eff3e5848ce09250d2a444edb4821611e32305501c3247451"
     },
     {
+     "board": "LilyGo_T-Echo_Card_companion_radio_ble",
+     "hw": "LilyGo_T-Echo_Card",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "LilyGo_T-Echo_Card_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T-Echo_Card_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 818688,
+     "sha256": "add2ec5512c47895a44b32ab9f9e0813a7b8b5819bbf13e1276ef1c5e8a56c6b"
+    },
+    {
+     "board": "LilyGo_T-Echo_Card_companion_radio_ble",
+     "hw": "LilyGo_T-Echo_Card",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "LilyGo_T-Echo_Card_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T-Echo_Card_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 410075,
+     "sha256": "f37cedb9d2e7b7f2de1479bf65f47ad2a44fba88ad3e94bb047dbde464a3f6af"
+    },
+    {
      "board": "LilyGo_T-Echo_Card_repeater",
      "hw": "LilyGo_T-Echo_Card",
      "type": "repeater",
@@ -789,6 +1361,32 @@
      "sha256": "d27a34e295a2f8f6171a82411c57c68f00a4d1c96de7e332b8421d71486e5c73"
     },
     {
+     "board": "LilyGo_T-Echo_companion_radio_ble",
+     "hw": "LilyGo_T-Echo",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "LilyGo_T-Echo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T-Echo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 884224,
+     "sha256": "3db22547bf70d1b3a57dfeb2ced21b705319d36c9681e68a08767f43239f2f99"
+    },
+    {
+     "board": "LilyGo_T-Echo_companion_radio_ble",
+     "hw": "LilyGo_T-Echo",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "LilyGo_T-Echo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T-Echo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 442747,
+     "sha256": "bd4b8ddacbfb3907f79bcca52daac235876fcd40cbeeb22e6b51c6558ec3ec5a"
+    },
+    {
      "board": "LilyGo_T-Echo_repeater",
      "hw": "LilyGo_T-Echo",
      "type": "repeater",
@@ -813,6 +1411,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T-Echo_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 464363,
      "sha256": "dda7323caa497e459bf987f4cc7cb2307f5062813126874ba80f9c1b098794f3"
+    },
+    {
+     "board": "LilyGo_T3S3_sx1262_companion_radio_ble",
+     "hw": "LilyGo_T3S3_sx1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "LilyGo_T3S3_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T3S3_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1234112,
+     "sha256": "aeff2c546a3aa308e0c76546abe1d67b2aab5d35fe3dcf2c0da831238bef2fef"
+    },
+    {
+     "board": "LilyGo_T3S3_sx1262_companion_radio_ble",
+     "hw": "LilyGo_T3S3_sx1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "LilyGo_T3S3_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T3S3_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1299648,
+     "sha256": "9943ac2453ffc847fb047099045ba9ace83470d43f2983398e66e2f3c8aeb60c"
     },
     {
      "board": "LilyGo_T3S3_sx1262_repeater",
@@ -867,6 +1491,32 @@
      "sha256": "45e72769145da5428c9b901c8bf69ac713b7d9e8eee78c528008166242cdbeec"
     },
     {
+     "board": "LilyGo_T3S3_sx1276_companion_radio_ble",
+     "hw": "LilyGo_T3S3_sx1276",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "LilyGo_T3S3_sx1276_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T3S3_sx1276_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1230000,
+     "sha256": "3c3a115f57890b560a7dcd12029d48977709f79918acd75eaa16b34013286719"
+    },
+    {
+     "board": "LilyGo_T3S3_sx1276_companion_radio_ble",
+     "hw": "LilyGo_T3S3_sx1276",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "LilyGo_T3S3_sx1276_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T3S3_sx1276_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1295536,
+     "sha256": "f38d98bc752108b5fe1794be8fc8d8eb71309707bce2a98e974937d59c01ee89"
+    },
+    {
      "board": "LilyGo_T3S3_sx1276_repeater",
      "hw": "LilyGo_T3S3_sx1276",
      "type": "repeater",
@@ -917,6 +1567,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T3S3_sx1276_repeater_observer_mqtt-esp32s3-v1.19.0-lou-22rc-asarrc-d73db49-merged.bin",
      "size": 1769456,
      "sha256": "05ad8d082c069fbd267bafc630271e0d92b5bc78e58ce8880fb0486d055f30b0"
+    },
+    {
+     "board": "LilyGo_TBeam_1W_companion_radio_ble",
+     "hw": "LilyGo_TBeam_1W",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "LilyGo_TBeam_1W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_TBeam_1W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1287136,
+     "sha256": "8a46e7a91182840b9bd643ee5c07de36653cba0d2e334add7950a44ee9a7d559"
+    },
+    {
+     "board": "LilyGo_TBeam_1W_companion_radio_ble",
+     "hw": "LilyGo_TBeam_1W",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "LilyGo_TBeam_1W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_TBeam_1W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1352672,
+     "sha256": "24f598112381fd156999b2e8138c49ed96a1af4f7c64dabc8711f99c5d6def88"
     },
     {
      "board": "LilyGo_TBeam_1W_repeater",
@@ -971,6 +1647,32 @@
      "sha256": "056415f5ad86798df0c9a22e8468ff93b4da1617eed56985fb99ff747ca9ce83"
     },
     {
+     "board": "LilyGo_TDeck_companion_radio_ble",
+     "hw": "LilyGo_TDeck",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "LilyGo_TDeck_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_TDeck_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1273664,
+     "sha256": "1d89d1cd856bdfe0a2ea20c4c5b1d0227723ed4cde2444018c5f0be511a6dae9"
+    },
+    {
+     "board": "LilyGo_TDeck_companion_radio_ble",
+     "hw": "LilyGo_TDeck",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "LilyGo_TDeck_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_TDeck_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1339200,
+     "sha256": "2e8bda49020ec036a39c8cd61cc44900360d83e14e99d811e5914edb6c5c011e"
+    },
+    {
      "board": "LilyGo_TDeck_repeater",
      "hw": "LilyGo_TDeck",
      "type": "repeater",
@@ -995,6 +1697,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_TDeck_repeater-esp32s3-v1.19.0-lou-22rc-asarrc-a3c149c-merged.bin",
      "size": 1289952,
      "sha256": "93fe2929b929bc2c4d6e5eea9ed5ff6cfbc3ae34194f273ac14a5b451ac45529"
+    },
+    {
+     "board": "LilyGo_TETH_Elite_sx1262_companion_radio_ble",
+     "hw": "LilyGo_TETH_Elite_sx1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "LilyGo_TETH_Elite_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_TETH_Elite_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1193472,
+     "sha256": "037d0a6f2c358f9cc98eb3617ef1109c637faa02f43ac8872a31fa799c6d592d"
+    },
+    {
+     "board": "LilyGo_TETH_Elite_sx1262_companion_radio_ble",
+     "hw": "LilyGo_TETH_Elite_sx1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "LilyGo_TETH_Elite_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_TETH_Elite_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1259008,
+     "sha256": "2929150e856604d9c843313d4d1919a89608a46f4d17e46eea8d9a692f78ccbb"
     },
     {
      "board": "LilyGo_TETH_Elite_sx1262_repeater",
@@ -1075,6 +1803,32 @@
      "sha256": "ea640f58f32400d4ee29b9abc25597a8dfb78b239ae89f246526af9b2d8bc8fc"
     },
     {
+     "board": "LilyGo_T_Impulse_Plus_companion_radio_ble",
+     "hw": "LilyGo_T_Impulse_Plus",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "LilyGo_T_Impulse_Plus_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T_Impulse_Plus_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 937472,
+     "sha256": "24f341eff5e06d51a1889f38f24cfc26a299a2b692733b793f5331d3c4478917"
+    },
+    {
+     "board": "LilyGo_T_Impulse_Plus_companion_radio_ble",
+     "hw": "LilyGo_T_Impulse_Plus",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "LilyGo_T_Impulse_Plus_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T_Impulse_Plus_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 469343,
+     "sha256": "77d96cc823e2d0d4b87ab9f6d660afea820c863d7a2e4c27e74a89d3668f9940"
+    },
+    {
      "board": "LilyGo_T_Impulse_Plus_repeater",
      "hw": "LilyGo_T_Impulse_Plus",
      "type": "repeater",
@@ -1099,6 +1853,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/LilyGo_T_Impulse_Plus_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 477958,
      "sha256": "5688e200ecf2fd2567d2f245788f0398d43cfe03db7b45501015e66e4a27a6f5"
+    },
+    {
+     "board": "M5Stack_Unit_C6L_companion_radio_ble",
+     "hw": "M5Stack_Unit_C6L",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32c6",
+     "form": "bin",
+     "file": "M5Stack_Unit_C6L_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/M5Stack_Unit_C6L_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1517936,
+     "sha256": "2aca376204d442bd1290bfd76bfa4dcfaccc2f48ce0c48d02009fc1cb447b569"
+    },
+    {
+     "board": "M5Stack_Unit_C6L_companion_radio_ble",
+     "hw": "M5Stack_Unit_C6L",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32c6",
+     "form": "merged",
+     "file": "M5Stack_Unit_C6L_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/M5Stack_Unit_C6L_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1583472,
+     "sha256": "03a52eeacb8081df2125e3cf3eab1ec9e684aa48aa778b9b33a3bc2fb6661c2f"
     },
     {
      "board": "M5Stack_Unit_C6L_repeater",
@@ -1127,6 +1907,32 @@
      "sha256": "67e4cb9df81e605449e06554d7efb5efc69666ec40547a45b32e21fb3eed4d3e"
     },
     {
+     "board": "MeshTracker_X1_companion_radio_ble",
+     "hw": "MeshTracker_X1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "MeshTracker_X1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/MeshTracker_X1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 760320,
+     "sha256": "f1d2f18043474a4229092a8a77fc082f64e1a639cd573ab6bf0c310e5d0eb782"
+    },
+    {
+     "board": "MeshTracker_X1_companion_radio_ble",
+     "hw": "MeshTracker_X1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "MeshTracker_X1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/MeshTracker_X1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 380959,
+     "sha256": "67b0c0df55df27b23094e58fa9ce3f9f358cb83d849c89805f09a4593ade7126"
+    },
+    {
      "board": "MeshTracker_X1_repeater",
      "hw": "MeshTracker_X1",
      "type": "repeater",
@@ -1151,6 +1957,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/MeshTracker_X1_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 411255,
      "sha256": "17b53b4a350b319b72e4d4001129b17ee3c9931fbe567849a9ec768f563b356c"
+    },
+    {
+     "board": "Mesh_pocket_companion_radio_ble",
+     "hw": "Mesh_pocket",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Mesh_pocket_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Mesh_pocket_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 797696,
+     "sha256": "846b76ac068240e7229f2dc47aee7ab7a36358862baa7bf5a7c396ff7f5e2905"
+    },
+    {
+     "board": "Mesh_pocket_companion_radio_ble",
+     "hw": "Mesh_pocket",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Mesh_pocket_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Mesh_pocket_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 399526,
+     "sha256": "fa989d88957166576f58b09d56b3485eaaad83f5ba475b289c10cfd8a3a26808"
     },
     {
      "board": "Mesh_pocket_repeater",
@@ -1179,6 +2011,32 @@
      "sha256": "b97f1e2018d358931dff521babc37e3cf06af661c4854a4f12449024e9a0529e"
     },
     {
+     "board": "Meshadventurer_sx1262_companion_radio_ble",
+     "hw": "Meshadventurer_sx1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Meshadventurer_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Meshadventurer_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1466480,
+     "sha256": "d5ae22c2c7a904aba970bcf602e06bebe62130bc5bda50551f2d0572be1e2613"
+    },
+    {
+     "board": "Meshadventurer_sx1262_companion_radio_ble",
+     "hw": "Meshadventurer_sx1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "Meshadventurer_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Meshadventurer_sx1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1532016,
+     "sha256": "019669b477c00aeb7fa8291b190f2f4e86aeb4c8bff9f33debab77a19dc4f029"
+    },
+    {
      "board": "Meshadventurer_sx1262_repeater",
      "hw": "Meshadventurer_sx1262",
      "type": "repeater",
@@ -1203,6 +2061,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Meshadventurer_sx1262_repeater-esp32-v1.19.0-lou-22rc-asarrc-a3c149c-merged.bin",
      "size": 1326800,
      "sha256": "666e2e7d0cb52ad4ee5fa2df0871c33393e4ce820796fa14e7ddcc3037c97ae5"
+    },
+    {
+     "board": "Meshadventurer_sx1268_companion_radio_ble",
+     "hw": "Meshadventurer_sx1268",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Meshadventurer_sx1268_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Meshadventurer_sx1268_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1464592,
+     "sha256": "6e465a00b79dcfdcb4aa6fe200cd5a785149a896872326f60f4570bc0a280ed3"
+    },
+    {
+     "board": "Meshadventurer_sx1268_companion_radio_ble",
+     "hw": "Meshadventurer_sx1268",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "Meshadventurer_sx1268_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Meshadventurer_sx1268_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1530128,
+     "sha256": "86870af51d0d10dc3067cbe53ca767f8e94e6e209434b0f41c6488e90571e123"
     },
     {
      "board": "Meshadventurer_sx1268_repeater",
@@ -1231,6 +2115,58 @@
      "sha256": "9be1bb0f55468fd959ce16bec451db9da056d95ab1697407fe1faeb8dbb0e1a8"
     },
     {
+     "board": "Meshtiny_companion_radio_ble",
+     "hw": "Meshtiny",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Meshtiny_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Meshtiny_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 782848,
+     "sha256": "2f9c0a8e5ffd4313c9170d20ec0dbb7d5c10f9aec05de29d6556f1c7b9059317"
+    },
+    {
+     "board": "Meshtiny_companion_radio_ble",
+     "hw": "Meshtiny",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Meshtiny_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Meshtiny_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 392041,
+     "sha256": "f9e45b5330847424ed242bf190a16aff50d25c7013d6320a677d53b2c30466b7"
+    },
+    {
+     "board": "Minewsemi_me25ls01_companion_radio_ble",
+     "hw": "Minewsemi_me25ls01",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Minewsemi_me25ls01_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Minewsemi_me25ls01_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 734720,
+     "sha256": "4d4cd24e1b0971752efcae71ee7799b0c41ad7456a6bed5c8e7c9f4d9f3fa257"
+    },
+    {
+     "board": "Minewsemi_me25ls01_companion_radio_ble",
+     "hw": "Minewsemi_me25ls01",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Minewsemi_me25ls01_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Minewsemi_me25ls01_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 367987,
+     "sha256": "05b6fe331eb68ccef4516f297ef221b93f06b183f36388b3f4444575df56fe51"
+    },
+    {
      "board": "Minewsemi_me25ls01_repeater",
      "hw": "Minewsemi_me25ls01",
      "type": "repeater",
@@ -1255,6 +2191,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Minewsemi_me25ls01_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 407499,
      "sha256": "ace60933b0d1a64c0d5d3c1f4aeeed264932ac9aa918704ec3834f549d4ecb50"
+    },
+    {
+     "board": "Nano_G2_Ultra_companion_radio_ble",
+     "hw": "Nano_G2_Ultra",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Nano_G2_Ultra_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Nano_G2_Ultra_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 812032,
+     "sha256": "29bc4bb478ff8b28ed9b9522dad09660e9fb290ccf6a2a95fb1d5aca0a483f70"
+    },
+    {
+     "board": "Nano_G2_Ultra_companion_radio_ble",
+     "hw": "Nano_G2_Ultra",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Nano_G2_Ultra_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Nano_G2_Ultra_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 406598,
+     "sha256": "0d3dc5d352138da92195542ae65c810c65298522e972e2ad53ac17f79748aee5"
     },
     {
      "board": "Nano_G2_Ultra_repeater",
@@ -1283,6 +2245,58 @@
      "sha256": "ff408423cdb39b8261b347d0c5045edb2a370c099ceb40cfa2e831301026389e"
     },
     {
+     "board": "Pico2W_companion_radio_ble",
+     "hw": "Pico2W",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Pico2W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Pico2W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 717308,
+     "sha256": "983eb77848e9599c1a3418839caf6fa4e806e9edb76a770de220cceb3ba7684f"
+    },
+    {
+     "board": "Pico2W_companion_radio_ble",
+     "hw": "Pico2W",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Pico2W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Pico2W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 1434624,
+     "sha256": "a78c83fc0524c159ac2e23c66f6c04262323b75064344bdc1c6626d0b0f3d2ae"
+    },
+    {
+     "board": "PicoW_companion_radio_ble",
+     "hw": "PicoW",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "PicoW_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/PicoW_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 735008,
+     "sha256": "bc1ec48090de8cababe86aff89fc47f29815318486048f93a0924a33ad2e300d"
+    },
+    {
+     "board": "PicoW_companion_radio_ble",
+     "hw": "PicoW",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "PicoW_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/PicoW_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 1470464,
+     "sha256": "57bdb67e124719fb4d09fc6d598c881d9574b27556f6a60bf78d1d806fcfe884"
+    },
+    {
      "board": "PicoW_repeater",
      "hw": "PicoW",
      "type": "repeater",
@@ -1309,6 +2323,32 @@
      "sha256": "18512edd437f3c152d6d8d5e95677bf0706832c7542002993592d68ba940f85c"
     },
     {
+     "board": "ProMicro_companion_radio_ble",
+     "hw": "ProMicro",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ProMicro_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ProMicro_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 861696,
+     "sha256": "6c6bc6ac02d3dbacf0a20919cc6b20135b8962199c25046caf0e307e0293b157"
+    },
+    {
+     "board": "ProMicro_companion_radio_ble",
+     "hw": "ProMicro",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ProMicro_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ProMicro_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 431599,
+     "sha256": "48c0fc884ecb5eea20638cf7bcfee0503ea32462905025d42acc622e19d69478"
+    },
+    {
      "board": "ProMicro_repeater",
      "hw": "ProMicro",
      "type": "repeater",
@@ -1333,6 +2373,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ProMicro_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 460947,
      "sha256": "347c68c61256d6093f498e025d748aac0d9ec33cf5ea6775ccbd69136eff91b2"
+    },
+    {
+     "board": "R1Neo_companion_radio_ble",
+     "hw": "R1Neo",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "R1Neo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/R1Neo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 886272,
+     "sha256": "171d289a986ad30bff7ca58bdc39c8495039ef2cfadc6b6863d68d47586a050c"
+    },
+    {
+     "board": "R1Neo_companion_radio_ble",
+     "hw": "R1Neo",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "R1Neo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/R1Neo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 443898,
+     "sha256": "d38ebbb1a4c1c2c9c3d9cabe8854c0f76bad6e50d2235cc9fe346b76dbb3e635"
     },
     {
      "board": "R1Neo_repeater",
@@ -1387,6 +2453,32 @@
      "sha256": "a02bceb20018ebb4d55fe14e596201ab714986c47211ade61a0237f596fd7e31"
     },
     {
+     "board": "RAK_3112_companion_radio_ble",
+     "hw": "RAK_3112",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "RAK_3112_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_3112_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1659088,
+     "sha256": "4854fb0e1962416f1ac644db3cb95781a98125f84a7b610769457dba61120364"
+    },
+    {
+     "board": "RAK_3112_companion_radio_ble",
+     "hw": "RAK_3112",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "RAK_3112_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_3112_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1724624,
+     "sha256": "cd747cd3321a4b45784d0b37fad844ee27d4b8f9cbfb9cdb75a90576c5926b36"
+    },
+    {
      "board": "RAK_3112_repeater",
      "hw": "RAK_3112",
      "type": "repeater",
@@ -1437,6 +2529,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_3112_repeater_observer_mqtt-esp32s3-v1.19.0-lou-22rc-asarrc-d73db49-merged.bin",
      "size": 1877088,
      "sha256": "83da186feb57bc2a2de9a754db5dfda33f3f730dd0e3d2bd6a0f3e7fbc063fe7"
+    },
+    {
+     "board": "RAK_3401_companion_radio_ble",
+     "hw": "RAK_3401",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "RAK_3401_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_3401_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 1006080,
+     "sha256": "118ede65f0b74d3d4a5f89a09d12cb9b18d11fd54c690f8631af3874e616efb7"
+    },
+    {
+     "board": "RAK_3401_companion_radio_ble",
+     "hw": "RAK_3401",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "RAK_3401_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_3401_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 503659,
+     "sha256": "7db6e9c23a2eebe963d3e6ea558321197a19e015b00cfddd142e72e70f7e7178"
     },
     {
      "board": "RAK_3401_repeater",
@@ -1517,6 +2635,32 @@
      "sha256": "e5303be202569a66782dd79b6b41dd3e53ec0b27bcf756753c6482007a609f09"
     },
     {
+     "board": "RAK_4631_companion_radio_ble",
+     "hw": "RAK_4631",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "RAK_4631_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_4631_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 1073664,
+     "sha256": "c2ae6e04c4a1174fb21ab3b6ce3f71a398797fec9d58890d5ccc82ef6d4906b4"
+    },
+    {
+     "board": "RAK_4631_companion_radio_ble",
+     "hw": "RAK_4631",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "RAK_4631_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_4631_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 537587,
+     "sha256": "a8733cf939581242ea3465ef6ca0b62ff0951ec63c1221dac5e8ee270bb732a7"
+    },
+    {
      "board": "RAK_4631_repeater",
      "hw": "RAK_4631",
      "type": "repeater",
@@ -1543,6 +2687,32 @@
      "sha256": "0a4c7cb81c7d12984f6bd14dc629cacc23aa9cc26f7af1c8d0a83db312c01480"
     },
     {
+     "board": "RAK_WisMesh_Tag_companion_radio_ble",
+     "hw": "RAK_WisMesh_Tag",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "RAK_WisMesh_Tag_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_WisMesh_Tag_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 886784,
+     "sha256": "086ca85fd96bf6c9a25bb7f2ac0ddb616760f9c6612bff0863f2044f62c17ed6"
+    },
+    {
+     "board": "RAK_WisMesh_Tag_companion_radio_ble",
+     "hw": "RAK_WisMesh_Tag",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "RAK_WisMesh_Tag_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_WisMesh_Tag_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 444091,
+     "sha256": "d2faef70de50c9fd25097950b25b14099ee13df4475c53785004e00ce4c16c81"
+    },
+    {
      "board": "RAK_WisMesh_Tag_repeater",
      "hw": "RAK_WisMesh_Tag",
      "type": "repeater",
@@ -1567,6 +2737,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/RAK_WisMesh_Tag_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 476999,
      "sha256": "ba13dda3b72b1c541718102b0a2fa618901b8aa25094dcd71cb979eb5afaaa9c"
+    },
+    {
+     "board": "SenseCap_Solar_companion_radio_ble",
+     "hw": "SenseCap_Solar",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "SenseCap_Solar_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/SenseCap_Solar_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 843264,
+     "sha256": "9b21ed60b1893a9dafcd1c0f7f47a405619d808840685044c27aa3f685b74644"
+    },
+    {
+     "board": "SenseCap_Solar_companion_radio_ble",
+     "hw": "SenseCap_Solar",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "SenseCap_Solar_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/SenseCap_Solar_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 422243,
+     "sha256": "8bf21aa8c8d4d68e4d8096d535adb58f7012ae2800b83b68e410d3717997e6a8"
     },
     {
      "board": "SenseCap_Solar_repeater",
@@ -1777,6 +2973,32 @@
      "sha256": "246409d48e51fc9b8a66f379d1e2b5842ec825700a65d0af3c6a90c2952ba6ae"
     },
     {
+     "board": "T_Beam_S3_Supreme_SX1262_companion_radio_ble",
+     "hw": "T_Beam_S3_Supreme_SX1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "T_Beam_S3_Supreme_SX1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/T_Beam_S3_Supreme_SX1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1650928,
+     "sha256": "6424ac0bd7cbce8464110d9c5df2d12f614c77beb9c42e4f0cd824ce8389d87e"
+    },
+    {
+     "board": "T_Beam_S3_Supreme_SX1262_companion_radio_ble",
+     "hw": "T_Beam_S3_Supreme_SX1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "T_Beam_S3_Supreme_SX1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/T_Beam_S3_Supreme_SX1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1716464,
+     "sha256": "ead72a585b2210f4540f4ad6dc341b33779f4f9389d1885b452bdf090afe6f51"
+    },
+    {
      "board": "T_Beam_S3_Supreme_SX1262_repeater",
      "hw": "T_Beam_S3_Supreme_SX1262",
      "type": "repeater",
@@ -1829,6 +3051,32 @@
      "sha256": "0061c7ff7c10f174875cd1bbc771f33fc37665cee58c299dd2d022317dcef11d"
     },
     {
+     "board": "Tbeam_SX1262_companion_radio_ble",
+     "hw": "Tbeam_SX1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Tbeam_SX1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Tbeam_SX1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1503712,
+     "sha256": "d1cdc31ee04ac591a1c67c26fb222079a95faa3ea32e408a0927ad73e366216e"
+    },
+    {
+     "board": "Tbeam_SX1262_companion_radio_ble",
+     "hw": "Tbeam_SX1262",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "Tbeam_SX1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Tbeam_SX1262_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1569248,
+     "sha256": "adac89e82f355c7b1d52a03a71174e9ad35d76d24301e35ee09b97dac4aedcf0"
+    },
+    {
      "board": "Tbeam_SX1262_repeater",
      "hw": "Tbeam_SX1262",
      "type": "repeater",
@@ -1879,6 +3127,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Tbeam_SX1262_repeater_observer_mqtt-esp32-v1.19.0-lou-22rc-asarrc-d73db49-merged.bin",
      "size": 1881792,
      "sha256": "9fbaa8f0c93dcc991d775fb60c9aba9b344341ed7a230fee140fa69e45dad73b"
+    },
+    {
+     "board": "Tbeam_SX1276_companion_radio_ble",
+     "hw": "Tbeam_SX1276",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Tbeam_SX1276_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Tbeam_SX1276_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1497872,
+     "sha256": "a919b67220001bac0af2a10db008a0173585962fd146674d61f30f7f34dbba5d"
+    },
+    {
+     "board": "Tbeam_SX1276_companion_radio_ble",
+     "hw": "Tbeam_SX1276",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "Tbeam_SX1276_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Tbeam_SX1276_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1563408,
+     "sha256": "26a1423601475fdf114ebaf387cd5a1a05e756d9b7687a93c40582d496a949ab"
     },
     {
      "board": "Tbeam_SX1276_repeater",
@@ -1985,6 +3259,32 @@
      "sha256": "bd00551b34c1ef4371c78d3fad40d91a262721b7b837ebca252611721bfcc64d"
     },
     {
+     "board": "ThinkNode_M1_companion_radio_ble",
+     "hw": "ThinkNode_M1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ThinkNode_M1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 858624,
+     "sha256": "1a06530ab5749daf2ab37781cfe64913b21e9daf36962a50729dd02cab931eea"
+    },
+    {
+     "board": "ThinkNode_M1_companion_radio_ble",
+     "hw": "ThinkNode_M1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ThinkNode_M1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 429863,
+     "sha256": "cd6da307b880a26897d1eeb49ff5b8b872971f9f6c95c7210a71d433566add6f"
+    },
+    {
      "board": "ThinkNode_M1_repeater",
      "hw": "ThinkNode_M1",
      "type": "repeater",
@@ -2009,6 +3309,58 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M1_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 419078,
      "sha256": "a9d2cb2e4b1396b566df2971795eb57c1e468f515a4c505c236ada847d53bd8a"
+    },
+    {
+     "board": "ThinkNode_M2_companion_radio_ble",
+     "hw": "ThinkNode_M2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "ThinkNode_M2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1236624,
+     "sha256": "7eb902b560e8ccac5b4a78a4cb963e00003230710fd7b19fe2ba329e3ca528e6"
+    },
+    {
+     "board": "ThinkNode_M2_companion_radio_ble",
+     "hw": "ThinkNode_M2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "ThinkNode_M2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1302160,
+     "sha256": "458f2a3bb35f573ceb520a108a3ae53c1b8609fb82b12e92a5466634a04afd94"
+    },
+    {
+     "board": "ThinkNode_M3_companion_radio_ble",
+     "hw": "ThinkNode_M3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ThinkNode_M3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 758272,
+     "sha256": "3fdd3b7adf0a936b326b5d4bc485806fbcbaa939d80c48068f2ffdb70723d40c"
+    },
+    {
+     "board": "ThinkNode_M3_companion_radio_ble",
+     "hw": "ThinkNode_M3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ThinkNode_M3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 379786,
+     "sha256": "03ce845f2c6858c1b4a7814bdb42db4342406188b14f04f9c9e9c8a47a05553b"
     },
     {
      "board": "ThinkNode_M3_repeater",
@@ -2037,6 +3389,32 @@
      "sha256": "ba2c32c26dc13410a59a480127123462cdc55c0668d7858da789064010ca8e8f"
     },
     {
+     "board": "ThinkNode_M4_companion_radio_ble",
+     "hw": "ThinkNode_M4",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ThinkNode_M4_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M4_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 758784,
+     "sha256": "63fbdf32c7c6f9a2661b8f52050ab92e3dfa7afa252702f7eb69db4989c23269"
+    },
+    {
+     "board": "ThinkNode_M4_companion_radio_ble",
+     "hw": "ThinkNode_M4",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ThinkNode_M4_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M4_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 380155,
+     "sha256": "30e5c12f5728d678c718af1a86f0edd074e04758bb2cd1a9932c161575e7aaf6"
+    },
+    {
      "board": "ThinkNode_M4_repeater",
      "hw": "ThinkNode_M4",
      "type": "repeater",
@@ -2063,6 +3441,58 @@
      "sha256": "54eaf47d7437e120a90f72172372dfb978c4ae436ac19303275be4b7f4087c38"
     },
     {
+     "board": "ThinkNode_M5_companion_radio_ble",
+     "hw": "ThinkNode_M5",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "ThinkNode_M5_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M5_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1260784,
+     "sha256": "dd86051c595c51208e7d8f263615ff43212478c2c802f1ad905b0c33c03eeb28"
+    },
+    {
+     "board": "ThinkNode_M5_companion_radio_ble",
+     "hw": "ThinkNode_M5",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "ThinkNode_M5_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M5_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1326320,
+     "sha256": "c3ca153622ab8f06ca246496c38b0fe86a4c10cbf586f75ed7d36999d9e03103"
+    },
+    {
+     "board": "ThinkNode_M6_companion_radio_ble",
+     "hw": "ThinkNode_M6",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ThinkNode_M6_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M6_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 844800,
+     "sha256": "4d61669c9e3266c05889b0c5b6b689079e032bac36887c32f178b1916d687d07"
+    },
+    {
+     "board": "ThinkNode_M6_companion_radio_ble",
+     "hw": "ThinkNode_M6",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ThinkNode_M6_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M6_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 423050,
+     "sha256": "1ca061c385f0ac10c76e934f4d6fc4400b6f068d1adf9a0fe84f1bdb3d871fba"
+    },
+    {
      "board": "ThinkNode_M6_repeater",
      "hw": "ThinkNode_M6",
      "type": "repeater",
@@ -2087,6 +3517,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M6_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 478039,
      "sha256": "3a677c96618cc433598e49de47c4416aa809ec96740cc3a01273d27d85e515d4"
+    },
+    {
+     "board": "ThinkNode_M7_companion_radio_ble",
+     "hw": "ThinkNode_M7",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "ThinkNode_M7_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M7_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1629936,
+     "sha256": "57547eb85238c2fc630ae68ab708cf9fe5d186d737e3c9566c5e7faa60e3e1f3"
+    },
+    {
+     "board": "ThinkNode_M7_companion_radio_ble",
+     "hw": "ThinkNode_M7",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "ThinkNode_M7_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M7_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1695472,
+     "sha256": "a8378f7abcc3282f4b4ac5d3d055b7eefdd30daca766423f720370a13eaf1563"
     },
     {
      "board": "ThinkNode_M7_repeater",
@@ -2141,6 +3597,32 @@
      "sha256": "aaeddb8aada79d9b6397f85d30261980c5355f38bdee9dc21125acd6921c627f"
     },
     {
+     "board": "ThinkNode_M8_companion_radio_ble",
+     "hw": "ThinkNode_M8",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ThinkNode_M8_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M8_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 856576,
+     "sha256": "eabbed70650765191242eae26ced8390b35e67cfc4df40a555695778801d0cce"
+    },
+    {
+     "board": "ThinkNode_M8_companion_radio_ble",
+     "hw": "ThinkNode_M8",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ThinkNode_M8_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ThinkNode_M8_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 428838,
+     "sha256": "0d2fc7b357513961cccd7b40d0996ada6454e26b5cbdda12d7040203cc190a91"
+    },
+    {
      "board": "Tiny_Relay_repeater",
      "hw": "Tiny_Relay",
      "type": "repeater",
@@ -2191,6 +3673,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Tiny_Relay_repeater-stm32wle5ccu-v1.19.0-lou-22rc-asrc-a3c149c.hex",
      "size": 634641,
      "sha256": "3fcb66cd14d66cac278beb110d5494e28221230cc86c126bee978c11f76f86ab"
+    },
+    {
+     "board": "Waveshare_S3_LR1121_companion_radio_ble",
+     "hw": "Waveshare_S3_LR1121",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "Waveshare_S3_LR1121_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Waveshare_S3_LR1121_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1199152,
+     "sha256": "87ccc2bc6a29e00ecd6912dbf0f4c79800f5db0440b5a434272bb38e0f1b598a"
+    },
+    {
+     "board": "Waveshare_S3_LR1121_companion_radio_ble",
+     "hw": "Waveshare_S3_LR1121",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "Waveshare_S3_LR1121_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Waveshare_S3_LR1121_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1264688,
+     "sha256": "e1381873722be9b23fbb1c7193532f64ceaa1dcefd7388e7140e4204e008d77d"
     },
     {
      "board": "Waveshare_S3_LR1121_repeater",
@@ -2245,6 +3753,32 @@
      "sha256": "3c40b12eaec30943241802fad7e9817674e971101aa4185d4334cf47fb0df6a6"
     },
     {
+     "board": "WioTrackerL1-1W_companion_radio_ble",
+     "hw": "WioTrackerL1-1W",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "WioTrackerL1-1W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/WioTrackerL1-1W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 939520,
+     "sha256": "08f24f6f934a7db42d9eedf19b41ae40e321e519a3bbb537fa154b6eacc2bcd9"
+    },
+    {
+     "board": "WioTrackerL1-1W_companion_radio_ble",
+     "hw": "WioTrackerL1-1W",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "WioTrackerL1-1W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/WioTrackerL1-1W_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 470359,
+     "sha256": "1de15759b1f0ae82e97d38c95f06cf74ddad2595de58da5d5b50bb7fde433272"
+    },
+    {
      "board": "WioTrackerL1-1W_repeater",
      "hw": "WioTrackerL1-1W",
      "type": "repeater",
@@ -2269,6 +3803,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/WioTrackerL1-1W_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 491103,
      "sha256": "8f353bc31c629ad42d0f3f18c24f37dfd58587becae95693d436bd5d1cbbc751"
+    },
+    {
+     "board": "WioTrackerL1Eink_companion_radio_ble",
+     "hw": "WioTrackerL1Eink",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "WioTrackerL1Eink_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/WioTrackerL1Eink_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 975360,
+     "sha256": "1505b6364b20bd9229487979483c2ae8daf9a6b9a1310b540c9e04b088587512"
+    },
+    {
+     "board": "WioTrackerL1Eink_companion_radio_ble",
+     "hw": "WioTrackerL1Eink",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "WioTrackerL1Eink_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/WioTrackerL1Eink_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 488359,
+     "sha256": "1029ca075ca63154aa27eb78507967dbd087e84449b134fc78630140add15a24"
     },
     {
      "board": "WioTrackerL1Eink_repeater",
@@ -2297,6 +3857,32 @@
      "sha256": "cf875b1763200a64449ab61ac9861f6520f666e7912e77e7396ef22b51bfae18"
     },
     {
+     "board": "WioTrackerL1_companion_radio_ble",
+     "hw": "WioTrackerL1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "WioTrackerL1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/WioTrackerL1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 935424,
+     "sha256": "866409bbaed91a53a22683c9c6a87e0b1f76f017d56c42d9052c00a1a1b50df6"
+    },
+    {
+     "board": "WioTrackerL1_companion_radio_ble",
+     "hw": "WioTrackerL1",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "WioTrackerL1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/WioTrackerL1_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 468310,
+     "sha256": "a0cfea93a145342198a448dcc562b0ae7514dac51c94d50142b8000af82add45"
+    },
+    {
      "board": "WioTrackerL1_repeater",
      "hw": "WioTrackerL1",
      "type": "repeater",
@@ -2323,6 +3909,32 @@
      "sha256": "19452e7bb96ca9bd09392345cb71ed3c16a551e5b4c19e60e59997bb537f7e01"
     },
     {
+     "board": "Xiao_C3_companion_radio_ble",
+     "hw": "Xiao_C3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32c3",
+     "form": "bin",
+     "file": "Xiao_C3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_C3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1340016,
+     "sha256": "5a6b6c284e2622cca4946f008958fd10315372fc7319b96d005f8cf18d6f50cc"
+    },
+    {
+     "board": "Xiao_C3_companion_radio_ble",
+     "hw": "Xiao_C3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32c3",
+     "form": "merged",
+     "file": "Xiao_C3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_C3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1405552,
+     "sha256": "03aa999ca85e6332018c85380244ece4ed6729c104d56a546f243a091bcd60f5"
+    },
+    {
      "board": "Xiao_C3_repeater",
      "hw": "Xiao_C3",
      "type": "repeater",
@@ -2347,6 +3959,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_C3_repeater-esp32c3-v1.19.0-lou-22rc-asarrc-a3c149c-merged.bin",
      "size": 1410592,
      "sha256": "95864259352bced6e5fad471eb791be40a51ac7496defece8ece47137d1a433f"
+    },
+    {
+     "board": "Xiao_S3_WIO_companion_radio_ble",
+     "hw": "Xiao_S3_WIO",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "Xiao_S3_WIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_S3_WIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1651728,
+     "sha256": "c411909d3fd54c27588aaa2bbf3609284d48a61e22cf63e1cb5d94062d4c622d"
+    },
+    {
+     "board": "Xiao_S3_WIO_companion_radio_ble",
+     "hw": "Xiao_S3_WIO",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "Xiao_S3_WIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_S3_WIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1717264,
+     "sha256": "22c7c9fa4d7df597b227a4ba73c98ddd3bea09813e725ae75180c17a42a29efe"
     },
     {
      "board": "Xiao_S3_WIO_repeater",
@@ -2401,6 +4039,32 @@
      "sha256": "73ded360e8d2164588f760c7c0b0af497f4c80b29dc964e1f8ac1bc61271f3e4"
     },
     {
+     "board": "Xiao_S3_companion_radio_ble",
+     "hw": "Xiao_S3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "Xiao_S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1654672,
+     "sha256": "791268fdd2bbfb7691bf4ebdf1e7f02225911232d6f340c6f1adc59df2fae08a"
+    },
+    {
+     "board": "Xiao_S3_companion_radio_ble",
+     "hw": "Xiao_S3",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "Xiao_S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_S3_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1720208,
+     "sha256": "89a9c70f2a097d7aef1e86b8880077baa36330610cb6b009246ae3fc7f746fe7"
+    },
+    {
      "board": "Xiao_S3_repeater",
      "hw": "Xiao_S3",
      "type": "repeater",
@@ -2451,6 +4115,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_S3_repeater_observer_mqtt-esp32s3-v1.19.0-lou-22rc-asarrc-d73db49-merged.bin",
      "size": 1828560,
      "sha256": "22033f7e04db386ac968f29a5f0067cd0373142b519d1b1ad02a488bb7475f7d"
+    },
+    {
+     "board": "Xiao_nrf52_companion_radio_ble",
+     "hw": "Xiao_nrf52",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "Xiao_nrf52_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_nrf52_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 857600,
+     "sha256": "1dbb2e88500d6b9a300c0bff4b6d35554fe96c82857cae947210b520118558d0"
+    },
+    {
+     "board": "Xiao_nrf52_companion_radio_ble",
+     "hw": "Xiao_nrf52",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "Xiao_nrf52_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/Xiao_nrf52_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 429555,
+     "sha256": "d192d8177bf2ba57215ba7595f59963bb0b4430a0e4a3d3bb784abfc08fb4920"
     },
     {
      "board": "Xiao_nrf52_repeater",
@@ -2505,6 +4195,32 @@
      "sha256": "291b5864b53fe0b159c2597757e5b74c9b6ee5cefbff8d96ea74ece1167c16c0"
     },
     {
+     "board": "heltec_meshpocket_v2_companion_radio_ble",
+     "hw": "heltec_meshpocket_v2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "heltec_meshpocket_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_meshpocket_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 802304,
+     "sha256": "8e4bb2bbe99baaeed13cc5c0a4852e2ef0a9fff8d88d647353043d81e156ee15"
+    },
+    {
+     "board": "heltec_meshpocket_v2_companion_radio_ble",
+     "hw": "heltec_meshpocket_v2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "heltec_meshpocket_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_meshpocket_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 401727,
+     "sha256": "01cf463e821d3812e3b728f450e03bb79ebcd2f5a366152f0bb8fae8a3d5d6d4"
+    },
+    {
      "board": "heltec_meshpocket_v2_repeater",
      "hw": "heltec_meshpocket_v2",
      "type": "repeater",
@@ -2529,6 +4245,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_meshpocket_v2_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 435870,
      "sha256": "f40ad16aee479eb33bf24fb95983c1185a36aeed4625d2e9b3a73fbd09507759"
+    },
+    {
+     "board": "heltec_rc32_companion_radio_ble",
+     "hw": "heltec_rc32",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "heltec_rc32_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_rc32_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1301712,
+     "sha256": "42da66462509697209129be22732dcbf611412c2611d49129e1284c23b94b3e9"
+    },
+    {
+     "board": "heltec_rc32_companion_radio_ble",
+     "hw": "heltec_rc32",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "heltec_rc32_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_rc32_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1367248,
+     "sha256": "f28636e061db3aeeb916b78bd5af0a6259a19b1e9476be1741ba411e908e18cd"
     },
     {
      "board": "heltec_rc32_repeater",
@@ -2583,6 +4325,32 @@
      "sha256": "796f6ab33ab5c2f3c9cde9f9bd62e437d76a15710e5645cbfcd3ab4095b3eb79"
     },
     {
+     "board": "heltec_rc32_without_display_companion_radio_ble",
+     "hw": "heltec_rc32_without_display",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "heltec_rc32_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_rc32_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1296416,
+     "sha256": "f2697b535f991af4ebb4da0f44883b41cd00c20edcce9bc33cd4f0c9da8c1a52"
+    },
+    {
+     "board": "heltec_rc32_without_display_companion_radio_ble",
+     "hw": "heltec_rc32_without_display",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "heltec_rc32_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_rc32_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1361952,
+     "sha256": "1005b734ab4b943a690821c8dd281cea231bfb62ea0ac2aebc737171c3f5e722"
+    },
+    {
      "board": "heltec_rc32_without_display_repeater",
      "hw": "heltec_rc32_without_display",
      "type": "repeater",
@@ -2635,6 +4403,32 @@
      "sha256": "fe5d123dfb7d5918e5f96d10cded3e4a25b5299bb76e43f599dd71fd101ac6c2"
     },
     {
+     "board": "heltec_rc52_companion_radio_ble",
+     "hw": "heltec_rc52",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "heltec_rc52_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_rc52_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 932352,
+     "sha256": "bc03c8d09b96abe1c00dc2fc912dc784bb1a63358e78350eb14ba39db2d79583"
+    },
+    {
+     "board": "heltec_rc52_companion_radio_ble",
+     "hw": "heltec_rc52",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "heltec_rc52_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_rc52_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 466966,
+     "sha256": "4707696349a702ed18d9a598a3c7ef3e7145e09a21ae128acbac06af906c5021"
+    },
+    {
      "board": "heltec_rc52_repeater",
      "hw": "heltec_rc52",
      "type": "repeater",
@@ -2659,6 +4453,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_rc52_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 493179,
      "sha256": "edf21ce2cefc9b02088e4a6927193fe9bce88dd263bc16c62ff0d61cc1f02b94"
+    },
+    {
+     "board": "heltec_rc52_without_display_companion_radio_ble",
+     "hw": "heltec_rc52_without_display",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "heltec_rc52_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_rc52_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 885248,
+     "sha256": "8ef79d320e1770f42fa91bb63c7c30c587a6d7f127d312bea6dff5acf1478ac3"
+    },
+    {
+     "board": "heltec_rc52_without_display_companion_radio_ble",
+     "hw": "heltec_rc52_without_display",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "heltec_rc52_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_rc52_without_display_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 443335,
+     "sha256": "d978b62a7bd59c3227320c0a11eb2df9aff0fff0fcb68bfebc03f9a8b3f44c42"
     },
     {
      "board": "heltec_rc52_without_display_repeater",
@@ -2713,6 +4533,32 @@
      "sha256": "ab897c0922017c569f7634c2625d70774abb64bb7b8ac2b44c1f5380037ec4bf"
     },
     {
+     "board": "heltec_tracker_v2_companion_radio_ble",
+     "hw": "heltec_tracker_v2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "heltec_tracker_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_tracker_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1357392,
+     "sha256": "e7818f3f879c2ef003f1660227169ca0e80112379716b2b554d0e2f5ad4c66f1"
+    },
+    {
+     "board": "heltec_tracker_v2_companion_radio_ble",
+     "hw": "heltec_tracker_v2",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "heltec_tracker_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_tracker_v2_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1422928,
+     "sha256": "8fee1f4d22000033e994e7c6daf99445597c4f58c2987ae5cf952813c7e5968e"
+    },
+    {
      "board": "heltec_tracker_v2_repeater",
      "hw": "heltec_tracker_v2",
      "type": "repeater",
@@ -2763,6 +4609,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_tracker_v2_repeater_observer_mqtt-esp32s3-v1.19.0-lou-22rc-asarrc-d73db49-merged.bin",
      "size": 1892192,
      "sha256": "9d9cba75d19eabeaf50b68086ce5cac169fa2a6d124b239ff29dd3afb7b01364"
+    },
+    {
+     "board": "heltec_v4_companion_radio_ble",
+     "hw": "heltec_v4",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "heltec_v4_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1704704,
+     "sha256": "ea72c8b87fe180b41ad256967589ba0893a4aa7d996ebc86c3a935c6d28493d9"
+    },
+    {
+     "board": "heltec_v4_companion_radio_ble",
+     "hw": "heltec_v4",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "heltec_v4_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1770240,
+     "sha256": "1555e8574a913861625e4e3a841256bf32e25d792df07cd05838a2b799997ff9"
     },
     {
      "board": "heltec_v4_expansionkit_repeater",
@@ -2817,6 +4689,32 @@
      "sha256": "da56bc2c3f0a9f9349a877b8b9c41a22bcd99bd69f27fb4ed274f70382de3e6f"
     },
     {
+     "board": "heltec_v4_r8_companion_radio_ble",
+     "hw": "heltec_v4_r8",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "heltec_v4_r8_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_r8_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1682704,
+     "sha256": "3c7c0d206c741fe93ed3ba13658b940fbba76c3e3aa306c8483ec2c163abfbf7"
+    },
+    {
+     "board": "heltec_v4_r8_companion_radio_ble",
+     "hw": "heltec_v4_r8",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "heltec_v4_r8_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_r8_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1748240,
+     "sha256": "dcb58e423c7994eccb949784c3d32aea954d485edf2993cefb66ee9c08392bf8"
+    },
+    {
      "board": "heltec_v4_r8_repeater",
      "hw": "heltec_v4_r8",
      "type": "repeater",
@@ -2867,6 +4765,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_r8_repeater_observer_mqtt-esp32s3-v1.19.0-lou-22rc-asarrc-d73db49-merged.bin",
      "size": 1873232,
      "sha256": "b109d88838f4c4a477ee3e88c6ba2642e25e6af821354a7f34e25a88ee291032"
+    },
+    {
+     "board": "heltec_v4_r8_tft_companion_radio_ble",
+     "hw": "heltec_v4_r8_tft",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "heltec_v4_r8_tft_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_r8_tft_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1311616,
+     "sha256": "b069624dbda4682750b6a9ed4e33818369fb0026b1597e108aba6684851dbb67"
+    },
+    {
+     "board": "heltec_v4_r8_tft_companion_radio_ble",
+     "hw": "heltec_v4_r8_tft",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "heltec_v4_r8_tft_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_r8_tft_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1377152,
+     "sha256": "1114edd291007ea3e5d1d9ec9e36ffed85f3b4ff770e83468db749474c9d04d6"
     },
     {
      "board": "heltec_v4_r8_tft_portrait_repeater_observer_mqtt",
@@ -2999,6 +4923,32 @@
      "sha256": "7d7e54bc1c8e936b4684d69f60e596e718f496c7ce08b834c001f5f6a7b550bc"
     },
     {
+     "board": "heltec_v4_tft_companion_radio_ble",
+     "hw": "heltec_v4_tft",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "heltec_v4_tft_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_tft_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1680976,
+     "sha256": "ad6d36bca51c75d4d63945b1fff64cca68f25193c04d66b49e6f8366c16a4257"
+    },
+    {
+     "board": "heltec_v4_tft_companion_radio_ble",
+     "hw": "heltec_v4_tft",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "heltec_v4_tft_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_tft_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1746512,
+     "sha256": "663a47e6482ae7b9edf235c5f992ca74c5fb9e75213e56df64a637b945572c79"
+    },
+    {
      "board": "heltec_v4_tft_repeater",
      "hw": "heltec_v4_tft",
      "type": "repeater",
@@ -3023,6 +4973,58 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/heltec_v4_tft_repeater-esp32s3-v1.19.0-lou-22rc-asarrc-a3c149c-merged.bin",
      "size": 1334080,
      "sha256": "3c7b3458b39213390f9a943df06e7c3c558179ec452620d3e262fefd587ae886"
+    },
+    {
+     "board": "ikoka_handheld_nrf_e22_30dbm_096_companion_radio_ble",
+     "hw": "ikoka_handheld_nrf_e22_30dbm_096",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ikoka_handheld_nrf_e22_30dbm_096_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_handheld_nrf_e22_30dbm_096_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 901632,
+     "sha256": "e979c72b83f51eb65eac345089111b1c2a4ef43a2ec65dc55e66259fec22023c"
+    },
+    {
+     "board": "ikoka_handheld_nrf_e22_30dbm_096_companion_radio_ble",
+     "hw": "ikoka_handheld_nrf_e22_30dbm_096",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ikoka_handheld_nrf_e22_30dbm_096_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_handheld_nrf_e22_30dbm_096_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 451595,
+     "sha256": "2bdf04a79098eb5c1d185431a4cd0c1d224596562e42944b6e149e4ace0b7c9f"
+    },
+    {
+     "board": "ikoka_handheld_nrf_e22_30dbm_096_rotated_companion_radio_ble",
+     "hw": "ikoka_handheld_nrf_e22_30dbm_096_rotated",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ikoka_handheld_nrf_e22_30dbm_096_rotated_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_handheld_nrf_e22_30dbm_096_rotated_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 902144,
+     "sha256": "de7eae91c2d092e3d0c557ab104d2ded61aca988c854095c4bf5c81fe2cbdfd6"
+    },
+    {
+     "board": "ikoka_handheld_nrf_e22_30dbm_096_rotated_companion_radio_ble",
+     "hw": "ikoka_handheld_nrf_e22_30dbm_096_rotated",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ikoka_handheld_nrf_e22_30dbm_096_rotated_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_handheld_nrf_e22_30dbm_096_rotated_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 451643,
+     "sha256": "2a7ed342969315c6ba38610e0ee53341ca728544c39209f024321380c4f9406c"
     },
     {
      "board": "ikoka_handheld_nrf_e22_30dbm_repeater",
@@ -3051,6 +5053,32 @@
      "sha256": "3cccb974d817aa8c25094aee7fd62212e25f5432bff3bd4951825f1ef61e04e6"
     },
     {
+     "board": "ikoka_nano_nrf_22dbm_companion_radio_ble",
+     "hw": "ikoka_nano_nrf_22dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ikoka_nano_nrf_22dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_nano_nrf_22dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 875520,
+     "sha256": "b443434847cec43f69dc755812ae11a1311a01f121c000061db706144247cfc2"
+    },
+    {
+     "board": "ikoka_nano_nrf_22dbm_companion_radio_ble",
+     "hw": "ikoka_nano_nrf_22dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ikoka_nano_nrf_22dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_nano_nrf_22dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 438371,
+     "sha256": "53ad40f63ff69cb35c839e0555c193a91fe5428e51e8c1490acb875bac01acf1"
+    },
+    {
      "board": "ikoka_nano_nrf_22dbm_repeater",
      "hw": "ikoka_nano_nrf_22dbm",
      "type": "repeater",
@@ -3075,6 +5103,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_nano_nrf_22dbm_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 461043,
      "sha256": "c69dd1a2ee055c2bb3ef60778b717491b7ddd796f8ceaa8bf8ed84c297e31173"
+    },
+    {
+     "board": "ikoka_nano_nrf_30dbm_companion_radio_ble",
+     "hw": "ikoka_nano_nrf_30dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ikoka_nano_nrf_30dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_nano_nrf_30dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 875520,
+     "sha256": "ddebba78ac08b4f8fa73f68b01d3619aceb033e777fda29c465a79042eaae5ee"
+    },
+    {
+     "board": "ikoka_nano_nrf_30dbm_companion_radio_ble",
+     "hw": "ikoka_nano_nrf_30dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ikoka_nano_nrf_30dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_nano_nrf_30dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 438371,
+     "sha256": "5575d61bd3bd3b46d7d0a3ee9993f9fe6cc155768d388a59ae794a399a14f992"
     },
     {
      "board": "ikoka_nano_nrf_30dbm_repeater",
@@ -3103,6 +5157,32 @@
      "sha256": "5ac9e3b833ecd455d4237cd0fab75eb991a7e88132977454523a00d711aaaf61"
     },
     {
+     "board": "ikoka_nano_nrf_33dbm_companion_radio_ble",
+     "hw": "ikoka_nano_nrf_33dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ikoka_nano_nrf_33dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_nano_nrf_33dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 875520,
+     "sha256": "cd678b7b624df19a395404f0af4ed22c6bd97bf02570e77c2fc63183d3629d41"
+    },
+    {
+     "board": "ikoka_nano_nrf_33dbm_companion_radio_ble",
+     "hw": "ikoka_nano_nrf_33dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ikoka_nano_nrf_33dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_nano_nrf_33dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 438370,
+     "sha256": "3375e7fcbc90aa5848fd969253bbf5c6ae8194c2f5811cc20453b678620fc47b"
+    },
+    {
      "board": "ikoka_nano_nrf_33dbm_repeater",
      "hw": "ikoka_nano_nrf_33dbm",
      "type": "repeater",
@@ -3127,6 +5207,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_nano_nrf_33dbm_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 461043,
      "sha256": "3c98b1151f2d27f0fdbc09e4a71a756d8fb886a7d15468901162be66ffcf0e7a"
+    },
+    {
+     "board": "ikoka_stick_nrf_22dbm_companion_radio_ble",
+     "hw": "ikoka_stick_nrf_22dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ikoka_stick_nrf_22dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_stick_nrf_22dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 901632,
+     "sha256": "bce4eb27cdf1ce7239dd97f80e84c9042ab554aebf5ea61d7866cf88d5e89eb0"
+    },
+    {
+     "board": "ikoka_stick_nrf_22dbm_companion_radio_ble",
+     "hw": "ikoka_stick_nrf_22dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ikoka_stick_nrf_22dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_stick_nrf_22dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 451611,
+     "sha256": "fd9701023c956c25dbb729d8bda8dc0ac2d54a6bd267eb797a5e7b8fd86723f8"
     },
     {
      "board": "ikoka_stick_nrf_22dbm_repeater",
@@ -3155,6 +5261,32 @@
      "sha256": "57575d46d78bd74e91b7e437016b500afff59073a2427d85674edb150f05ed42"
     },
     {
+     "board": "ikoka_stick_nrf_30dbm_companion_radio_ble",
+     "hw": "ikoka_stick_nrf_30dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ikoka_stick_nrf_30dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_stick_nrf_30dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 901632,
+     "sha256": "8dbfd4a7579bf991ee2e254479653b9cce4181c86c6c360f18da648c39f67bd2"
+    },
+    {
+     "board": "ikoka_stick_nrf_30dbm_companion_radio_ble",
+     "hw": "ikoka_stick_nrf_30dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ikoka_stick_nrf_30dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_stick_nrf_30dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 451611,
+     "sha256": "e2951b2367d0f78652fc27cd51fd483de081046627808e3a2a0b0320cac7e7df"
+    },
+    {
      "board": "ikoka_stick_nrf_30dbm_repeater",
      "hw": "ikoka_stick_nrf_30dbm",
      "type": "repeater",
@@ -3181,6 +5313,32 @@
      "sha256": "a07750b3c283160b4a731736e9945dcc7e3794aed6a0463e94f0c915b1d0313b"
     },
     {
+     "board": "ikoka_stick_nrf_33dbm_companion_radio_ble",
+     "hw": "ikoka_stick_nrf_33dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "ikoka_stick_nrf_33dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_stick_nrf_33dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 901632,
+     "sha256": "f9ef62888b7304d33a83e349fd46c0e1a9dd56b8321e71f26c9af09dbea295ce"
+    },
+    {
+     "board": "ikoka_stick_nrf_33dbm_companion_radio_ble",
+     "hw": "ikoka_stick_nrf_33dbm",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "ikoka_stick_nrf_33dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_stick_nrf_33dbm_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 451611,
+     "sha256": "387449d526e9dd3e20acc84afb8b74d9a00888db378eec0c23d15521816fa673"
+    },
+    {
      "board": "ikoka_stick_nrf_33dbm_repeater",
      "hw": "ikoka_stick_nrf_33dbm",
      "type": "repeater",
@@ -3205,6 +5363,32 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/ikoka_stick_nrf_33dbm_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 479755,
      "sha256": "64fc750e86996821f2c63c5ccde291054c9da7ff200e43fc1f8712791f0d5a6f"
+    },
+    {
+     "board": "meshnology_w12_companion_radio_ble",
+     "hw": "meshnology_w12",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "bin",
+     "file": "meshnology_w12_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/meshnology_w12_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin",
+     "size": 1311008,
+     "sha256": "a9f49c78aaf8983b53587be334a8a1738d8c5aaaa0302651d07bae9f6d406813"
+    },
+    {
+     "board": "meshnology_w12_companion_radio_ble",
+     "hw": "meshnology_w12",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "esp32s3",
+     "form": "merged",
+     "file": "meshnology_w12_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/meshnology_w12_companion_radio_ble-v1.19.0-lou-22rc-a3c149c-merged.bin",
+     "size": 1376544,
+     "sha256": "145c1d4ee194151748bf5e287f62ce196f2b6cfefd19458c1e54d7e557426241"
     },
     {
      "board": "meshnology_w12_repeater",
@@ -3259,6 +5443,32 @@
      "sha256": "e9d668694d2fadd9dd2d13be2cee8a42c184ed0a2e59934e877e92d35162e04a"
     },
     {
+     "board": "muzi_base_duo_companion_radio_ble",
+     "hw": "muzi_base_duo",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "muzi_base_duo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/muzi_base_duo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 750592,
+     "sha256": "e0285ce761ee509b957732f5c588a3496fd88227712d73d6c69c1bca0ea553b2"
+    },
+    {
+     "board": "muzi_base_duo_companion_radio_ble",
+     "hw": "muzi_base_duo",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "muzi_base_duo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/muzi_base_duo_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 375887,
+     "sha256": "751b76f997b9cece3e6074a77f943118fafceb2639488fb80b8e4870a3c7fe5a"
+    },
+    {
      "board": "muzi_base_duo_repeater",
      "hw": "muzi_base_duo",
      "type": "repeater",
@@ -3285,6 +5495,58 @@
      "sha256": "7b9a995f42f93a10ecef132b34dd48a1e5521af988b54759d5b335e26a0af314"
     },
     {
+     "board": "muzi_base_duo_superIO_companion_radio_ble",
+     "hw": "muzi_base_duo_superIO",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "muzi_base_duo_superIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/muzi_base_duo_superIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 815104,
+     "sha256": "f7c0ab4512d1e79977d3cb4a1ecb383c47355e06e12d084aa1d71e3493962335"
+    },
+    {
+     "board": "muzi_base_duo_superIO_companion_radio_ble",
+     "hw": "muzi_base_duo_superIO",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "muzi_base_duo_superIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/muzi_base_duo_superIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 408209,
+     "sha256": "e79048f5df78b06988e0f1efb26d91ddf3cb2c27a275a87141575f481bef69b7"
+    },
+    {
+     "board": "muzi_base_uno_companion_radio_ble",
+     "hw": "muzi_base_uno",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "muzi_base_uno_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/muzi_base_uno_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 762368,
+     "sha256": "a4a51ec261a96d59bd745100816c40e6b17bbf5e16320bef01bc0170a6e47acc"
+    },
+    {
+     "board": "muzi_base_uno_companion_radio_ble",
+     "hw": "muzi_base_uno",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "muzi_base_uno_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/muzi_base_uno_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 381831,
+     "sha256": "184a7ba208e9e8c5bae57f7fa4de2642d12d53e86e8fd585fa87adb2a8e973f7"
+    },
+    {
      "board": "muzi_base_uno_repeater",
      "hw": "muzi_base_uno",
      "type": "repeater",
@@ -3309,6 +5571,58 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/muzi_base_uno_repeater-nrf52840-v1.19.0-lou-22rc-asarrc-a3c149c.zip",
      "size": 403701,
      "sha256": "049418b48ff9ed06a11a6c9f6b21719a0ab0226358e30fcaa064a6285b40327c"
+    },
+    {
+     "board": "muzi_base_uno_superIO_companion_radio_ble",
+     "hw": "muzi_base_uno_superIO",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "muzi_base_uno_superIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/muzi_base_uno_superIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 826880,
+     "sha256": "da2673a56b7bfa46997464cb0629d56fca75843bfed5c45efabf87002c56be19"
+    },
+    {
+     "board": "muzi_base_uno_superIO_companion_radio_ble",
+     "hw": "muzi_base_uno_superIO",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "muzi_base_uno_superIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/muzi_base_uno_superIO_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 413995,
+     "sha256": "d7aa21571724cfe02cc5c69b83a871c7e4c6b09ea91bf736bc412fdb77b783b6"
+    },
+    {
+     "board": "t1000e_companion_radio_ble",
+     "hw": "t1000e",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "t1000e_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/t1000e_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 733696,
+     "sha256": "797d5d1b39de2a78e3997f1bb07cddc68cde53c319d7942cbb236bfd96a0bea0"
+    },
+    {
+     "board": "t1000e_companion_radio_ble",
+     "hw": "t1000e",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "zip",
+     "file": "t1000e_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/t1000e_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.zip",
+     "size": 367551,
+     "sha256": "636e9e2aeb0fce54a42695ebdb98f2546c33603f8a240137da0bb917e6a8fa66"
     },
     {
      "board": "t1000e_repeater",
@@ -3439,6 +5753,19 @@
      "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/wio-e5_repeater-stm32wle5jc-v1.19.0-lou-22rc-asrc-a3c149c.hex",
      "size": 634821,
      "sha256": "fb026b0f2c3b7774590c7c8512cacf6339cf4e005c03043d37fb9e7c3b548b95"
+    },
+    {
+     "board": "wio_wm1110_companion_radio_ble",
+     "hw": "wio_wm1110",
+     "type": "companion",
+     "base": "companion",
+     "features": "co",
+     "mcu": "nrf52840",
+     "form": "uf2",
+     "file": "wio_wm1110_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22rc/wio_wm1110_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.uf2",
+     "size": 787968,
+     "sha256": "8cffeaa7b6e7341122dddf29f684494acd4e4e6f34a6d9ab38589587cf16906b"
     },
     {
      "board": "wio_wm1110_repeater",
