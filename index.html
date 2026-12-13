@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
 
     <fieldset id="cfg" hidden>
       <legend><span class="n">5</span><span data-i18n="cfg.h"></span></legend>
-      <p class="hint" style="margin:0 0 12px" data-i18n="cfg.intro"></p>
+      <p class="hint" style="margin:0 0 12px" id="cfg-intro"></p>
       <div id="cfg-ar">
         <label class="field"><span data-i18n="cfg.county"></span><select id="lan"></select></label>
         <p class="hint" id="lan-hint" style="margin:-4px 0 12px"></p>
@@ -283,6 +283,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
         <label class="field"><span data-i18n="cfg.wifi.pwd"></span><input type="text" id="wifipwd" autocomplete="off" spellcheck="false" maxlength="63"></label>
         <label class="field"><span data-i18n="cfg.iata"></span><input type="text" id="iata" autocomplete="off" spellcheck="false" maxlength="7" data-i18n-ph="cfg.iata.ph"></label>
         <p class="hint" style="margin:-4px 0 12px" data-i18n="cfg.obs.hint"></p>
+      </div>
+      <div id="cfg-as">
+        <p class="hint" style="margin:0 0 12px" data-i18n="cfg.as.hint"></p>
+      </div>
+      <div id="cfg-co">
+        <p class="hint" style="margin:0 0 12px" data-i18n="cfg.co.hint"></p>
       </div>
       <div id="cfg-rc">
         <label class="field" for="pubkey" data-i18n="cfg.key.label"></label>
@@ -333,7 +339,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=8"></script>
+<script src="strings.js?v=9"></script>
 <script src="releases.js?v=6"></script>
 
 <script>
@@ -405,7 +411,7 @@ function wanted(){
   const f = new Set(checked('f'));
   if (companionChosen()) return {base: 'companion', code: 'co', image: 'co', f};
   const base = f.has('obs') ? 'observer' : 'core';
-  const code = (f.has('ar') ? 'ar' : '') + (f.has('rc') ? 'rc' : '');
+  const code = (f.has('as') ? 'as' : '') + (f.has('ar') ? 'ar' : '') + (f.has('rc') ? 'rc' : '');
   // `code` is what is ticked (the commands follow it); `image` is the code of the file offered.
   return {base, code, image: imageCode(release ? release.images : [], base, code), f};
 }
@@ -414,7 +420,8 @@ function readHash(){
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.has('f')){
     const f = h.get('f').split(',');
-    for (const i of document.querySelectorAll('input[name="f"]')) i.checked = !i.disabled && f.includes(i.value);
+    // Auto-scope is enabled only once the release is known (syncType), so it is read even while disabled.
+    for (const i of document.querySelectorAll('input[name="f"]')) i.checked = (!i.disabled || i.value === 'as') && f.includes(i.value);
   }
   if (h.get('type') === 'companion') document.querySelector('input[name="type"][value="companion"]').checked = true;
   if (h.get('install') === 'new') document.querySelector('input[name="install"][value="new"]').checked = true;
@@ -440,6 +447,10 @@ function syncType(){
   comp.disabled = !ok;
   if (!ok && comp.checked) document.querySelector('input[name="type"][value="repeater"]').checked = true;
   $('s-features').disabled = companionChosen();   // a companion image has no features to tick
+  // Auto-scope can be ticked for a release that has images with it (from lou-22).
+  const as = document.querySelector('input[name="f"][value="as"]');
+  as.disabled = !(release && release.images.some(i => (i.features || '').includes('as')));
+  if (as.disabled) as.checked = false;
 }
 
 // The release shown: the one asked for when it is offered, else the newest. None when there is none.
@@ -579,10 +590,23 @@ async function startFlash(img, fresh){
 // Step 5: the console commands for the features chosen, after flashing.
 function renderConfig(){
   const {code, base} = wanted();
-  const ready = release && code && base !== 'companion' && $('boards').value && !$('out').querySelector('.neutral');
+  const ready = release && code && $('boards').value && !$('out').querySelector('.neutral');
   $('cfg').hidden = $('done').hidden = !ready;
   if (!ready) return;
-  const ar = code.includes('ar'), rc = code.includes('rc');
+  const co = base === 'companion';
+  $('cfg-co').hidden = !co;
+  $('cfg-intro').innerHTML = t(co ? 'cfg.co.intro' : 'cfg.intro');
+  if (co){
+    // A companion takes these as console commands over the app link, not on a serial console.
+    // Examples of lou's companion settings; each is also a control in Stafett's lou settings.
+    for (const id of ['cfg-ar', 'cfg-rc', 'cfg-obs', 'cfg-as']) $(id).hidden = true;
+    $('cmds-h').textContent = t('cfg.co.cmds');
+    $('cmds').textContent = ['lou', 'power recommended', 'set boot.quick on', 'set lowbatt 3300', 'set pos.round 500', 'set resend 2'].join('\n');
+    $('done-text').innerHTML = t('done.congrats') + t('done.co');
+    return;
+  }
+  const ar = code.includes('ar'), rc = code.includes('rc'), as = code.includes('as');
+  $('cfg-as').hidden = !as;
   $('cfg-ar').hidden = !ar;
   $('cfg-rc').hidden = !rc;
   const obs = base === 'observer';
@@ -607,6 +631,12 @@ function renderConfig(){
       : t('cfg.county.hint');
     lines.push(`region put ${scope}`, 'region put se', `region home ${scope}`, 'region default se', 'region save', 'set autoreply on');
   }
+  if (as){
+    // The region companions should use: the country-wide se (docs/auto-scope-guide.md), not the
+    // county, which would stop direct-message replies at the county border.
+    if (!ar) lines.push('region put se', 'region save');
+    lines.push('region client-default se');
+  }
   if (rc){
     const key = $('pubkey').value.trim();
     const ok = /^[0-9a-fA-F]{64}$/.test(key);
@@ -621,7 +651,7 @@ function renderConfig(){
   $('cmds').textContent = lines.join('\n');
   const esc = s => s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const channel = '#test-' + (ar && $('lan').value ? countyScope($('lan').value) : esc(t('cfg.county.placeholder')));
-  $('done-text').innerHTML = t('done.congrats') + (ar ? t('done.ar', {channel}) : t('done.rc'));
+  $('done-text').innerHTML = t('done.congrats') + (ar ? t('done.ar', {channel}) : rc ? t('done.rc') : t('done.as'));
 }
 
 function update(keepBoard){ syncType(); fillBoards(keepBoard); render(); }
