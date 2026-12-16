@@ -379,9 +379,9 @@ function applyStrings(){
   document.title = t('title');
   document.querySelector('meta[name="description"]').content = t('meta.description');
   for (const e of document.querySelectorAll('[data-i18n]')) e.innerHTML = t(e.dataset.i18n);
-  // The example version is the newest release, once the list is read (v1.18.0-lou-20 until then).
+  // The example version is the newest release, once the list is read (v1.19.0-lou-22 until then).
   const newest = index && offered(index.releases)[0];
-  document.querySelector('[data-i18n="hero.p2"]').innerHTML = t('hero.p2', {tag: newest ? newest.tag : 'v1.18.0-lou-20'});
+  document.querySelector('[data-i18n="hero.p2"]').innerHTML = t('hero.p2', {tag: newest ? newest.tag : 'v1.19.0-lou-22'});
   document.querySelector('.faqlink').href = 'faq.html?lang=' + lang;
   for (const e of document.querySelectorAll('[data-i18n-ph]')) e.placeholder = t(e.dataset.i18nPh);
   for (const e of document.querySelectorAll('[data-i18n-label]')) e.setAttribute('aria-label', t(e.dataset.i18nLabel));

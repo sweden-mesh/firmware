@@ -24,7 +24,7 @@ globalThis.FAQ = {
     {
      "id": "gs-3",
      "q": "Is there lou firmware for companions?",
-     "a": "Not on this page yet. The test release lou-22rc, on GitHub, has lou companion files for 90 boards, with auto-scope; this page does not offer them yet. lou has no files for room servers or sensors. Until then, keep the companion firmware you have, for example from the official MeshCore flasher. lou companion files are optional."
+     "a": "Yes, from lou-22: a lou companion for 90 boards, Bluetooth and USB in one file, with auto-scope. Choose Companion on this page. Every app works with it, as it speaks the stock companion protocol. lou has no files for room servers or sensors. LilyGo T-Lora V2.1-1.6, Station G2 and Station G3 get no lou companion, as it does not fit; keep stock MeshCore there."
     },
     {
      "id": "gs-4",
@@ -54,7 +54,7 @@ globalThis.FAQ = {
     {
      "id": "hw-1",
      "q": "What do <code>ar</code>, <code>rc</code> and <code>arrc</code> mean?",
-     "a": "<code>ar</code> is auto-reply, <code>rc</code> is remote control and <code>arrc</code> is both. From lou-22 there is also <code>as</code>, auto-scope, and every board gets one file with all three, <code>asarrc</code>, each part off until you switch it on; the four smallest boards (RAK3x72, Tiny Relay, Wio-E5, Wio-E5 mini) get <code>asar</code> and <code>asrc</code>, since all three do not fit. The code is in the file name and in what <code>ver</code> prints, for example <code>esp32s3-v1.18.0-lou-20-arrc-&lt;hash&gt;</code>."
+     "a": "<code>ar</code> is auto-reply, <code>rc</code> is remote control and <code>arrc</code> is both. From lou-22 there is also <code>as</code>, auto-scope, and every board gets one file with all three, <code>asarrc</code>, each part off until you switch it on; the four smallest boards (RAK3x72, Tiny Relay, Wio-E5, Wio-E5 mini) get <code>asar</code> and <code>asrc</code>, since all three do not fit. The code is in the file name and in what <code>ver</code> prints, for example <code>esp32s3-v1.19.0-lou-22-asarrc-&lt;hash&gt;</code>."
     },
     {
      "id": "hw-2",
@@ -524,12 +524,12 @@ globalThis.FAQ = {
    ]
   },
   {
-   "h": "lou: auto-scope (in lou-22rc)",
+   "h": "lou: auto-scope (from lou-22)",
    "items": [
     {
      "id": "as-1",
      "q": "What is auto-scope?",
-     "a": "It is in the test release lou-22rc, on GitHub, which this page does not offer. A repeater declares the scope that companions near it should use when nothing else sets one, so the node's region is set automatically for repeaters and companions. The test release has companion files with it."
+     "a": "It is in every full lou-22 file (<code>asarrc</code>): tick Auto-scope on this page. A repeater declares the scope that companions near it should use when nothing else sets one, so the node's region is set automatically for repeaters and companions. The lou companion learns it from the repeaters nearby."
     }
    ]
   },
@@ -616,7 +616,7 @@ globalThis.FAQ = {
     {
      "id": "gs-3",
      "q": "Finns det lou-firmware för companions?",
-     "a": "Inte på den här sidan än. Testversionen lou-22rc, på GitHub, har companion-filer från lou för 90 kort, med auto-scope; den här sidan erbjuder dem inte än. lou har inga filer för room server eller sensor. Behåll tills vidare den companion-firmware du har, till exempel från MeshCores officiella flasher. Companion-filer från lou är valfria."
+     "a": "Ja, från lou-22: en lou-companion för 90 kort, med Bluetooth och USB i samma fil och med auto-scope. Välj Companion på den här sidan. Alla appar fungerar med den, eftersom den talar samma protokoll som vanlig MeshCore. lou har inga filer för room server eller sensor. LilyGo T-Lora V2.1-1.6, Station G2 och Station G3 får ingen lou-companion eftersom den inte får plats; behåll vanlig MeshCore där."
     },
     {
      "id": "gs-4",
@@ -646,7 +646,7 @@ globalThis.FAQ = {
     {
      "id": "hw-1",
      "q": "Vad betyder <code>ar</code>, <code>rc</code> och <code>arrc</code>?",
-     "a": "<code>ar</code> är autosvar, <code>rc</code> är fjärrstyrning och <code>arrc</code> är båda. Från lou-22 finns också <code>as</code>, auto-scope, och varje kort får en fil med alla tre, <code>asarrc</code>, där varje del är avstängd tills du slår på den; de fyra minsta korten (RAK3x72, Tiny Relay, Wio-E5, Wio-E5 mini) får <code>asar</code> och <code>asrc</code>, eftersom alla tre inte får plats. Koden står i filnamnet och i det <code>ver</code> skriver ut, till exempel <code>esp32s3-v1.18.0-lou-20-arrc-&lt;hash&gt;</code>."
+     "a": "<code>ar</code> är autosvar, <code>rc</code> är fjärrstyrning och <code>arrc</code> är båda. Från lou-22 finns också <code>as</code>, auto-scope, och varje kort får en fil med alla tre, <code>asarrc</code>, där varje del är avstängd tills du slår på den; de fyra minsta korten (RAK3x72, Tiny Relay, Wio-E5, Wio-E5 mini) får <code>asar</code> och <code>asrc</code>, eftersom alla tre inte får plats. Koden står i filnamnet och i det <code>ver</code> skriver ut, till exempel <code>esp32s3-v1.19.0-lou-22-asarrc-&lt;hash&gt;</code>."
     },
     {
      "id": "hw-2",
@@ -1116,12 +1116,12 @@ globalThis.FAQ = {
    ]
   },
   {
-   "h": "lou: auto-scope (i lou-22rc)",
+   "h": "lou: auto-scope (från lou-22)",
    "items": [
     {
      "id": "as-1",
      "q": "Vad är auto-scope?",
-     "a": "Det finns i testversionen lou-22rc, på GitHub, som den här sidan inte erbjuder. En repeater talar om vilken scope companions i närheten ska använda när inget annat är inställt, så att regionen ställs in automatiskt för repeatrar och companions. Testversionen har companion-filer med det."
+     "a": "Det finns i varje fullständig lou-22-fil (<code>asarrc</code>): kryssa i Auto-scope på den här sidan. En repeater talar om vilken scope companions i närheten ska använda när inget annat är inställt, så att regionen ställs in automatiskt för repeatrar och companions. lou-companion lär sig den från repeatrarna i närheten."
     }
    ]
   },
