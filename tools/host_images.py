@@ -3,6 +3,7 @@
 index.json, and write fw/hosted.json for the regional sites' flashers.
 
     python3 tools/host_images.py index.json <tag> <downloaded dir> <site dir>
+    python3 tools/host_images.py --list index.json <tag>    (the file names to download, one a line)
 
 Every ESP32 image and nRF52 .zip index.json lists for <tag> must be in <downloaded dir> with
 the sha256 GitHub reported for it; the first missing or different file stops the build, so the
@@ -35,11 +36,21 @@ def hosted(image):
 ROW = ("hw", "board", "base", "features", "mcu", "form", "file", "size", "sha256")
 
 
+def hosted_images(index, tag):
+    release = next(r for r in index["releases"] if r["tag"] == tag)
+    return [i for i in release["images"] if hosted(i)]
+
+
 def main():
+    if sys.argv[1] == "--list":
+        # The download takes its names from here, so it fetches exactly what the check
+        # below wants. A name pattern missed lou-22's companions (no chip in their names).
+        for image in hosted_images(json.load(open(sys.argv[2])), sys.argv[3]):
+            print(image["file"])
+        return
     index_path, tag, src, site = sys.argv[1:5]
     index = json.load(open(index_path))
-    release = next(r for r in index["releases"] if r["tag"] == tag)
-    images = [i for i in release["images"] if hosted(i)]
+    images = hosted_images(index, tag)
     if not images:
         sys.exit(f"{tag}: no ESP32 images in index.json")
     dest = Path(site) / "fw" / tag

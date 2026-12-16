@@ -42,7 +42,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: fw-cache
-          key: fw-esp32-nrf52-${{ steps.release.outputs.tag }}   # the set of files is part of the key
+          key: fw-hosted-v2-${{ steps.release.outputs.tag }}   # the set of files is part of the key
 
       - name: Download the ESP32 images and nRF52 DFU packages
         if: steps.cache.outputs.cache-hit != 'true'
@@ -50,8 +50,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p fw-cache
-          gh release download "${{ steps.release.outputs.tag }}" -R "$(python3 -c 'import json; print(json.load(open("index.json"))["repo"])')" \
-            -D fw-cache -p '*-esp32*-v*.bin' -p '*-nrf52840-v*.zip'
+          repo=$(python3 -c 'import json; print(json.load(open("index.json"))["repo"])')
+          tag="${{ steps.release.outputs.tag }}"
+          # Exactly the files host_images.py checks: the names come from the same rule.
+          python3 tools/host_images.py --list index.json "$tag" | sed 's/^/-p\n/' | tr '\n' '\0' \
+            | xargs -0 gh release download "$tag" -R "$repo" -D fw-cache
 
       - name: Build the site and check every image
         run: |
