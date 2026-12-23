@@ -193,6 +193,16 @@ def release_lineage(repo, release, get_json):
     return own
 
 
+def parts_left_out(release, get_json):
+    """{(board, features): [part]} for the images the release's firmware-combinations.json says are
+    built without some parts (lou-24 on, the boards where the full image does not fit); {} without it."""
+    asset = next((a for a in release["assets"] if a["name"] == "firmware-combinations.json"), None)
+    listed = get_json(asset["browser_download_url"]) if asset else {}
+    if listed.get("format") != 1:
+        return {}
+    return {(i["board"], i["features"]): i["leftOut"] for i in listed["images"] if i["leftOut"]}
+
+
 def build(repos, get_json, read=read_head, known=None):
     known = dict(known or {})
     groups = {}
@@ -202,7 +212,10 @@ def build(repos, get_json, read=read_head, known=None):
             if not images:
                 continue   # a pointer release: manifests only
             lineage = release_lineage(repo, r, get_json)
+            left_out = parts_left_out(r, get_json)
             for i in images:
+                if (i["board"], i["features"]) in left_out:
+                    i["left_out"] = left_out[i["board"], i["features"]]
                 i["repo"] = repo
                 i["lineage"] = lineage or ("observer" if i["base"] == "observer" else "core")
             m = REVISION.search(r["tag_name"])

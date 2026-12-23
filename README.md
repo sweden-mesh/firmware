@@ -20,6 +20,7 @@ board has images for in index.json can be chosen; the rest says why not (`resolv
 - `tools/test_releases.mjs` — checks those rules, and that each lineage is offered its own images
   (fixture `tools/fixtures/index-lineages.json`: a release over core, Observer and gdpr, and lou-22):
   `node --test tools/test_releases.mjs`.
+- `tools/test_left_out.mjs` — what a file lacks on a board where all does not fit, from the release's firmware-combinations.json: `node --test tools/test_left_out.mjs`.
 - `tools/test_choices.mjs` — every board with every set of features gives a file or a stated reason, in
   every release of index.json and in a made-up lou-24 with split boards: `node --test tools/test_choices.mjs`.
 - `index.json` — every image in the releases: board, base (stock or Observer), features, chip,

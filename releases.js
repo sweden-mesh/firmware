@@ -114,6 +114,19 @@
   };
 }
 
+// The parts an image is built without, on a board where all do not fit (FP-6). `parts`: the image's
+// left_out in index.json, keys of the release's firmware-combinations.json; a key without a text here is
+// shown as it is. The battery cut-off and the watchdog matter most on a solar node, so they come first.
+{
+  globalThis.leftOutPart = ({t, parts}) => {
+    if (!parts || !parts.length) return '';
+    const text = k => { const s = t('part.' + k); return s && s !== 'part.' + k ? s : `<code>${k.replace(/[^\w.-]/g, '')}</code>`; };
+    const rest = parts.filter(k => k !== 'upkeep');
+    return (rest.length !== parts.length ? `<p class="note holds">${t('part.upkeep')}</p>` : '') +
+      (rest.length ? `<p class="hint holds">${t('res.leftout')}</p><ul class="hint holds">${rest.map(k => `<li>${text(k)}</li>`).join('')}</ul>` : '');
+  };
+}
+
 // How to update an ESP32 board (FP-2). The page's own flasher comes first, since flasher.js also
 // clears otadata, so the new image starts on a node once updated over Wi-Fi; a browser without Web
 // Serial is sent to one that has it. A file the page does not serve is written with another tool.

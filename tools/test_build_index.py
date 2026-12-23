@@ -284,6 +284,26 @@ class Lineages(unittest.TestCase):
         index, _ = run(lists, {url: {"format": 1}})
         self.assertEqual(index["releases"][0]["images"][0]["lineage"], "gdpr")
 
+    def combos(self, listed):
+        names = ["wio-e5_repeater-stm32wl-v1.19.0-lou-24-asar-1a2b3c4.hex",
+                 "wio-e5_repeater-stm32wl-v1.19.0-lou-24-as-1a2b3c4.hex", CORE_BIN]
+        r = release(CORE, "v1.19.0-lou-24", names)
+        r["assets"].append(asset("firmware-combinations.json", CORE, "v1.19.0-lou-24"))
+        url = f"https://github.com/{CORE}/releases/download/v1.19.0-lou-24/firmware-combinations.json"
+        idx, _ = run({CORE: [r]}, {url: listed})
+        return {(i["hw"], i["features"]): i.get("left_out") for i in idx["releases"][0]["images"]}
+
+    LISTED = [{"board": "wio-e5_repeater", "features": "asar", "leftOut": ["retx", "upkeep"]},
+              {"board": "wio-e5_repeater", "features": "as", "leftOut": []},
+              {"board": "Heltec_v3_repeater", "features": "asarrc", "leftOut": []}]
+
+    def test_an_image_says_which_parts_it_is_built_without(self):
+        self.assertEqual(self.combos({"format": 1, "images": self.LISTED}),
+                         {("wio-e5", "asar"): ["retx", "upkeep"], ("wio-e5", "as"): None, ("Heltec_v3", "asarrc"): None})
+
+    def test_a_list_in_another_format_is_not_read(self):
+        self.assertEqual(set(self.combos({"format": 2, "images": self.LISTED}).values()), {None})
+
     def test_a_lineages_own_repository_wins_over_the_old_one(self):
         old = [n.replace("lou-22", "lou-24rc1").replace("a3c149c", "9f9f9f9") for n in OLD22]
         new = OBS_BIN.replace("lou-24", "lou-24rc1")

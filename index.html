@@ -360,8 +360,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=13"></script>
-<script src="releases.js?v=10"></script>
+<script src="strings.js?v=14"></script>
+<script src="releases.js?v=11"></script>
 
 <script>
 const INDEX = 'index.json';
@@ -603,7 +603,7 @@ function renderResult(s){
   out.innerHTML = `<div class="result">
     <h3>${pretty(hw)}: ${t('res.' + code)}${LINEAGE_NAME[lineage] && base !== 'companion' ? ', ' + LINEAGE_NAME[lineage] : ''}</h3>
     <p class="meta">${release.tag} · ${t(fresh ? 'res.new' : 'res.update')} · <a href="${notesUrl(release, img)}">${t('res.notes')}</a></p>
-    ${fileHolds(s)}
+    ${fileHolds(s)}${leftOutPart({t, parts: img.left_out})}
     ${canFlash(img) ? `<div class="flash"><button type="button" class="btn btn-main" id="flash-btn">${t('res.flash')}</button>
       <a class="btn btn-quiet" href="${img.url}" download>${t('res.download', {size: mb(img.size)})}</a>
       ${fresh ? `<p class="hint">${t('res.flash.hint')} ${t('res.flash.hint.new')}</p>` : ''}
