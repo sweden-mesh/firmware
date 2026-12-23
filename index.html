@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
     <p data-i18n="hero.p2"></p>
     <div class="links">
       <a class="btn btn-light" href="#valj" data-i18n="hero.find"></a>
-      <a class="btn btn-ghost" href="https://github.com/sweden-mesh/MeshCore-lou#readme" data-i18n="hero.readme"></a>
+      <a class="btn btn-ghost" href="https://github.com/sweden-mesh/lou-lib#readme" data-i18n="hero.readme"></a>
     </div>
   </div>
 </header>
@@ -205,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
         <dt data-i18n="feat.mind"></dt>
         <dd data-i18n="feat.ar.mind"></dd>
       </dl>
-      <a class="more" href="https://github.com/sweden-mesh/MeshCore-lou/blob/fork/observer/docs/autoreply.md" data-i18n="feat.ar.more"></a>
+      <a class="more" href="https://github.com/sweden-mesh/lou-lib/blob/main/docs/autoreply.md" data-i18n="feat.ar.more"></a>
     </article>
     <article class="feature">
       <header><h3 data-i18n="feat.rc.h"></h3><span class="tag">rc</span></header>
@@ -217,7 +217,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
         <dt data-i18n="feat.mind"></dt>
         <dd data-i18n="feat.rc.mind"></dd>
       </dl>
-      <a class="more" href="https://github.com/sweden-mesh/MeshCore-lou/blob/fork/observer/docs/mqtt-control.md" data-i18n="feat.rc.more"></a>
+      <a class="more" href="https://github.com/sweden-mesh/lou-lib/blob/main/docs/mqtt-control.md" data-i18n="feat.rc.more"></a>
     </article>
   </div>
   <div class="mini">
@@ -244,10 +244,21 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
       </div>
     </fieldset>
 
-    <fieldset id="s-features">
-      <legend><span class="n">2</span><span data-i18n="pick.features"></span></legend>
+    <fieldset id="s-lineage">
+      <legend><span class="n">2</span><span data-i18n="pick.lineage"></span></legend>
       <div class="opts">
-        <label class="opt"><input type="checkbox" name="f" value="obs"><span><b>Observer</b><small data-i18n="opt.obs"></small></span></label>
+        <label class="opt"><input type="radio" name="lin" value="core" checked><span><b data-i18n="lin.core.b"></b><small data-i18n="lin.core"></small></span></label>
+        <label class="opt"><input type="radio" name="lin" value="observer"><span><b>Observer</b><small data-i18n="opt.obs"></small></span></label>
+        <label class="opt"><input type="radio" name="lin" value="gdpr"><span><b>Observer-gdpr</b><small data-i18n="lin.gdpr"></small></span></label>
+      </div>
+      <p class="hint" data-i18n="lin.pick"></p>
+      <p class="hint" id="lin-none" hidden></p>
+      <p class="hint" id="lin-src"></p>
+    </fieldset>
+
+    <fieldset id="s-features">
+      <legend><span class="n">3</span><span data-i18n="pick.features"></span></legend>
+      <div class="opts">
         <label class="opt"><input type="checkbox" name="f" value="ar" checked><span><b data-i18n="opt.ar.b"></b><small data-i18n="opt.ar"></small></span></label>
         <label class="opt"><input type="checkbox" name="f" value="rc"><span><b data-i18n="opt.rc.b"></b><small data-i18n="opt.rc"></small></span></label>
         <label class="opt"><input type="checkbox" name="f" value="as" disabled><span><b>Auto-scope</b><small data-i18n="opt.as"></small></span></label>
@@ -255,7 +266,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
     </fieldset>
 
     <fieldset id="s-install">
-      <legend><span class="n">3</span><span data-i18n="pick.install"></span></legend>
+      <legend><span class="n">4</span><span data-i18n="pick.install"></span></legend>
       <div class="opts">
         <label class="opt"><input type="radio" name="install" value="update" checked><span><b data-i18n="opt.update.b"></b><small data-i18n="opt.update"></small></span></label>
         <label class="opt"><input type="radio" name="install" value="new"><span><b data-i18n="opt.new.b"></b><small data-i18n="opt.new"></small></span></label>
@@ -263,7 +274,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
     </fieldset>
 
     <fieldset id="s-hw">
-      <legend><span class="n">4</span><span data-i18n="pick.hw"></span></legend>
+      <legend><span class="n">5</span><span data-i18n="pick.hw"></span></legend>
       <input id="filter" type="search" data-i18n-ph="hw.search" data-i18n-label="hw.search.label" autocomplete="off">
       <select id="boards" size="9" data-i18n-label="pick.hw"></select>
       <p id="hw-hint" class="hint"></p>
@@ -272,7 +283,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
     <div id="out" aria-live="polite"><p class="hint" data-i18n="loading"></p></div>
 
     <fieldset id="cfg" hidden>
-      <legend><span class="n">5</span><span data-i18n="cfg.h"></span></legend>
+      <legend><span class="n">6</span><span data-i18n="cfg.h"></span></legend>
       <p class="hint" style="margin:0 0 12px" id="cfg-intro"></p>
       <div id="cfg-ar">
         <label class="field"><span data-i18n="cfg.county"></span><select id="lan"></select></label>
@@ -303,7 +314,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
     </fieldset>
 
     <fieldset id="done" hidden>
-      <legend><span class="n">6</span><span data-i18n="done.h"></span></legend>
+      <legend><span class="n">7</span><span data-i18n="done.h"></span></legend>
       <p id="done-text" style="margin:0"></p>
     </fieldset>
 
@@ -339,8 +350,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=9"></script>
-<script src="releases.js?v=6"></script>
+<script src="strings.js?v=10"></script>
+<script src="releases.js?v=7"></script>
 
 <script>
 const INDEX = 'index.json';
@@ -349,6 +360,10 @@ const INDEX = 'index.json';
 const COMPANIONS = true;
 const STOCK_FLASHER = 'https://meshcore.io/flasher';
 const OBSERVER_HOME = 'https://observer.gessaman.com/';
+const GDPR_HOME = 'https://github.com/sweden-mesh/MeshCore-observer-gdpr';
+// Each lineage's repository (L24-46); every release up to lou-23 is in the old MeshCore-lou.
+const REPOS = {core: 'sweden-mesh/MeshCore-lou-core', observer: 'sweden-mesh/MeshCore-lou-observer', gdpr: 'sweden-mesh/MeshCore-lou-gdpr'};
+const LINEAGE_NAME = {core: null, observer: 'Observer', gdpr: 'Observer-gdpr'};
 
 const REGION_LIST = 'https://raw.githubusercontent.com/zombiefredrik/meshcore-se-regioner/main/data/regioner.csv';
 // The SCB codes of the counties; their names are county.<code> in strings.js.
@@ -388,6 +403,9 @@ function applyStrings(){
   for (const a of document.querySelectorAll('#langs a')){
     if (a.dataset.lang === lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   }
+  // Each lineage's repository and its releases.
+  const src = l => `<a href="https://github.com/${REPOS[l]}">${REPOS[l].split('/')[1]}</a> (<a href="https://github.com/${REPOS[l]}/releases">${t('lin.releases')}</a>)`;
+  $('lin-src').innerHTML = t('lin.src', {core: src('core'), observer: src('observer'), gdpr: src('gdpr')});
   fillCounties();
   if (index) fillReleases();
 }
@@ -409,11 +427,14 @@ function mb(n){ return (n / 1048576).toLocaleString(lang === 'sv' ? 'sv-SE' : 'e
 // The features ticked, as the image's base and feature code; an empty code when no image of ours fits.
 function wanted(){
   const f = new Set(checked('f'));
-  if (companionChosen()) return {base: 'companion', code: 'co', image: 'co', f};
-  const base = f.has('obs') ? 'observer' : 'core';
+  // Only the chosen lineage's images: Observer and gdpr images share boards, features and names.
+  if (companionChosen()) return {base: 'companion', lineage: 'core', code: 'co', image: 'co', f, images: lineageImages(release.images, 'core')};
+  const lineage = checked('lin')[0] || 'core';
+  const base = lineage === 'core' ? 'core' : 'observer';
+  const images = lineageImages(release ? release.images : [], lineage);
   const code = (f.has('as') ? 'as' : '') + (f.has('ar') ? 'ar' : '') + (f.has('rc') ? 'rc' : '');
   // `code` is what is ticked (the commands follow it); `image` is the code of the file offered.
-  return {base, code, image: imageCode(release ? release.images : [], base, code), f};
+  return {base, lineage, code, image: imageCode(images, base, code), f, images};
 }
 
 function readHash(){
@@ -423,6 +444,9 @@ function readHash(){
     // Auto-scope is enabled only once the release is known (syncType), so it is read even while disabled.
     for (const i of document.querySelectorAll('input[name="f"]')) i.checked = (!i.disabled || i.value === 'as') && f.includes(i.value);
   }
+  // The lineage; a link from before L24-46 ticked Observer as a feature (f=…obs…).
+  const lin = LINEAGES.includes(h.get('l')) ? h.get('l') : h.has('f') && h.get('f').split(',').includes('obs') ? 'observer' : null;
+  if (lin) document.querySelector(`input[name="lin"][value="${lin}"]`).checked = true;
   if (h.get('type') === 'companion') document.querySelector('input[name="type"][value="companion"]').checked = true;
   if (h.get('install') === 'new') document.querySelector('input[name="install"][value="new"]').checked = true;
   if (COUNTIES.includes(h.get('lan'))) $('lan').value = h.get('lan');
@@ -431,6 +455,7 @@ function readHash(){
 function writeHash(){
   const h = new URLSearchParams();
   if (companionChosen()) h.set('type', 'companion');
+  if (!companionChosen()) h.set('l', checked('lin')[0]);
   h.set('f', checked('f').join(','));
   h.set('install', checked('install')[0]);
   if ($('boards').value) h.set('hw', $('boards').value);
@@ -446,7 +471,19 @@ function syncType(){
   const ok = companionsOffered(), comp = document.querySelector('input[name="type"][value="companion"]');
   comp.disabled = !ok;
   if (!ok && comp.checked) document.querySelector('input[name="type"][value="repeater"]').checked = true;
-  $('s-features').disabled = companionChosen();   // a companion image has no features to tick
+  $('s-features').disabled = $('s-lineage').disabled = companionChosen();   // a companion image has no features to tick
+  // A lineage is offered for a release that has repeater images of it (gdpr from the first release
+  // of MeshCore-lou-gdpr); one chosen but missing falls back to Observer, then to core.
+  const have = release ? repeaterLineages(release.images) : [];
+  for (const i of document.querySelectorAll('input[name="lin"]')) i.disabled = !have.includes(i.value);
+  const lin = checked('lin')[0];
+  if (have.length && !have.includes(lin)){
+    const next = ['observer', 'core'].find(l => l !== lin && have.includes(l)) || have[0];
+    document.querySelector(`input[name="lin"][value="${next}"]`).checked = true;
+  }
+  const missing = LINEAGES.filter(l => !have.includes(l));
+  $('lin-none').hidden = !release || !missing.length || companionChosen();
+  if (release) $('lin-none').textContent = t('lin.none', {tag: release.tag, names: missing.map(l => LINEAGE_NAME[l] || t('lin.core.b')).join(', ')});
   // Auto-scope can be ticked for a release that has images with it (from lou-22).
   const as = document.querySelector('input[name="f"][value="as"]');
   as.disabled = !(release && release.images.some(i => (i.features || '').includes('as')));
@@ -461,10 +498,10 @@ function pickRelease(tag){
 }
 
 function fillBoards(keep){
-  const {base, code} = wanted();
+  const {base, code, images} = wanted();
   const q = $('filter').value.toLowerCase().replace(/[\s_-]+/g, ' ').trim();
   const sel = $('boards'), want = keep || sel.value;
-  const hws = [...boardCodes(release ? release.images : [], base, code).keys()]
+  const hws = [...boardCodes(images, base, code).keys()]
     .sort((a, b) => a.localeCompare(b, 'sv', {sensitivity: 'base'}));
   sel.innerHTML = '';
   let group = null, shown = 0;
@@ -499,18 +536,18 @@ function render(){
 function renderResult(){
   if (flashing) return;
   writeHash();
-  const out = $('out'), {base, code, f} = wanted();
+  const out = $('out'), {base, lineage, code, images} = wanted();
   if (!release){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('load.none')}</p></div>`; return; }
   if (!code){
-    out.innerHTML = f.has('obs')
-      ? onward(t('res.onward.obs'), OBSERVER_HOME, t('res.onward.obs.link'))
+    out.innerHTML = lineage === 'gdpr' ? onward(t('res.onward.gdpr'), GDPR_HOME, 'MeshCore-observer-gdpr')
+      : lineage === 'observer' ? onward(t('res.onward.obs'), OBSERVER_HOME, t('res.onward.obs.link'))
       : onward(t('res.onward.stock'), STOCK_FLASHER, t('res.onward.stock.link'));
     return;
   }
   const hw = $('boards').value;
   if (!hw){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('res.pickhw')}</p></div>`; return; }
-  const image = boardCodes(release.images, base, code).get(hw);
-  const set = release.images.filter(i => i.hw === hw && i.base === base && i.features === image);
+  const image = boardCodes(images, base, code).get(hw);
+  const set = images.filter(i => i.hw === hw && i.base === base && i.features === image);
   if (!set.length){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('res.nofile')}</p></div>`; return; }
   const fresh = checked('install')[0] === 'new';
   const mcu = set[0].mcu, esp = mcu.startsWith('esp32'), stm = mcu.startsWith('stm32'), rp = mcu === 'rp2040';
@@ -531,6 +568,7 @@ function renderResult(){
   } else if (esp){
     how = `<ol class="how"><li>${t('how.esp.1', {flasher: STOCK_FLASHER})}</li>
       ${base === 'observer' ? `<li>${t('how.esp.ota')}</li>` : ''}</ol>
+      ${lineage === 'gdpr' && 'serial' in navigator && release.hosted ? `<p class="hint">${t('res.noflash.gdpr')}</p>` : ''}
       <p class="note">${t('how.esp.note', {mcu})}</p>`;
   } else {
     how = `<ol class="how"><li>${t('how.uf2.1')}</li><li>${t('how.uf2.copy')}</li></ol>
@@ -538,8 +576,8 @@ function renderResult(){
       ${fresh ? `<p class="note">${t('how.uf2.new')}</p>` : ''}`;
   }
   out.innerHTML = `<div class="result">
-    <h3>${pretty(hw)} — ${t('res.' + code)}${base === 'observer' ? ', Observer' : ''}</h3>
-    <p class="meta">${release.tag} · ${t(fresh ? 'res.new' : 'res.update')} · <a href="${release.url}">${t('res.notes')}</a></p>
+    <h3>${pretty(hw)}: ${t('res.' + code)}${LINEAGE_NAME[lineage] && base !== 'companion' ? ', ' + LINEAGE_NAME[lineage] : ''}</h3>
+    <p class="meta">${release.tag} · ${t(fresh ? 'res.new' : 'res.update')} · <a href="${notesUrl(release, img)}">${t('res.notes')}</a></p>
     ${image !== code ? `<p class="hint">${t(image.includes('as') ? 'res.full.as' : 'res.full')}</p>` : ''}
     ${canFlash(img) ? `<div class="flash"><button type="button" class="btn btn-main" id="flash-btn">${t('res.flash')}</button>
       <a class="btn btn-quiet" href="${img.url}" download>${t('res.download', {size: mb(img.size)})}</a>
@@ -554,8 +592,9 @@ function renderResult(){
 
 // The page flashes ESP32 images of the release hosted next to it, in browsers with Web Serial.
 // Tested on a Xiao S3 WIO 2026-11-25 (two updates, settings kept).
+// The gdpr images are not hosted yet: they carry the Observer images' names (fw/<lineage>/, L24-57).
 function canFlash(img){
-  return img.mcu.startsWith('esp32') && release.hosted && 'serial' in navigator;
+  return img.mcu.startsWith('esp32') && release.hosted && lineageOf(img) !== 'gdpr' && 'serial' in navigator;
 }
 
 async function startFlash(img, fresh){
@@ -589,7 +628,7 @@ async function startFlash(img, fresh){
 
 // Step 5: the console commands for the features chosen, after flashing.
 function renderConfig(){
-  const {code, base} = wanted();
+  const {code, base, lineage} = wanted();
   const ready = release && code && $('boards').value && !$('out').querySelector('.neutral');
   $('cfg').hidden = $('done').hidden = !ready;
   if (!ready) return;
@@ -647,7 +686,7 @@ function renderConfig(){
     lines.push(`set ${p}.pubkey ${ok ? key.toUpperCase() : t('cfg.key.placeholder')}`, `set ${p} on`);
   }
   if (obs || rc) lines.push('reboot');
-  $('cmds-h').textContent = t('cfg.cmds', {features: (obs ? 'Observer, ' : '') + t('res.' + code).toLowerCase()});
+  $('cmds-h').textContent = t('cfg.cmds', {features: (obs ? LINEAGE_NAME[lineage] + ', ' : '') + t('res.' + code).toLowerCase()});
   $('cmds').textContent = lines.join('\n');
   const esc = s => s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const channel = '#test-' + (ar && $('lan').value ? countyScope($('lan').value) : esc(t('cfg.county.placeholder')));
@@ -661,10 +700,6 @@ async function load(){
     const r = await fetch(INDEX, {cache: 'no-cache'});
     if (!r.ok) throw new Error(t('load.status', {status: r.status}));
     index = await r.json();
-    // The gdpr lineage's images share the Observer images' boards and features: not offered until
-    // the page has a lineage choice (L24-46).
-    for (const rel of index.releases) rel.images = rel.images.filter(i => i.lineage !== 'gdpr');
-    index.releases = index.releases.filter(rel => rel.images.length);
   } catch (e){
     $('out').innerHTML = `<p class="hint">${t('load.fail', {error: e.message})}</p>`;
     return;
@@ -727,6 +762,7 @@ for (const i of document.querySelectorAll('input[name="f"]')){
 }
 for (const i of document.querySelectorAll('input[name="install"]')) i.addEventListener('change', render);
 for (const i of document.querySelectorAll('input[name="type"]')) i.addEventListener('change', () => update());
+for (const i of document.querySelectorAll('input[name="lin"]')) i.addEventListener('change', () => update());
 $('lan').addEventListener('change', render);
 $('pubkey').addEventListener('input', renderConfig);
 for (const id of ['ssid', 'wifipwd', 'iata']) $(id).addEventListener('input', renderConfig);

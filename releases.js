@@ -39,3 +39,20 @@
     return out;
   };
 }
+
+// The three lineages (L24-46): core (plain MeshCore, no Wi-Fi), observer (agessaman's Observer)
+// and gdpr (MeshCore-observer-gdpr). An image's lineage is its `lineage` field (index.json from
+// L24-45); an index made before has none, and there an Observer image is Observer and any other core.
+// Observer and gdpr images share boards, features and file names, so the page always narrows a
+// release to one lineage before it picks a file.
+{
+  globalThis.LINEAGES = ['core', 'observer', 'gdpr'];
+  globalThis.lineageOf = i => i.lineage || (i.base === 'observer' ? 'observer' : 'core');
+  globalThis.lineageImages = (images, lineage) => (images || []).filter(i => lineageOf(i) === lineage);
+  // The lineages a release has repeater images of (a companion image is no repeater).
+  globalThis.repeaterLineages = images =>
+    LINEAGES.filter(l => lineageImages(images, l).some(i => i.base !== 'companion'));
+  // The release notes of the repository an image came from, else the release's own link.
+  globalThis.notesUrl = (release, img) =>
+    ((release.sources || []).find(s => s.repo === img.repo) || {}).url || release.url;
+}

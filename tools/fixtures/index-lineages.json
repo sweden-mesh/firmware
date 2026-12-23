@@ -1,0 +1,233 @@
+{
+ "repo": "sweden-mesh/MeshCore-lou",
+ "repos": [
+  "sweden-mesh/MeshCore-lou-core",
+  "sweden-mesh/MeshCore-lou-observer",
+  "sweden-mesh/MeshCore-lou-gdpr",
+  "sweden-mesh/MeshCore-lou"
+ ],
+ "generated": "2027-01-20T11:00:00Z",
+ "releases": [
+  {
+   "tag": "v1.19.0-lou-24",
+   "prerelease": false,
+   "published": "2027-01-20T10:00:00Z",
+   "url": "https://github.com/sweden-mesh/MeshCore-lou-observer/releases/tag/v1.19.0-lou-24",
+   "repo": "sweden-mesh/MeshCore-lou-observer",
+   "sources": [
+    {
+     "repo": "sweden-mesh/MeshCore-lou-observer",
+     "lineage": "observer",
+     "tag": "v1.19.0-lou-24",
+     "prerelease": false,
+     "published": "2027-01-20T10:00:00Z",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-observer/releases/tag/v1.19.0-lou-24"
+    },
+    {
+     "repo": "sweden-mesh/MeshCore-lou-core",
+     "lineage": "core",
+     "tag": "v1.19.0-lou-24",
+     "prerelease": false,
+     "published": "2027-01-20T10:00:00Z",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-core/releases/tag/v1.19.0-lou-24"
+    },
+    {
+     "repo": "sweden-mesh/MeshCore-lou-gdpr",
+     "lineage": "gdpr",
+     "tag": "v1.19.0-lou-24",
+     "prerelease": false,
+     "published": "2027-01-20T10:00:00Z",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-gdpr/releases/tag/v1.19.0-lou-24"
+    }
+   ],
+   "images": [
+    {
+     "board": "Heltec_v3_repeater",
+     "hw": "Heltec_v3",
+     "type": "repeater",
+     "base": "core",
+     "features": "asarrc",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Heltec_v3_repeater-1.19.0-lou-24-asarrc.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-core/releases/download/v1.19.0-lou-24/Heltec_v3_repeater-1.19.0-lou-24-asarrc.bin",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou-core",
+     "lineage": "core"
+    },
+    {
+     "board": "Heltec_v3_observer_mqtt",
+     "hw": "Heltec_v3",
+     "type": "repeater",
+     "base": "observer",
+     "features": "asarrc",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-observer/releases/download/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc.bin",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou-observer",
+     "lineage": "observer"
+    },
+    {
+     "board": "Heltec_v3_observer_mqtt",
+     "hw": "Heltec_v3",
+     "type": "repeater",
+     "base": "observer",
+     "features": "asarrc",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-gdpr/releases/download/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc.bin",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou-gdpr",
+     "lineage": "gdpr"
+    },
+    {
+     "board": "Heltec_v3_repeater",
+     "hw": "Heltec_v3",
+     "type": "repeater",
+     "base": "core",
+     "features": "asarrc",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "Heltec_v3_repeater-1.19.0-lou-24-asarrc-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-core/releases/download/v1.19.0-lou-24/Heltec_v3_repeater-1.19.0-lou-24-asarrc-merged.bin",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou-core",
+     "lineage": "core"
+    },
+    {
+     "board": "Heltec_v3_observer_mqtt",
+     "hw": "Heltec_v3",
+     "type": "repeater",
+     "base": "observer",
+     "features": "asarrc",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-observer/releases/download/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc-merged.bin",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou-observer",
+     "lineage": "observer"
+    },
+    {
+     "board": "Heltec_v3_observer_mqtt",
+     "hw": "Heltec_v3",
+     "type": "repeater",
+     "base": "observer",
+     "features": "asarrc",
+     "mcu": "esp32",
+     "form": "merged",
+     "file": "Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc-merged.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-gdpr/releases/download/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc-merged.bin",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou-gdpr",
+     "lineage": "gdpr"
+    },
+    {
+     "board": "RAK_4631_repeater",
+     "hw": "RAK_4631",
+     "type": "repeater",
+     "base": "core",
+     "features": "asarrc",
+     "mcu": "nrf52",
+     "form": "uf2",
+     "file": "RAK_4631_repeater-1.19.0-lou-24-asarrc.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-core/releases/download/v1.19.0-lou-24/RAK_4631_repeater-1.19.0-lou-24-asarrc.uf2",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou-core",
+     "lineage": "core"
+    },
+    {
+     "board": "RAK_4631_repeater",
+     "hw": "RAK_4631",
+     "type": "repeater",
+     "base": "core",
+     "features": "asarrc",
+     "mcu": "nrf52",
+     "form": "zip",
+     "file": "RAK_4631_repeater-1.19.0-lou-24-asarrc.zip",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou-core/releases/download/v1.19.0-lou-24/RAK_4631_repeater-1.19.0-lou-24-asarrc.zip",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou-core",
+     "lineage": "core"
+    }
+   ],
+   "hosted": "fw/v1.19.0-lou-24/"
+  },
+  {
+   "tag": "v1.19.0-lou-22",
+   "prerelease": false,
+   "published": "2026-12-12T10:00:00Z",
+   "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/tag/v1.19.0-lou-22",
+   "repo": "sweden-mesh/MeshCore-lou",
+   "sources": [
+    {
+     "repo": "sweden-mesh/MeshCore-lou",
+     "lineage": null,
+     "tag": "v1.19.0-lou-22",
+     "prerelease": false,
+     "published": "2026-12-12T10:00:00Z",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/tag/v1.19.0-lou-22"
+    }
+   ],
+   "images": [
+    {
+     "board": "Heltec_v3_repeater",
+     "hw": "Heltec_v3",
+     "type": "repeater",
+     "base": "core",
+     "features": "asarrc",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Heltec_v3_repeater-1.19.0-lou-22-asarrc.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22/Heltec_v3_repeater-1.19.0-lou-22-asarrc.bin",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou",
+     "lineage": "core"
+    },
+    {
+     "board": "Heltec_v3_observer_mqtt",
+     "hw": "Heltec_v3",
+     "type": "repeater",
+     "base": "observer",
+     "features": "asarrc",
+     "mcu": "esp32",
+     "form": "bin",
+     "file": "Heltec_v3_observer_mqtt-1.19.0-lou-22-asarrc.bin",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22/Heltec_v3_observer_mqtt-1.19.0-lou-22-asarrc.bin",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou",
+     "lineage": "observer"
+    },
+    {
+     "board": "RAK_4631_repeater",
+     "hw": "RAK_4631",
+     "type": "repeater",
+     "base": "core",
+     "features": "asarrc",
+     "mcu": "nrf52",
+     "form": "uf2",
+     "file": "RAK_4631_repeater-1.19.0-lou-22-asarrc.uf2",
+     "url": "https://github.com/sweden-mesh/MeshCore-lou/releases/download/v1.19.0-lou-22/RAK_4631_repeater-1.19.0-lou-22-asarrc.uf2",
+     "size": 1500000,
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "repo": "sweden-mesh/MeshCore-lou",
+     "lineage": "core"
+    }
+   ],
+   "hosted": null
+  }
+ ]
+}

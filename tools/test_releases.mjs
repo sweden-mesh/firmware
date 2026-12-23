@@ -3,8 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../releases.js';
+import {readFileSync} from 'node:fs';
 
-const {offered, imageCode, boardCodes} = globalThis;
+const {offered, imageCode, boardCodes, lineageOf, lineageImages, repeaterLineages, notesUrl} = globalThis;
 const rel = (tag, published, more = {}) => ({tag, published, prerelease: false, images: [], ...more});
 const pre = (tag, published) => rel(tag, published, {prerelease: true});
 const tags = list => list.map(r => r.tag);
@@ -77,4 +78,47 @@ test('lou-21 boards keep the image they had', () => {
                  {hw: 'RAK_4631', base: 'core', features: 'rc'}, {hw: 'RAK_4631', base: 'core', features: 'arrc'}];
   assert.deepEqual(Object.fromEntries(boardCodes(lou21, 'observer', 'ar')), {Heltec_v3: 'arrc'});
   assert.deepEqual(Object.fromEntries(boardCodes(lou21, 'core', 'ar')), {RAK_4631: 'ar'});
+});
+
+// L24-46: the lineage choice. A fixture index with a lou-24 row over the three repositories
+// (core, Observer, gdpr) and the old lou-22 from MeshCore-lou without lineage-specific rows.
+const FIX = JSON.parse(readFileSync(new URL('fixtures/index-lineages.json', import.meta.url)));
+const [lou24, lou22] = FIX.releases;
+const file = (rel, lineage, hw, form) => {
+  const mine = lineageImages(rel.images, lineage);
+  const base = lineage === 'core' ? 'core' : 'observer';
+  const code = boardCodes(mine, base, 'ar').get(hw);
+  return (mine.find(i => i.hw === hw && i.base === base && i.features === code && i.form === form) || {});
+};
+
+test('each lineage is offered its own image, from its own repository', () => {
+  assert.deepEqual(repeaterLineages(lou24.images), ['core', 'observer', 'gdpr']);
+  assert.equal(file(lou24, 'core', 'Heltec_v3', 'bin').repo, 'sweden-mesh/MeshCore-lou-core');
+  assert.equal(file(lou24, 'observer', 'Heltec_v3', 'bin').repo, 'sweden-mesh/MeshCore-lou-observer');
+  assert.equal(file(lou24, 'gdpr', 'Heltec_v3', 'bin').repo, 'sweden-mesh/MeshCore-lou-gdpr');
+  // Observer and gdpr images carry the same file name: only the lineage tells them apart.
+  assert.equal(file(lou24, 'gdpr', 'Heltec_v3', 'bin').file, file(lou24, 'observer', 'Heltec_v3', 'bin').file);
+  assert.notEqual(file(lou24, 'gdpr', 'Heltec_v3', 'bin').url, file(lou24, 'observer', 'Heltec_v3', 'bin').url);
+  // An Observer or gdpr board list never holds a core-only board.
+  assert.deepEqual([...boardCodes(lineageImages(lou24.images, 'gdpr'), 'observer', 'ar').keys()], ['Heltec_v3']);
+  assert.deepEqual([...boardCodes(lineageImages(lou24.images, 'core'), 'core', 'ar').keys()].sort(), ['Heltec_v3', 'RAK_4631']);
+});
+
+test('an old release keeps its core and Observer images, and has no gdpr', () => {
+  assert.deepEqual(repeaterLineages(lou22.images), ['core', 'observer']);
+  assert.equal(file(lou22, 'observer', 'Heltec_v3', 'bin').repo, 'sweden-mesh/MeshCore-lou');
+  assert.equal(file(lou22, 'gdpr', 'Heltec_v3', 'bin').file, undefined);
+  // An index from before L24-45 has no lineage field: the base decides.
+  assert.equal(lineageOf({base: 'observer'}), 'observer');
+  assert.equal(lineageOf({base: 'core'}), 'core');
+  assert.equal(lineageOf({base: 'companion'}), 'core');
+  assert.equal(lineageOf({base: 'observer', lineage: 'gdpr'}), 'gdpr');
+  assert.deepEqual(repeaterLineages([{base: 'companion', lineage: 'core'}]), []);
+});
+
+test('the release notes link goes to the repository the file came from', () => {
+  assert.equal(notesUrl(lou24, file(lou24, 'gdpr', 'Heltec_v3', 'bin')), 'https://github.com/sweden-mesh/MeshCore-lou-gdpr/releases/tag/v1.19.0-lou-24');
+  assert.equal(notesUrl(lou24, file(lou24, 'core', 'RAK_4631', 'uf2')), 'https://github.com/sweden-mesh/MeshCore-lou-core/releases/tag/v1.19.0-lou-24');
+  assert.equal(notesUrl(lou22, file(lou22, 'core', 'RAK_4631', 'uf2')), lou22.url);
+  assert.equal(notesUrl({url: 'u'}, {repo: 'x'}), 'u');   // a row without sources (old index)
 });

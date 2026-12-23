@@ -1,9 +1,12 @@
 # firmware
 
-One static page, in Swedish and English, that leads to the right MeshCore firmware image from
-[sweden-mesh/MeshCore-lou](https://github.com/sweden-mesh/MeshCore-lou/releases): type of node,
-then features (Observer, auto-reply, remote control, later auto-scope), install or clear flash,
-then the board. The answer is one file and how to flash it.
+One static page, in Swedish and English, that leads to the right lou firmware image from
+[MeshCore-lou-core](https://github.com/sweden-mesh/MeshCore-lou-core/releases),
+[-observer](https://github.com/sweden-mesh/MeshCore-lou-observer/releases),
+[-gdpr](https://github.com/sweden-mesh/MeshCore-lou-gdpr/releases) and, up to lou-23,
+[MeshCore-lou](https://github.com/sweden-mesh/MeshCore-lou/releases): type of node, then the base
+firmware (without Wi-Fi, Observer, Observer-gdpr), features (auto-reply, remote control,
+auto-scope), install or clear flash, then the board. The answer is one file and how to flash it.
 
 - `index.html` — the page. No build step, no framework.
 - `strings.js` — every text the page and the flasher show, one table per language (`sv`, `en`).
@@ -13,7 +16,8 @@ then the board. The answer is one file and how to flash it.
   `node --test tools/test_strings.mjs`.
 - `releases.js` — which releases the page offers: the full releases, newest first, and never a
   pre-release or a draft.
-- `tools/test_releases.mjs` — checks those rules:
+- `tools/test_releases.mjs` — checks those rules, and that each lineage is offered its own images
+  (fixture `tools/fixtures/index-lineages.json`: a release over core, Observer and gdpr, and lou-22):
   `node --test tools/test_releases.mjs`.
 - `index.json` — every image in the releases: board, base (stock or Observer), features, chip,
   file, size, sha256 and download URL. The latest full release is marked `hosted`. The page
