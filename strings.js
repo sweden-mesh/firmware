@@ -171,6 +171,7 @@ sv: {
   'res.log': 'Logg',
   'res.flash.done': 'Klart. Kortet startar om med den nya firmwaren: kontrollera med ver i konsolen.',
 
+  'how.unknown': 'Vi vet inte vilket chip den här filen är för, så sidan kan varken flasha den eller säga hur du gör. Kontrollera kortets chip och tillverkarens anvisningar först.',
   'how.stm.1': 'Anslut kortet med en ST-Link, eller via chipets seriella bootloader.',
   'how.stm.2': 'Skriv <code>.hex</code>-filen med <a href="https://www.st.com/en/development-tools/stm32cubeprog.html" target="_blank" rel="noopener">STM32CubeProgrammer</a>.',
   'how.stm.2.new': 'Skriv <code>.hex</code>-filen med <a href="https://www.st.com/en/development-tools/stm32cubeprog.html" target="_blank" rel="noopener">STM32CubeProgrammer</a>, efter att ha raderat flashminnet (<i>Full chip erase</i>).',
@@ -385,6 +386,7 @@ en: {
   'res.log': 'Log',
   'res.flash.done': 'Done. The board restarts with the new firmware: check with ver in the console.',
 
+  'how.unknown': 'We do not know which chip this file is for, so the page can neither flash it nor say how. Check the board\'s chip and the maker\'s instructions first.',
   'how.stm.1': 'Connect the board with an ST-Link, or through the chip\'s serial bootloader.',
   'how.stm.2': 'Write the <code>.hex</code> file with <a href="https://www.st.com/en/development-tools/stm32cubeprog.html" target="_blank" rel="noopener">STM32CubeProgrammer</a>.',
   'how.stm.2.new': 'Write the <code>.hex</code> file with <a href="https://www.st.com/en/development-tools/stm32cubeprog.html" target="_blank" rel="noopener">STM32CubeProgrammer</a>, after erasing the flash (<i>Full chip erase</i>).',

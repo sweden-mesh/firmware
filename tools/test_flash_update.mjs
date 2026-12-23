@@ -66,6 +66,18 @@ for (const [mcu, chip] of [['esp32', 'ESP32'], ['esp32s3', 'ESP32-S3'], ['esp32c
     assert.equal(b.after, 'hard_reset');
   });
 
+test('a companion with the chip read from its image is taken; the old esp32 guess, or an unknown chip, is refused', async () => {
+  // What tools/build_index.py reads for the boards that had the guess.
+  for (const [hw, mcu, chip] of [['DFRobot_LoRaWAN_ESP32S3', 'esp32s3', 'ESP32-S3'], ['ThinkNode_M2', 'esp32s3', 'ESP32-S3'],
+    ['ThinkNode_M5', 'esp32s3', 'ESP32-S3'], ['Ebyte_EoRa-S3', 'esp32s3', 'ESP32-S3'], ['Xiao_C3', 'esp32c3', 'ESP32-C3']]){
+    const b = board(chip);
+    await run(b, mcu);
+    assert.deepEqual(b.writes[0], [0x10000, 5000], hw);
+  }
+  await assert.rejects(run(board('ESP32-S3'), 'esp32'), /Nothing has been written/);
+  await assert.rejects(run(board('ESP32-S3'), 'unknown'), /Nothing has been written/);
+});
+
 test('otadata is cleared where the table has it', async () => {
   const b = board('ESP32', [['otadata', 1, 0, 0xd000, 0x2000], APP]);
   await run(b, 'esp32');

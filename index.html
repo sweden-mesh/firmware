@@ -353,7 +353,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=11"></script>
+<script src="strings.js?v=12"></script>
 <script src="releases.js?v=9"></script>
 
 <script>
@@ -553,13 +553,15 @@ function renderResult(){
   const set = images.filter(i => i.hw === hw && i.base === base && i.features === image);
   if (!set.length){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('res.nofile')}</p></div>`; return; }
   const fresh = checked('install')[0] === 'new';
-  const mcu = set[0].mcu, esp = mcu.startsWith('esp32'), stm = mcu.startsWith('stm32'), rp = mcu === 'rp2040';
+  const mcu = set[0].mcu, esp = mcu.startsWith('esp32'), stm = mcu.startsWith('stm32'), rp = mcu.startsWith('rp2');
   const img = esp ? set.find(i => i.form === (fresh ? 'merged' : 'bin'))
             : stm ? (set.find(i => i.form === 'hex') || set[0])
             : (set.find(i => i.form === 'uf2') || set[0]);
   const dfu = !esp && set.find(i => i.form === 'zip');
   let how;
-  if (stm){
+  if (mcu === 'unknown'){
+    how = `<p class="note">${t('how.unknown')}</p>`;
+  } else if (stm){
     how = `<ol class="how"><li>${t('how.stm.1')}</li>
       <li>${t(fresh ? 'how.stm.2.new' : 'how.stm.2')}</li></ol>`;
   } else if (rp){

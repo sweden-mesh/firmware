@@ -69,8 +69,7 @@
   globalThis.espUpdateSteps = ({t, hosted, serial, observer, flasher}) =>
     `<ol class="how"><li>${hosted ? t(serial ? 'how.esp.page' : 'how.esp.browser') : t('how.esp.file', {flasher})}</li>` +
     `${observer ? `<li>${t('how.esp.ota')}</li>` : ''}</ol>`;
-  // The same by hand, folded. No --chip: esptool finds the chip itself, and index.json's chip is a
-  // guess for a companion board without a repeater image. Every lou ESP32 table has otadata at 0xe000.
+  // The same by hand, folded. No --chip: esptool finds the chip itself. Every lou ESP32 table has otadata at 0xe000.
   globalThis.espToolPart = ({t, file}) =>
     `<details class="esptool"><summary>${t('how.esptool.h')}</summary><p>${t('how.esptool.1')}</p>` +
     `<pre class="cmds">esptool.py write_flash 0x10000 ${file}\nesptool.py erase_region 0xe000 0x2000</pre>` +

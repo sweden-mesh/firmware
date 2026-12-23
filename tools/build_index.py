@@ -23,6 +23,10 @@ The latest full release gets "hosted": "fw/<tag>/", and each image the site serv
 Image names: <board>-<mcu>-v<x.y.z>-lou-<nn>-<features>-<hash>[-merged].<ext>, and the
 older -ar-<nn>-<hash> names, which carried every feature. A pre-release has rc or rc<n> on
 the revision (lou-20rc, lou-20rc2); the feature code rc is a token of its own after it.
+
+A companion's name has no chip. It is the chip of the board's repeater image in the same release,
+else what the image itself says (chip_of, "chip_read": true), read once per board and then taken
+from the index.json already in the repository. "unknown" when neither says: never a guess.
 """
 import json
 import os
@@ -30,6 +34,7 @@ import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 
 import host_images
 
@@ -62,6 +67,50 @@ def get(url):
         return json.load(resp)
 
 
+# The chip id in an ESP app image's header (esp_chip_id_t), and the family id in a UF2 block.
+ESP_CHIPS = {0: "esp32", 2: "esp32s2", 5: "esp32c3", 9: "esp32s3", 12: "esp32c2", 13: "esp32c6",
+             16: "esp32h2", 23: "esp32c5"}
+UF2_FAMILIES = {0xe48bff56: "rp2040", 0xe48bff59: "rp2350", 0xada52840: "nrf52840"}
+
+
+def read_head(url):
+    """The first 32 bytes of a release file, not the file."""
+    req = urllib.request.Request(url, headers={"Range": "bytes=0-31"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return resp.read(32)
+
+
+def chip_of(head):
+    """The chip an app .bin or a .uf2 says it is for, from its first 32 bytes; None if it does not."""
+    if len(head) < 32:
+        return None
+    if head[0] == 0xE9:
+        return ESP_CHIPS.get(int.from_bytes(head[12:14], "little"))
+    if head[:4] == b"UF2\n" and head[9] & 0x20:   # flag 0x2000: a family id is present
+        return UF2_FAMILIES.get(int.from_bytes(head[28:32], "little"))
+    return None
+
+
+def read_chips(images, known, read):
+    """Fill in the chip of each companion board still "unknown", on all its files: from known
+    {board: chip}, else read from its .bin, else its .uf2 (a Pico's .bin has no header)."""
+    for board in sorted({i["board"] for i in images if i["mcu"] == "unknown"}):
+        own = [i for i in images if i["board"] == board]
+        if board not in known:
+            files = [i["url"] for form in ("bin", "uf2") for i in own if i["form"] == form]
+            known[board] = next(filter(None, (chip_of(read(url)) for url in files)), "unknown")
+        for i in own:
+            i["mcu"] = known[board]
+            if known[board] != "unknown":
+                i["chip_read"] = True
+    return images
+
+
+def chips_read(index):
+    """{board: chip} an earlier index.json read from the images."""
+    return {i["board"]: i["mcu"] for r in index["releases"] for i in r["images"] if i.get("chip_read")}
+
+
 def companion(asset):
     m = COMPANION.match(asset["name"])
     if not m:
@@ -73,8 +122,8 @@ def companion(asset):
         "type": "companion",
         "base": "companion",
         "features": "co",
-        # the chip family from the file form; main() names the exact ESP32 from the board's repeater
-        "mcu": "nrf52840" if m["ext"] in ("uf2", "zip") else "esp32",
+        # a .bin does not say here: exact_mcus() and read_chips() find out
+        "mcu": "nrf52840" if m["ext"] in ("uf2", "zip") else "unknown",
         "form": "merged" if m["merged"] else m["ext"],
         "file": asset["name"],
         "url": asset["browser_download_url"],
@@ -84,12 +133,12 @@ def companion(asset):
 
 
 def exact_mcus(images):
-    """A companion .bin says only 'esp32': take the chip of the same board's repeater image in the
+    """A companion .bin's name has no chip: take the chip of the same board's repeater image in the
     release (the same hw name, case aside), when there is one."""
     chips = {i["hw"].lower(): i["mcu"] for i in images if i["type"] == "repeater" and i["mcu"].startswith("esp32")}
     for i in images:
-        if i["type"] == "companion" and i["mcu"] == "esp32":
-            i["mcu"] = chips.get(i["hw"].lower(), "esp32")
+        if i["type"] == "companion" and i["mcu"] == "unknown":
+            i["mcu"] = chips.get(i["hw"].lower(), "unknown")
     return images
 
 
@@ -144,11 +193,12 @@ def release_lineage(repo, release, get_json):
     return own
 
 
-def build(repos, get_json):
+def build(repos, get_json, read=read_head, known=None):
+    known = dict(known or {})
     groups = {}
     for repo in repos:
         for r in releases_of(repo, get_json):
-            images = exact_mcus([i for i in map(image, r["assets"]) if i])
+            images = read_chips(exact_mcus([i for i in map(image, r["assets"]) if i]), known, read)
             if not images:
                 continue   # a pointer release: manifests only
             lineage = release_lineage(repo, r, get_json)
@@ -199,7 +249,9 @@ def build(repos, get_json):
 
 
 def main():
-    json.dump(build(sys.argv[1:] or REPOS, get), sys.stdout, indent=1)
+    old = Path(__file__).parent.parent / "index.json"
+    known = chips_read(json.loads(old.read_text())) if old.is_file() else {}
+    json.dump(build(sys.argv[1:] or REPOS, get, known=known), sys.stdout, indent=1)
     sys.stdout.write("\n")
 
 

@@ -4,9 +4,11 @@ pre-release, lou-20rc), and that is never the feature code rc, which is its own 
 
     python3 tools/test_build_index.py
 """
+import re
 import unittest
+from pathlib import Path
 
-from build_index import NAME, OLD_REPO, REPOS, build, exact_mcus, image
+from build_index import NAME, OLD_REPO, REPOS, build, chip_of, chips_read, exact_mcus, image
 
 HEAD = "Heltec_v3_repeater_observer_mqtt-esp32s3-v1.18.0-"
 
@@ -63,7 +65,7 @@ class Companions(unittest.TestCase):
         images = exact_mcus([parse("heltec_v4_repeater-esp32s3-v1.19.0-lou-22rc-asarrc-a3c149c.bin"),
                              parse("heltec_v4_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin"),
                              parse("Lonely_companion_radio_ble-v1.19.0-lou-22rc-a3c149c.bin")])
-        self.assertEqual([i["mcu"] for i in images], ["esp32s3", "esp32s3", "esp32"])
+        self.assertEqual([i["mcu"] for i in images], ["esp32s3", "esp32s3", "unknown"])
 
 
 # Fixtures for build(): GitHub's release list per repository, and the firmware-index.json assets.
@@ -92,7 +94,16 @@ OLD22 = ["Heltec_v3_repeater_observer_mqtt-esp32s3-v1.19.0-lou-22-asarrc-a3c149c
 POINTER = ["Heltec_v3_repeater_observer_mqtt-asarrc.json", "Heltec_v3_repeater_observer_mqtt-ar.json"]
 
 
-def run(lists, indexes=None, repos=REPOS):
+def esp(chip):
+    """The first 32 bytes of an ESP app image for chip id `chip`."""
+    return bytes([0xE9, 6, 2, 0x2F]) + bytes(8) + chip.to_bytes(2, "little") + bytes(18)
+
+
+def uf2(family):
+    return b"UF2\n\x57\x51\x5d\x9e\x00\x20\x00\x00" + bytes(16) + family.to_bytes(4, "little")
+
+
+def run(lists, indexes=None, repos=REPOS, heads=None, known=None):
     """build() over lists {repo: [release]}; a repository not in lists has no releases."""
     indexes = indexes or {}
     seen = []
@@ -104,11 +115,85 @@ def run(lists, indexes=None, repos=REPOS):
             page = int(url.rsplit("page=", 1)[1])
             return lists.get(repo, []) if page == 1 else []
         return indexes[url]
-    return build(repos, get_json), seen
+
+    def read(url):
+        seen.append(url)
+        return heads[url.rsplit("/", 1)[1]]
+    return build(repos, get_json, read, known), seen
 
 
 def by_tag(index):
     return {r["tag"]: r for r in index["releases"]}
+
+
+def companion_files(hw, *exts, rev="24"):
+    return [f"{hw}_companion_radio_ble-v1.19.0-lou-{rev}-1a2b3c4{e}" for e in exts]
+
+
+class Chips(unittest.TestCase):
+    """The chip of a companion board with no repeater image in the release: read from its image."""
+
+    def test_the_header_says_the_chip(self):
+        self.assertEqual([chip_of(esp(n)) for n in (0, 5, 9, 13)], ["esp32", "esp32c3", "esp32s3", "esp32c6"])
+        self.assertEqual([chip_of(uf2(n)) for n in (0xe48bff56, 0xe48bff59)], ["rp2040", "rp2350"])
+        for head in (esp(999), uf2(1), bytes(32), b"\xe9", b""):
+            self.assertIsNone(chip_of(head))
+
+    def test_each_board_gets_what_its_image_says(self):
+        boards = {"DFRobot_LoRaWAN_ESP32S3": (9, "esp32s3"), "ThinkNode_M2": (9, "esp32s3"),
+                  "ThinkNode_M5": (9, "esp32s3"), "Ebyte_EoRa-S3": (9, "esp32s3"),
+                  "Xiao_C3": (5, "esp32c3"), "Old_board": (0, "esp32")}
+        names, heads = [], {}
+        for hw, (chip, _) in boards.items():
+            files = companion_files(hw, ".bin", "-merged.bin")
+            names += files
+            heads[files[0]] = esp(chip)
+        r = run({CORE: [release(CORE, "v1.19.0-lou-24", names)]}, heads=heads)[0]["releases"][0]
+        self.assertEqual({(i["hw"], i["mcu"], i["chip_read"]) for i in r["images"]},
+                         {(hw, mcu, True) for hw, (_, mcu) in boards.items()})
+        self.assertTrue(all("path" in i for i in r["images"]))
+
+    def test_a_picos_chip_is_in_its_uf2(self):
+        names = companion_files("PicoW", ".bin", ".uf2")
+        r = run({CORE: [release(CORE, "v1.19.0-lou-24", names)]},
+                heads={names[0]: bytes(32), names[1]: uf2(0xe48bff56)})[0]["releases"][0]
+        self.assertEqual([i["mcu"] for i in r["images"]], ["rp2040", "rp2040"])
+        self.assertFalse(any("path" in i for i in r["images"]))   # not flashed from the page
+
+    def test_an_image_that_does_not_say_is_unknown_and_not_hosted(self):
+        names = companion_files("Odd", ".bin", "-merged.bin")
+        r = run({CORE: [release(CORE, "v1.19.0-lou-24", names)]}, heads={names[0]: esp(999)})[0]["releases"][0]
+        self.assertEqual([i["mcu"] for i in r["images"]], ["unknown", "unknown"])
+        self.assertFalse(any("path" in i or "chip_read" in i for i in r["images"]))
+
+    def test_a_board_is_read_once_and_then_known_from_the_index(self):
+        new, old = companion_files("ThinkNode_M2", ".bin"), companion_files("ThinkNode_M2", ".bin", rev="23")
+        lists = {CORE: [release(CORE, "v1.19.0-lou-24", new)],
+                 OLD_REPO: [release(OLD_REPO, "v1.19.0-lou-23", old, published="2026-12-01T00:00:00Z")]}
+        index, seen = run(lists, heads={new[0]: esp(9)})
+        self.assertEqual(len([u for u in seen if u.endswith(".bin")]), 1)
+        self.assertEqual(chips_read(index), {"ThinkNode_M2_companion_radio_ble": "esp32s3"})
+        again, seen = run(lists, known=chips_read(index))
+        self.assertEqual([u for u in seen if u.endswith(".bin")], [])
+        self.assertEqual(again["releases"], index["releases"])
+
+    def test_a_board_with_a_repeater_is_not_read(self):
+        names = [CORE_BIN] + companion_files("Heltec_v3", ".bin")
+        index, seen = run({CORE: [release(CORE, "v1.19.0-lou-24", names)]})
+        self.assertEqual({i["mcu"] for i in index["releases"][0]["images"]}, {"esp32s3"})
+        self.assertFalse([u for u in seen if u.endswith(".bin")])
+
+
+class Workflows(unittest.TestCase):
+    def test_the_index_run_passes_the_deploy_every_secret_it_reads(self):
+        # A called workflow sees no other secret, and the R2 upload is then skipped in silence (FP-4).
+        flows = Path(__file__).parent.parent / ".github" / "workflows"
+        deploy, index = (flows / "deploy.yml").read_text(), (flows / "index.yml").read_text()
+        reads = set(re.findall(r"secrets\.(\w+)", deploy))
+        self.assertEqual(len(reads), 3)
+        self.assertEqual(set(re.findall(r"^      (\w+): \{required: true\}$", deploy, re.M)), reads)
+        call = index.split("uses: ./.github/workflows/deploy.yml")[1]
+        self.assertEqual(set(re.findall(r"^      (\w+): \$\{\{ secrets\.\1 \}\}$", call, re.M)), reads)
 
 
 class Lineages(unittest.TestCase):
@@ -209,6 +294,18 @@ class Lineages(unittest.TestCase):
         self.assertEqual(sorted((i["lineage"], i["repo"]) for i in r["images"]),
                          [("core", OLD_REPO), ("observer", OBS)])
         self.assertTrue(r["prerelease"])
+
+    def test_the_final_lou_24_replaces_lou_22_as_the_hosted_one(self):
+        # As the lineages come out one by one; the old repository's lou-22 is GitHub's Latest there.
+        old = release(OLD_REPO, "v1.19.0-lou-22", OLD22, published="2026-12-01T00:00:00Z")
+        core = release(CORE, "v1.19.0-lou-24", [CORE_BIN], published="2027-01-10T00:00:00Z")
+        obs = release(OBS, "v1.19.0-lou-24", [OBS_BIN], published="2027-01-10T01:00:00Z")
+        for lists, files in (({CORE: [core], OLD_REPO: [old]}, [CORE_BIN]),
+                             ({CORE: [core], OBS: [obs], OLD_REPO: [old]}, [CORE_BIN, OBS_BIN])):
+            index = run(lists)[0]
+            hosted = [r for r in index["releases"] if "hosted" in r]
+            self.assertEqual([r["tag"] for r in hosted], ["v1.19.0-lou-24"])
+            self.assertEqual([i["file"] for i in hosted[0]["images"] if "path" in i], files)
 
     def test_a_revision_with_only_a_pointer_release_is_no_row(self):
         index, _ = run({OLD_REPO: [release(OLD_REPO, "v1.19.0-lou-24", POINTER)]})

@@ -27,6 +27,8 @@ auto-scope), install or clear flash, then the board. The answer is one file and 
   `vendor/esptool-js-0.7.0/` (see its README).
 - `tools/build_index.py` — writes `index.json` from the releases of MeshCore-lou-core, -observer,
   -gdpr and the old MeshCore-lou, one row per lou revision, each image with its `repo` and `lineage`.
+  A companion's file name has no chip: it is the board's repeater image's, else read from the first
+  32 bytes of the companion image (`chip_read`; once per board), else `unknown`, and the page says so.
 - `tools/test_host_images.py` — what the deploy downloads and hosts: `python3 tools/test_host_images.py`.
 - `tools/test_build_index.py` — checks the image names it reads, a pre-release revision
   (`lou-20rc`) against the feature code `rc`: `python3 tools/test_build_index.py`; and the index over several repositories (L24-45): a revision grouped over the lineages, a pointer release skipped, a repository with no releases, the lineage from a release's firmware-index.json.
@@ -86,8 +88,8 @@ The nRF52 DFU packages (41 `.zip`, 15 MB) are hosted too, for the regional sites
 When the secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` exist, `deploy.yml`
 also uploads `fw/` to the Cloudflare R2 bucket `meshcore-fw` (served as `fw.meshcoresverige.se`),
 which the regional sites' flashers read; without them the step is skipped.
-The images go into the Pages artifact, never into git, and are cached by tag, so they are
-downloaded again only for a new release.
+The images go into the Pages artifact, never into git, and are cached by tag and file list, so
+they are downloaded again only when the hosted files change.
 
 Limits: a Pages site may be 1 GB, so one release is hosted at a time; about 100 GB of traffic a
 month, some 60 000 flashes. The page is at https://sweden-mesh.github.io/firmware/.
