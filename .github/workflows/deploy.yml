@@ -10,6 +10,10 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_call:   # from index.yml, when it committed a new index.json
+    secrets:       # a called workflow sees only what its caller passes; without these the upload is skipped
+      R2_ACCOUNT_ID: {required: true}
+      R2_ACCESS_KEY_ID: {required: true}
+      R2_SECRET_ACCESS_KEY: {required: true}
 
 permissions:
   contents: read
@@ -37,13 +41,17 @@ jobs:
           tag=$(python3 -c 'import json; print(next(r["tag"] for r in json.load(open("index.json"))["releases"] if r.get("hosted")))')
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "hosting $tag"
+          # Exactly the files host_images.py checks: the names come from the same rule.
+          python3 tools/host_images.py --list index.json "$tag" > fw-list.tsv
 
       - name: Cached images of that release
         id: cache
         uses: actions/cache@v4
         with:
           path: fw-cache
-          key: fw-hosted-v3-${{ steps.release.outputs.tag }}   # the set of files and their folders are part of the key
+          # The files and their folders are part of the key: a lineage released after the others
+          # adds files to the same tag, and a cache without them would stop the build.
+          key: fw-hosted-v4-${{ steps.release.outputs.tag }}-${{ hashFiles('fw-list.tsv') }}
 
       - name: Download the ESP32 images and nRF52 DFU packages
         if: steps.cache.outputs.cache-hit != 'true'
@@ -51,11 +59,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p fw-cache
-          # Exactly the files host_images.py checks: the names come from the same rule. A lou
-          # revision's images may come from several repositories, each release with its own tag,
+          # A lou revision's images may come from several repositories, each release with its own tag,
           # and each lands in the folder of its site path (fw/<lineage>/<tag>/ for a lineage's
           # repository, L24-57), since the Observer and gdpr files share names.
-          python3 tools/host_images.py --list index.json "${{ steps.release.outputs.tag }}" > fw-list.tsv
           cut -f1,2 fw-list.tsv | sort -u | while IFS=$'\t' read -r repo tag; do
             dir=$(awk -F'\t' -v r="$repo" -v t="$tag" '$1 == r && $2 == t {sub(/^fw\//, "", $4); sub(/\/[^\/]*$/, "", $4); print $4; exit}' fw-list.tsv)
             mkdir -p "fw-cache/$dir"
