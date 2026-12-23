@@ -14,7 +14,7 @@
 // code when the release has it, else the image of that base with the fewest features that holds
 // every ticked one; else the ticked code, so nothing is invented.
 {
-  const parts = code => code.match(/as|ar|rc/g) || [];
+  const parts = globalThis.featuresOf = code => (code || '').match(/as|ar|rc/g) || [];
   globalThis.imageCode = (images, base, code) => {
     if (!code) return code;
     const codes = (images || []).filter(i => i.base === base).map(i => i.features);
@@ -23,20 +23,6 @@
     const holding = codes.filter(c => want.every(p => parts(c).includes(p)))
       .sort((a, b) => parts(a).length - parts(b).length || a.localeCompare(b));
     return holding.length ? holding[0] : code;
-  };
-  // The same choice made board by board: in one release the four STM32WLE5 boards have 'asar' and
-  // 'asrc' while every other core board has only 'asarrc', so one code for the whole release would
-  // list only the boards that have it. Each board whose images hold what is ticked, with its own code.
-  globalThis.boardCodes = (images, base, code) => {
-    const out = new Map();
-    if (!code) return out;
-    const mine = (images || []).filter(i => i.base === base);
-    for (const hw of new Set(mine.map(i => i.hw))) {
-      const own = mine.filter(i => i.hw === hw);
-      const c = imageCode(own, base, code);
-      if (own.some(i => i.features === c)) out.set(hw, c);
-    }
-    return out;
   };
 }
 
@@ -60,6 +46,72 @@
   // has no path and its images sit in the release's folder. null: not served here.
   globalThis.hostedUrl = (release, img) =>
     !release.hosted ? null : img.path || (img.repo ? null : release.hosted + img.file);
+}
+
+// What the page shows for the visitor's choices (FP-5): the board comes before the features, and only
+// what that board has images for can be ticked. `wish` is what the visitor chose: {type, lin, hw,
+// f: [features]}. A wish the release or the board cannot meet is never dropped: the answer says what is
+// shown instead and why, and the wish counts again when the board or the release allows it.
+{
+  const ORDER = ['as', 'ar', 'rc'];
+  const inOrder = set => ORDER.filter(f => set.includes(f));
+  // The feature sets no other set in the list holds, the largest first.
+  const largest = sets => {
+    const uniq = [...new Map(sets.map(s => [s.join(''), s])).values()];
+    return uniq.filter(s => !uniq.some(o => o !== s && s.every(f => o.includes(f))))
+      .sort((a, b) => b.length - a.length || a.join('').localeCompare(b.join('')));
+  };
+
+  // codes: the feature codes of the board's images (before a board is chosen, of every board);
+  // all: those of every board of the same lineage. States of a feature:
+  //   ok         it can be ticked (or is, and the board has it)
+  //   together   not with what is ticked; `drop` lists what to untick, each entry one way to do it
+  //   board      no image for this board has it, though other boards do
+  //   release    no image of the lineage has it in this release
+  globalThis.featureChoices = (codes, all, ticked) => {
+    const sets = codes.map(featuresOf), want = inOrder(ticked);
+    const fits = w => !w.length || sets.some(s => w.every(f => s.includes(f)));
+    const features = {};
+    for (const f of ORDER){
+      if (!sets.some(s => s.includes(f))) features[f] = {state: all.some(c => featuresOf(c).includes(f)) ? 'board' : 'release'};
+      else if (want.includes(f) || fits([...want, f])) features[f] = {state: 'ok'};
+      else {
+        const keep = largest(sets.filter(s => s.includes(f)).map(s => want.filter(w => s.includes(w))));
+        features[f] = {state: 'together', drop: keep.map(k => want.filter(w => !k.includes(w)))};
+      }
+    }
+    const most = largest(sets), full = inOrder(all.flatMap(featuresOf));
+    // What to offer when the ticked ones do not fit: the parts of them that do, else what there is.
+    const some = largest(sets.map(s => want.filter(f => s.includes(f))).filter(s => s.length));
+    return {features, fits: fits(want), most, split: !most.some(s => s.length === full.length),
+            choices: some.length ? some : most};
+  };
+
+  globalThis.resolve = (release, wish) => {
+    const images = release ? release.images : [];
+    const isCo = i => i.base === 'companion';
+    const companions = images.some(isCo);
+    const type = wish.type === 'companion' && companions ? 'companion' : 'repeater';
+    const ofType = images.filter(i => isCo(i) === (type === 'companion'));
+    const boards = [...new Set(ofType.map(i => i.hw))];
+    const hw = boards.includes(wish.hw) ? wish.hw : '';
+    const out = {type, companions, boards, hw};
+    if (type === 'companion')
+      return {...out, base: 'companion', lineage: 'core', code: 'co', image: 'co', fits: true, images: ofType.filter(i => i.hw === hw)};
+    const inRelease = repeaterLineages(ofType);
+    const have = hw ? repeaterLineages(ofType.filter(i => i.hw === hw)) : inRelease;
+    const lineages = Object.fromEntries(LINEAGES.map(l =>
+      [l, have.includes(l) ? 'ok' : inRelease.includes(l) ? 'board' : 'release']));
+    const lineage = [wish.lin, 'observer', 'core', 'gdpr'].find(l => have.includes(l)) || 'core';
+    const base = lineage === 'core' ? 'core' : 'observer';
+    const all = lineageImages(ofType, lineage), own = hw ? all.filter(i => i.hw === hw) : all;
+    const codes = list => [...new Set(list.map(i => i.features))];
+    const code = inOrder(wish.f).join('');
+    const choice = featureChoices(codes(own), codes(all), wish.f);
+    // `code` is what is ticked (the commands follow it); `image` is the code of the file offered.
+    return {...out, base, lineage, lineages, code, ...choice, images: own,
+            image: choice.fits ? imageCode(own, base, code) : null};
+  };
 }
 
 // How to update an ESP32 board (FP-2). The page's own flasher comes first, since flasher.js also

@@ -59,7 +59,7 @@ globalThis.FAQ = {
     {
      "id": "hw-2",
      "q": "Which image is right for my board?",
-     "a": "Let the picker choose: node type, features, update or new install, and your hardware give one file. A board with Wi-Fi can become an Observer node, and any supported board can become a node without Wi-Fi."
+     "a": "Let the picker choose: node type, your hardware, base firmware, features, and update or new install give one file. Once you have chosen a board, it offers only what that board has. A board with Wi-Fi can become an Observer node, and any supported board can become a node without Wi-Fi."
     },
     {
      "id": "hw-3",
@@ -651,7 +651,7 @@ globalThis.FAQ = {
     {
      "id": "hw-2",
      "q": "Vilken fil passar mitt kort?",
-     "a": "Låt sidan välja: typ av nod, funktioner, uppdatering eller ny installation och din hårdvara ger en fil. Ett kort med wifi kan bli en Observer-nod, och alla kort som stöds kan bli en nod utan wifi."
+     "a": "Låt sidan välja: typ av nod, din hårdvara, grundfirmware, funktioner och uppdatering eller ny installation ger en fil. När du har valt kort visar den bara det som finns för kortet. Ett kort med wifi kan bli en Observer-nod, och alla kort som stöds kan bli en nod utan wifi."
     },
     {
      "id": "hw-3",

@@ -78,17 +78,22 @@ h2{font-size:1.35rem;margin:0 0 6px;letter-spacing:-.01em}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px 22px 22px}
 fieldset{border:0;padding:0;margin:22px 0 0}
 legend{font-weight:700;font-size:1.02rem;padding:0;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+#valj .panel{counter-reset:step}
+legend .n::before{counter-increment:step;content:counter(step)}
 legend .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:.82rem}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--surface);transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--accent-line)}
 .opt input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
-.opt:has(input:disabled){cursor:not-allowed;color:var(--off);border-style:dashed}
+.opt:has(input:disabled,input[aria-disabled=true]){cursor:not-allowed;color:var(--off);border-style:dashed}
 .opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .opt b{display:block;font-size:.98rem}
 .opt small{color:var(--muted);display:block;line-height:1.4;font-size:.86rem;margin-top:2px}
-.opt:has(input:disabled) small{color:var(--off)}
+.result .holds{margin:0 0 12px}
+.opt .why{color:var(--warn)}
+.keep{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.keep .copy{font-size:.92rem}
 input[type=search],select{width:100%;padding:10px 12px;font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px}
 input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 #boards{margin-top:8px}
@@ -240,53 +245,55 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <p class="sub" data-i18n="pick.sub"></p>
   <div class="panel">
     <fieldset id="s-type">
-      <legend><span class="n">1</span><span data-i18n="pick.type"></span></legend>
+      <legend><span class="n"></span><span data-i18n="pick.type"></span></legend>
       <div class="opts">
         <label class="opt"><input type="radio" name="type" value="repeater" checked><span><b>Repeater</b><small data-i18n="opt.repeater"></small></span></label>
-        <label class="opt"><input type="radio" name="type" value="companion" disabled><span><b>Companion</b><small data-i18n="opt.companion"></small></span></label>
+        <label class="opt"><input type="radio" name="type" value="companion"><span><b>Companion</b><small data-i18n="opt.companion"></small><small class="why" hidden></small></span></label>
       </div>
+      <p class="note" id="type-note" role="status" hidden></p>
+    </fieldset>
+
+    <fieldset id="s-hw">
+      <legend><span class="n"></span><span data-i18n="pick.hw"></span></legend>
+      <input id="filter" type="search" data-i18n-ph="hw.search" data-i18n-label="hw.search.label" autocomplete="off">
+      <select id="boards" size="9" data-i18n-label="pick.hw"></select>
+      <p id="hw-hint" class="hint" role="status"></p>
     </fieldset>
 
     <fieldset id="s-lineage">
-      <legend><span class="n">2</span><span data-i18n="pick.lineage"></span></legend>
+      <legend><span class="n"></span><span data-i18n="pick.lineage"></span></legend>
       <div class="opts">
-        <label class="opt"><input type="radio" name="lin" value="core" checked><span><b data-i18n="lin.core.b"></b><small data-i18n="lin.core"></small></span></label>
-        <label class="opt"><input type="radio" name="lin" value="observer"><span><b>Observer</b><small data-i18n="opt.obs"></small></span></label>
-        <label class="opt"><input type="radio" name="lin" value="gdpr"><span><b>Observer-gdpr</b><small data-i18n="lin.gdpr"></small></span></label>
+        <label class="opt"><input type="radio" name="lin" value="core" checked><span><b data-i18n="lin.core.b"></b><small data-i18n="lin.core"></small><small class="why" hidden></small></span></label>
+        <label class="opt"><input type="radio" name="lin" value="observer"><span><b>Observer</b><small data-i18n="opt.obs"></small><small class="why" hidden></small></span></label>
+        <label class="opt"><input type="radio" name="lin" value="gdpr"><span><b>Observer-gdpr</b><small data-i18n="lin.gdpr"></small><small class="why" hidden></small></span></label>
       </div>
+      <p class="note" id="lin-note" role="status" hidden></p>
       <p class="hint" data-i18n="lin.pick"></p>
-      <p class="hint" id="lin-none" hidden></p>
       <p class="hint" id="lin-src"></p>
     </fieldset>
 
     <fieldset id="s-features">
-      <legend><span class="n">3</span><span data-i18n="pick.features"></span></legend>
+      <legend><span class="n"></span><span data-i18n="pick.features"></span></legend>
       <div class="opts">
-        <label class="opt"><input type="checkbox" name="f" value="ar" checked><span><b data-i18n="opt.ar.b"></b><small data-i18n="opt.ar"></small></span></label>
-        <label class="opt"><input type="checkbox" name="f" value="rc"><span><b data-i18n="opt.rc.b"></b><small data-i18n="opt.rc"></small></span></label>
-        <label class="opt"><input type="checkbox" name="f" value="as" disabled><span><b>Auto-scope</b><small data-i18n="opt.as"></small></span></label>
+        <label class="opt"><input type="checkbox" name="f" value="ar" checked><span><b data-i18n="opt.ar.b"></b><small data-i18n="opt.ar"></small><small class="why" hidden></small></span></label>
+        <label class="opt"><input type="checkbox" name="f" value="rc"><span><b data-i18n="opt.rc.b"></b><small data-i18n="opt.rc"></small><small class="why" hidden></small></span></label>
+        <label class="opt"><input type="checkbox" name="f" value="as"><span><b>Auto-scope</b><small data-i18n="opt.as"></small><small class="why" hidden></small></span></label>
       </div>
+      <div id="feat-note" role="status"></div>
     </fieldset>
 
     <fieldset id="s-install">
-      <legend><span class="n">4</span><span data-i18n="pick.install"></span></legend>
+      <legend><span class="n"></span><span data-i18n="pick.install"></span></legend>
       <div class="opts">
         <label class="opt"><input type="radio" name="install" value="update" checked><span><b data-i18n="opt.update.b"></b><small data-i18n="opt.update"></small></span></label>
         <label class="opt"><input type="radio" name="install" value="new"><span><b data-i18n="opt.new.b"></b><small data-i18n="opt.new"></small></span></label>
       </div>
     </fieldset>
 
-    <fieldset id="s-hw">
-      <legend><span class="n">5</span><span data-i18n="pick.hw"></span></legend>
-      <input id="filter" type="search" data-i18n-ph="hw.search" data-i18n-label="hw.search.label" autocomplete="off">
-      <select id="boards" size="9" data-i18n-label="pick.hw"></select>
-      <p id="hw-hint" class="hint"></p>
-    </fieldset>
-
     <div id="out" aria-live="polite"><p class="hint" data-i18n="loading"></p></div>
 
     <fieldset id="cfg" hidden>
-      <legend><span class="n">6</span><span data-i18n="cfg.h"></span></legend>
+      <legend><span class="n"></span><span data-i18n="cfg.h"></span></legend>
       <p class="hint" style="margin:0 0 12px" id="cfg-intro"></p>
       <div id="cfg-ar">
         <label class="field"><span data-i18n="cfg.county"></span><select id="lan"></select></label>
@@ -317,7 +324,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
     </fieldset>
 
     <fieldset id="done" hidden>
-      <legend><span class="n">7</span><span data-i18n="done.h"></span></legend>
+      <legend><span class="n"></span><span data-i18n="done.h"></span></legend>
       <p id="done-text" style="margin:0"></p>
     </fieldset>
 
@@ -353,14 +360,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=12"></script>
-<script src="releases.js?v=9"></script>
+<script src="strings.js?v=13"></script>
+<script src="releases.js?v=10"></script>
 
 <script>
 const INDEX = 'index.json';
-// The Companion choice (lou-22, L22-X39), switched on by the operator 2026-12-12. It is offered
-// only for a release whose index holds companion images (from lou-22).
-const COMPANIONS = true;
 const STOCK_FLASHER = 'https://meshcore.io/flasher';
 const OBSERVER_HOME = 'https://observer.gessaman.com/';
 const GDPR_HOME = 'https://github.com/sweden-mesh/MeshCore-observer-gdpr';
@@ -381,6 +385,9 @@ const countyScope = code => chosenNames.get(code) || 'se' + code;
 const $ = id => document.getElementById(id);
 const checked = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
 let index = null, release = null;
+// What the visitor chose. It is kept when the board or the release cannot meet it (resolve() in
+// releases.js says what is shown instead), so it counts again on the next board that can.
+const wish = {type: 'repeater', lin: 'core', hw: ''};
 let flashing = false;   // while a board is written, the result box stays as it is
 
 // The language: ?lang= in the address, else the visitor's last choice, else the browser's.
@@ -427,70 +434,82 @@ function setLang(l){
 function pretty(hw){ const s = hw.replace(/_/g, ' '); return s[0].toUpperCase() + s.slice(1); }
 function mb(n){ return (n / 1048576).toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-GB', {maximumFractionDigits: 1}) + ' MB'; }
 
-// The features ticked, as the image's base and feature code; an empty code when no image of ours fits.
-function wanted(){
-  const f = new Set(checked('f'));
-  // Only the chosen lineage's images: Observer and gdpr images share boards, features and names.
-  if (companionChosen()) return {base: 'companion', lineage: 'core', code: 'co', image: 'co', f, images: lineageImages(release.images, 'core')};
-  const lineage = checked('lin')[0] || 'core';
-  const base = lineage === 'core' ? 'core' : 'observer';
-  const images = lineageImages(release ? release.images : [], lineage);
-  const code = (f.has('as') ? 'as' : '') + (f.has('ar') ? 'ar' : '') + (f.has('rc') ? 'rc' : '');
-  // `code` is what is ticked (the commands follow it); `image` is the code of the file offered.
-  return {base, lineage, code, image: imageCode(images, base, code), f, images};
-}
+const wanted = () => resolve(release, {...wish, f: checked('f')});
+const FEATURE = {as: 'name.as', ar: 'name.ar', rc: 'name.rc'};
+const upper = s => s[0].toUpperCase() + s.slice(1);
+const list = (items, type = 'conjunction') => new Intl.ListFormat(lang, {type}).format(items);
+const names = features => list(features.map(f => t(FEATURE[f])));
+const lineageName = l => LINEAGE_NAME[l] || t('lin.core.b');
 
 function readHash(){
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.has('f')){
     const f = h.get('f').split(',');
-    // Auto-scope is enabled only once the release is known (syncType), so it is read even while disabled.
-    for (const i of document.querySelectorAll('input[name="f"]')) i.checked = (!i.disabled || i.value === 'as') && f.includes(i.value);
+    for (const i of document.querySelectorAll('input[name="f"]')) i.checked = f.includes(i.value);
   }
   // The lineage; a link from before L24-46 ticked Observer as a feature (f=…obs…).
   const lin = LINEAGES.includes(h.get('l')) ? h.get('l') : h.has('f') && h.get('f').split(',').includes('obs') ? 'observer' : null;
-  if (lin) document.querySelector(`input[name="lin"][value="${lin}"]`).checked = true;
-  if (h.get('type') === 'companion') document.querySelector('input[name="type"][value="companion"]').checked = true;
+  if (lin) wish.lin = lin;
+  if (h.get('type') === 'companion') wish.type = 'companion';
+  wish.hw = h.get('hw') || '';
   if (h.get('install') === 'new') document.querySelector('input[name="install"][value="new"]').checked = true;
   if (COUNTIES.includes(h.get('lan'))) $('lan').value = h.get('lan');
-  return {hw: h.get('hw'), r: h.get('r')};
+  return h.get('r');
 }
-function writeHash(){
+function writeHash({type, lineage, hw}){
   const h = new URLSearchParams();
-  if (companionChosen()) h.set('type', 'companion');
-  if (!companionChosen()) h.set('l', checked('lin')[0]);
+  if (type === 'companion') h.set('type', 'companion'); else h.set('l', lineage);
   h.set('f', checked('f').join(','));
   h.set('install', checked('install')[0]);
-  if ($('boards').value) h.set('hw', $('boards').value);
+  if (hw) h.set('hw', hw);
   if ($('lan').value) h.set('lan', $('lan').value);
   if (release && release !== offered(index.releases)[0]) h.set('r', release.tag);
   history.replaceState(null, '', '#' + h);
 }
 
-// A companion is offered only with the switch on and when the release has companion images.
-function companionsOffered(){ return COMPANIONS && !!release && release.images.some(i => i.type === 'companion'); }
-function companionChosen(){ return companionsOffered() && checked('type')[0] === 'companion'; }
-function syncType(){
-  const ok = companionsOffered(), comp = document.querySelector('input[name="type"][value="companion"]');
-  comp.disabled = !ok;
-  if (!ok && comp.checked) document.querySelector('input[name="type"][value="repeater"]').checked = true;
-  $('s-features').disabled = $('s-lineage').disabled = companionChosen();   // a companion image has no features to tick
-  // A lineage is offered for a release that has repeater images of it (gdpr from the first release
-  // of MeshCore-lou-gdpr); one chosen but missing falls back to Observer, then to core.
-  const have = release ? repeaterLineages(release.images) : [];
-  for (const i of document.querySelectorAll('input[name="lin"]')) i.disabled = !have.includes(i.value);
-  const lin = checked('lin')[0];
-  if (have.length && !have.includes(lin)){
-    const next = ['observer', 'core'].find(l => l !== lin && have.includes(l)) || have[0];
-    document.querySelector(`input[name="lin"][value="${next}"]`).checked = true;
+// A choice that cannot be made now stays reachable with the keyboard (aria-disabled, not disabled)
+// and says why in its own label.
+function setChoice(name, value, on, why){
+  const i = document.querySelector(`input[name="${name}"][value="${value}"]`), w = i.closest('.opt').querySelector('.why');
+  if (on !== undefined) i.checked = on;
+  if (why && !i.checked) i.setAttribute('aria-disabled', 'true'); else i.removeAttribute('aria-disabled');
+  w.hidden = !why;
+  w.textContent = why || '';
+}
+function setNote(id, text){
+  if ($(id).innerHTML !== text) $(id).innerHTML = text;
+  $(id).hidden = !text;
+}
+
+// Steps 1, 3 and 4 as the release and the board allow.
+function syncChoices(s){
+  const tag = release ? release.tag : '', repeater = s.type === 'repeater', board = s.hw && pretty(s.hw);
+  document.querySelector('input[name="type"][value="repeater"]').checked = repeater;
+  setChoice('type', 'companion', !repeater, release && !s.companions ? t('why.release', {tag}) : '');
+  setNote('type-note', release && wish.type !== s.type ? t('type.moved', {tag}) : '');
+  $('s-lineage').hidden = $('s-features').hidden = !repeater;   // a companion has one file, with everything in it
+  if (!repeater || !release) return;
+  for (const l of LINEAGES){
+    const st = s.lineages[l];
+    setChoice('lin', l, l === s.lineage, st === 'ok' ? '' : st === 'release' ? t('why.release', {tag})
+      : t(l === 'core' ? 'why.lin.core' : 'why.lin.wifi', {board}));
   }
-  const missing = LINEAGES.filter(l => !have.includes(l));
-  $('lin-none').hidden = !release || !missing.length || companionChosen();
-  if (release) $('lin-none').textContent = t('lin.none', {tag: release.tag, names: missing.map(l => LINEAGE_NAME[l] || t('lin.core.b')).join(', ')});
-  // Auto-scope can be ticked for a release that has images with it (from lou-22).
-  const as = document.querySelector('input[name="f"][value="as"]');
-  as.disabled = !(release && release.images.some(i => (i.features || '').includes('as')));
-  if (as.disabled) as.checked = false;
+  setNote('lin-note', wish.lin === s.lineage ? '' : t(s.lineages[wish.lin] === 'release' ? 'lin.moved.release' : 'lin.moved.board',
+    {tag, board, from: lineageName(wish.lin), to: lineageName(s.lineage)}));
+  for (const [f, {state, drop}] of Object.entries(s.features))
+    setChoice('f', f, undefined, state === 'ok' ? '' : state === 'release' ? t('why.f.release', {tag})
+      : state === 'board' ? t('why.f.board')
+      : t('why.f.together', {drop: list(drop.map(names), 'disjunction')}));
+  const ticked = featuresOf(s.code);
+  const sets = s.choices.map(c => `<button type="button" class="copy" data-set="${c.join('')}">${upper(names(c))}</button>`).join('');
+  const none = ticked.filter(f => s.features[f].state === 'release');
+  const noRoom = ticked.filter(f => s.features[f].state === 'board');
+  const note = !s.fits ? `<div class="note">${none.length || !board ? t('feat.clash.release', {tag, names: names(none.length ? none : ticked)})
+        : noRoom.length ? t('feat.clash.one', {board, names: names(noRoom)})
+        : t('feat.clash.board', {board, names: upper(names(ticked))})}
+      <div class="keep">${sets}</div></div>`
+    : board && s.split ? `<p class="hint">${t('feat.split', {board, sets: list(s.most.map(c => `<b>${names(c)}</b>`), 'disjunction')})}</p>` : '';
+  if ($('feat-note').dataset.html !== note) $('feat-note').innerHTML = $('feat-note').dataset.html = note;
 }
 
 // The release shown: the one asked for when it is offered, else the newest. None when there is none.
@@ -500,46 +519,48 @@ function pickRelease(tag){
   if (release) $('release').value = release.tag;
 }
 
-function fillBoards(keep){
-  const {base, code, images} = wanted();
+let listed = '';   // what the list shows now: it is not rebuilt under the visitor's arrow keys
+function fillBoards(s){
   const q = $('filter').value.toLowerCase().replace(/[\s_-]+/g, ' ').trim();
-  const sel = $('boards'), want = keep || sel.value;
-  const hws = [...boardCodes(images, base, code).keys()]
+  const sel = $('boards');
+  const hws = s.boards.filter(hw => !q || pretty(hw).toLowerCase().includes(q))
     .sort((a, b) => a.localeCompare(b, 'sv', {sensitivity: 'base'}));
-  sel.innerHTML = '';
-  let group = null, shown = 0;
-  for (const hw of hws){
-    if (q && !pretty(hw).toLowerCase().includes(q)) continue;
-    const maker = hw.split('_')[0].toLowerCase();
-    if (!group || group.dataset.maker !== maker){
-      group = document.createElement('optgroup');
-      group.label = pretty(hw.split('_')[0]);
-      group.dataset.maker = maker;
-      sel.add(group);
+  const key = hws.join();
+  if (key !== listed){
+    listed = key;
+    sel.innerHTML = '';
+    let group = null;
+    for (const hw of hws){
+      const maker = hw.split('_')[0].toLowerCase();
+      if (!group || group.dataset.maker !== maker){
+        group = document.createElement('optgroup');
+        group.label = pretty(hw.split('_')[0]);
+        group.dataset.maker = maker;
+        sel.add(group);
+      }
+      group.append(new Option(pretty(hw), hw));
     }
-    const o = new Option(pretty(hw), hw);
-    if (hw === want) o.selected = true;
-    group.append(o);
-    shown++;
   }
-  $('hw-hint').textContent = !hws.length ? '' :
-    want && !hws.includes(want) ? t('hw.missing', {board: pretty(want)}) :
-    t(q ? 'hw.count.match' : 'hw.count', {n: hws.length, m: shown});
+  sel.value = s.hw;
+  if (!release) return;
+  const vars = {tag: release.tag, n: s.boards.length, m: hws.length, board: pretty(s.hw || wish.hw || ' '), type: t('type.' + s.type)};
+  $('hw-hint').innerHTML = wish.hw && !s.hw ? t('hw.missing', {...vars, board: vars.board.replace(/[<&]/g, '')})
+    : t(q ? 'hw.count.match' : 'hw.count', vars) + (s.hw && !hws.includes(s.hw) ? ' ' + t('hw.chosen', vars) : '');
 }
 
 function onward(text, href, label){
   return `<div class="result neutral"><h3>${t('res.onward')}</h3><p class="meta">${text}</p><a class="btn btn-main" href="${href}">${label}</a></div>`;
 }
 
-function render(){
-  renderResult();
+function render(s = wanted()){
+  renderResult(s);
   renderConfig();
 }
 
-function renderResult(){
+function renderResult(s){
   if (flashing) return;
-  writeHash();
-  const out = $('out'), {base, lineage, code, images} = wanted();
+  writeHash(s);
+  const out = $('out'), {base, lineage, code, image, images, hw} = s;
   if (!release){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('load.none')}</p></div>`; return; }
   if (!code){
     out.innerHTML = lineage === 'gdpr' ? onward(t('res.onward.gdpr'), GDPR_HOME, 'MeshCore-observer-gdpr')
@@ -547,10 +568,9 @@ function renderResult(){
       : onward(t('res.onward.stock'), STOCK_FLASHER, t('res.onward.stock.link'));
     return;
   }
-  const hw = $('boards').value;
+  if (!s.fits){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('res.clash')}</p></div>`; return; }
   if (!hw){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('res.pickhw')}</p></div>`; return; }
-  const image = boardCodes(images, base, code).get(hw);
-  const set = images.filter(i => i.hw === hw && i.base === base && i.features === image);
+  const set = images.filter(i => i.features === image);
   if (!set.length){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('res.nofile')}</p></div>`; return; }
   const fresh = checked('install')[0] === 'new';
   const mcu = set[0].mcu, esp = mcu.startsWith('esp32'), stm = mcu.startsWith('stm32'), rp = mcu.startsWith('rp2');
@@ -583,7 +603,7 @@ function renderResult(){
   out.innerHTML = `<div class="result">
     <h3>${pretty(hw)}: ${t('res.' + code)}${LINEAGE_NAME[lineage] && base !== 'companion' ? ', ' + LINEAGE_NAME[lineage] : ''}</h3>
     <p class="meta">${release.tag} · ${t(fresh ? 'res.new' : 'res.update')} · <a href="${notesUrl(release, img)}">${t('res.notes')}</a></p>
-    ${image !== code ? `<p class="hint">${t(image.includes('as') ? 'res.full.as' : 'res.full')}</p>` : ''}
+    ${fileHolds(s)}
     ${canFlash(img) ? `<div class="flash"><button type="button" class="btn btn-main" id="flash-btn">${t('res.flash')}</button>
       <a class="btn btn-quiet" href="${img.url}" download>${t('res.download', {size: mb(img.size)})}</a>
       ${fresh ? `<p class="hint">${t('res.flash.hint')} ${t('res.flash.hint.new')}</p>` : ''}
@@ -593,6 +613,16 @@ function renderResult(){
     <p class="file">${img.file}${img.sha256 ? `<br>sha256 ${img.sha256}` : ''}</p>
     ${how}</div>`;
   if (canFlash(img)) $('flash-btn').onclick = () => startFlash(img, fresh);
+}
+
+// What the file has beyond the ticked features, and, on a board where all do not fit, what it lacks.
+function fileHolds({base, code, image, split}){
+  if (base === 'companion') return '';
+  const has = featuresOf(image), extra = has.filter(f => !code.includes(f));
+  const lacks = split ? ['as', 'ar', 'rc'].filter(f => !has.includes(f)) : [];
+  const on = {as: 'region client-default &lt;region&gt;', ar: 'set autoreply on', rc: `set ${cmdName()} on`};
+  return (extra.length ? `<p class="hint holds">${t('res.also', {names: names(extra), cmds: list(extra.map(f => `<code>${on[f]}</code>`))})}</p>` : '')
+    + (lacks.length ? `<p class="hint holds">${t('res.lacks', {names: names(lacks)})}</p>` : '');
 }
 
 // The page flashes ESP32 images of the release hosted next to it, in browsers with Web Serial.
@@ -631,10 +661,16 @@ async function startFlash(img, fresh){
   }
 }
 
-// Step 5: the console commands for the features chosen, after flashing.
+// From lou-20 the settings are named cmd.*; lou-19 and older know only mqtt.cmd.*.
+function cmdName(){
+  const rev = Number((/-lou-(\d+)/.exec(release ? release.tag : '') || [])[1] || 0);
+  return rev >= 20 ? 'cmd' : 'mqtt.cmd';
+}
+
+// The last step: the console commands for the features chosen, after flashing.
 function renderConfig(){
-  const {code, base, lineage} = wanted();
-  const ready = release && code && $('boards').value && !$('out').querySelector('.neutral');
+  const {code, base, lineage, hw} = wanted();
+  const ready = release && code && hw && !$('out').querySelector('.neutral');
   $('cfg').hidden = $('done').hidden = !ready;
   if (!ready) return;
   const co = base === 'companion';
@@ -685,9 +721,7 @@ function renderConfig(){
     const key = $('pubkey').value.trim();
     const ok = /^[0-9a-fA-F]{64}$/.test(key);
     $('pubkey').classList.toggle('bad', key !== '' && !ok);
-    // From lou-20 the settings are named cmd.*; lou-19 and older know only mqtt.cmd.*.
-    const rev = Number((/-lou-(\d+)/.exec(release ? release.tag : '') || [])[1] || 0);
-    const p = rev >= 20 ? 'cmd' : 'mqtt.cmd';
+    const p = cmdName();
     lines.push(`set ${p}.pubkey ${ok ? key.toUpperCase() : t('cfg.key.placeholder')}`, `set ${p} on`);
   }
   if (obs || rc) lines.push('reboot');
@@ -698,7 +732,7 @@ function renderConfig(){
   $('done-text').innerHTML = t('done.congrats') + (ar ? t('done.ar', {channel}) : rc ? t('done.rc') : t('done.as'));
 }
 
-function update(keepBoard){ syncType(); fillBoards(keepBoard); render(); }
+function update(){ const s = wanted(); syncChoices(s); fillBoards(s); render(s); }
 
 async function load(){
   try {
@@ -713,9 +747,8 @@ async function load(){
   $('all').href = `https://github.com/${index.repo}/releases`;
   applyStrings();   // the example version in the introduction
   fillReleases();
-  const s = readHash();
-  pickRelease(s.r);
-  update(s.hw);
+  pickRelease(readHash());
+  update();
   loadCountyNames();
 }
 
@@ -760,15 +793,23 @@ $('langs').addEventListener('click', e => {
   setLang(a.dataset.lang);
 });
 
-for (const i of document.querySelectorAll('input[name="f"]')){
-  i.addEventListener('change', () => {
-    update();
-  });
-}
-for (const i of document.querySelectorAll('input[name="install"]')) i.addEventListener('change', render);
-for (const i of document.querySelectorAll('input[name="type"]')) i.addEventListener('change', () => update());
-for (const i of document.querySelectorAll('input[name="lin"]')) i.addEventListener('change', () => update());
-$('lan').addEventListener('change', render);
+// A choice that cannot be made is not made; a ticked one can always be unticked.
+$('valj').addEventListener('click', e => {
+  if (e.target.matches('input[aria-disabled=true]')) e.preventDefault();
+});
+for (const i of document.querySelectorAll('input[name="f"]')) i.addEventListener('change', () => update());
+$('feat-note').addEventListener('click', e => {
+  const b = e.target.closest('button[data-set]');
+  if (!b) return;
+  const set = featuresOf(b.dataset.set);
+  for (const i of document.querySelectorAll('input[name="f"]')) i.checked = set.includes(i.value);
+  update();
+  document.querySelector('input[name="f"]:checked').focus();
+});
+for (const i of document.querySelectorAll('input[name="install"]')) i.addEventListener('change', () => render());
+for (const key of ['type', 'lin'])
+  for (const i of document.querySelectorAll(`input[name="${key}"]`)) i.addEventListener('change', () => { wish[key] = i.value; update(); });
+$('lan').addEventListener('change', () => render());
 $('pubkey').addEventListener('input', renderConfig);
 for (const id of ['ssid', 'wifipwd', 'iata']) $(id).addEventListener('input', renderConfig);
 const hex = bytes => [...bytes].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -811,7 +852,7 @@ $('copy').addEventListener('click', async () => {
   setTimeout(() => { $('copy').textContent = t('copy'); }, 1500);
 });
 $('filter').addEventListener('input', () => update());
-$('boards').addEventListener('change', render);
+$('boards').addEventListener('change', () => { wish.hw = $('boards').value; update(); });
 $('release').addEventListener('change', () => { pickRelease($('release').value); update(); });
 load();
 </script>

@@ -4,9 +4,10 @@ One static page, in Swedish and English, that leads to the right lou firmware im
 [MeshCore-lou-core](https://github.com/sweden-mesh/MeshCore-lou-core/releases),
 [-observer](https://github.com/sweden-mesh/MeshCore-lou-observer/releases),
 [-gdpr](https://github.com/sweden-mesh/MeshCore-lou-gdpr/releases) and, up to lou-23,
-[MeshCore-lou](https://github.com/sweden-mesh/MeshCore-lou/releases): type of node, then the base
-firmware (without Wi-Fi, Observer, Observer-gdpr), features (auto-reply, remote control,
-auto-scope), install or clear flash, then the board. The answer is one file and how to flash it.
+[MeshCore-lou](https://github.com/sweden-mesh/MeshCore-lou/releases): type of node, then the board,
+the base firmware (without Wi-Fi, Observer, Observer-gdpr), features (auto-reply, remote control,
+auto-scope), and install or clear flash. The answer is one file and how to flash it. Only what the
+board has images for in index.json can be chosen; the rest says why not (`resolve` in `releases.js`).
 
 - `index.html` — the page. No build step, no framework.
 - `strings.js` — every text the page and the flasher show, one table per language (`sv`, `en`).
@@ -19,6 +20,8 @@ auto-scope), install or clear flash, then the board. The answer is one file and 
 - `tools/test_releases.mjs` — checks those rules, and that each lineage is offered its own images
   (fixture `tools/fixtures/index-lineages.json`: a release over core, Observer and gdpr, and lou-22):
   `node --test tools/test_releases.mjs`.
+- `tools/test_choices.mjs` — every board with every set of features gives a file or a stated reason, in
+  every release of index.json and in a made-up lou-24 with split boards: `node --test tools/test_choices.mjs`.
 - `index.json` — every image in the releases: board, base (stock or Observer), features, chip,
   file, size, sha256 and download URL. The latest full release is marked `hosted`. The page
   reads only this file, so a visitor makes one request to this site and is never rate limited
@@ -62,7 +65,7 @@ same by hand, are folded under "Med esptool". A browser without Web Serial is to
 page in Chrome or Edge. Other chips get the download link and written steps, as do older releases. After
 flashing the page lets go of the port, so a terminal can open it without a reload.
 
-After the file, step 5 writes the console commands for the features chosen: the county's
+After the file, the last step writes the console commands for the features chosen: the county's
 region and `set autoreply on` for auto-reply, and the command key for remote control. The
 region comes from [zombiefredrik/meshcore-se-regioner](https://github.com/zombiefredrik/meshcore-se-regioner):
 the name the county decided (`lokalt`), else the name measured in use (`uppmatt`), else the

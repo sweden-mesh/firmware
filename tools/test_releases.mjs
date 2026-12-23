@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import '../releases.js';
 import {readFileSync} from 'node:fs';
 
-const {offered, imageCode, boardCodes, lineageOf, lineageImages, repeaterLineages, notesUrl, hostedUrl} = globalThis;
+const {offered, imageCode, resolve, lineageOf, lineageImages, repeaterLineages, notesUrl, hostedUrl} = globalThis;
 const rel = (tag, published, more = {}) => ({tag, published, prerelease: false, images: [], ...more});
 const pre = (tag, published) => rel(tag, published, {prerelease: true});
 const tags = list => list.map(r => r.tag);
@@ -62,33 +62,14 @@ test('from lou-22 every board is offered the one image that holds what is ticked
 });
 
 
-test('lou-22: each board is offered its own image, the STM32WLE5 boards included', () => {
-  const img = (hw, features) => ({hw, base: 'core', features});
-  const lou22 = [img('wio-e5', 'asar'), img('wio-e5', 'asrc'), img('wio-e5-mini', 'asar'),
-                 img('RAK_4631', 'asarrc'), img('Xiao_nrf52', 'asarrc')];
-  const map = code => Object.fromEntries(boardCodes(lou22, 'core', code));
-  assert.deepEqual(map('ar'), {'wio-e5': 'asar', 'wio-e5-mini': 'asar', RAK_4631: 'asarrc', Xiao_nrf52: 'asarrc'});
-  assert.deepEqual(map('rc'), {'wio-e5': 'asrc', RAK_4631: 'asarrc', Xiao_nrf52: 'asarrc'});   // the mini has no rc
-  assert.deepEqual(map('arrc'), {RAK_4631: 'asarrc', Xiao_nrf52: 'asarrc'});                  // no STM32WLE5 image holds both
-  assert.deepEqual(map(''), {});
-});
-
-test('lou-21 boards keep the image they had', () => {
-  const lou21 = [{hw: 'Heltec_v3', base: 'observer', features: 'arrc'}, {hw: 'RAK_4631', base: 'core', features: 'ar'},
-                 {hw: 'RAK_4631', base: 'core', features: 'rc'}, {hw: 'RAK_4631', base: 'core', features: 'arrc'}];
-  assert.deepEqual(Object.fromEntries(boardCodes(lou21, 'observer', 'ar')), {Heltec_v3: 'arrc'});
-  assert.deepEqual(Object.fromEntries(boardCodes(lou21, 'core', 'ar')), {RAK_4631: 'ar'});
-});
-
 // L24-46: the lineage choice. A fixture index with a lou-24 row over the three repositories
 // (core, Observer, gdpr) and the old lou-22 from MeshCore-lou without lineage-specific rows.
 const FIX = JSON.parse(readFileSync(new URL('fixtures/index-lineages.json', import.meta.url)));
 const [lou24, lou22] = FIX.releases;
 const file = (rel, lineage, hw, form) => {
-  const mine = lineageImages(rel.images, lineage);
-  const base = lineage === 'core' ? 'core' : 'observer';
-  const code = boardCodes(mine, base, 'ar').get(hw);
-  return (mine.find(i => i.hw === hw && i.base === base && i.features === code && i.form === form) || {});
+  const r = resolve(rel, {type: 'repeater', lin: lineage, hw, f: ['ar']});
+  if (r.lineage !== lineage) return {};
+  return r.images.find(i => i.features === r.image && i.form === form) || {};
 };
 
 test('each lineage is offered its own image, from its own repository', () => {
@@ -99,9 +80,8 @@ test('each lineage is offered its own image, from its own repository', () => {
   // Observer and gdpr images carry the same file name: only the lineage tells them apart.
   assert.equal(file(lou24, 'gdpr', 'Heltec_v3', 'bin').file, file(lou24, 'observer', 'Heltec_v3', 'bin').file);
   assert.notEqual(file(lou24, 'gdpr', 'Heltec_v3', 'bin').url, file(lou24, 'observer', 'Heltec_v3', 'bin').url);
-  // An Observer or gdpr board list never holds a core-only board.
-  assert.deepEqual([...boardCodes(lineageImages(lou24.images, 'gdpr'), 'observer', 'ar').keys()], ['Heltec_v3']);
-  assert.deepEqual([...boardCodes(lineageImages(lou24.images, 'core'), 'core', 'ar').keys()].sort(), ['Heltec_v3', 'RAK_4631']);
+  // A core-only board has no Observer or gdpr choice.
+  assert.deepEqual(resolve(lou24, {type: 'repeater', lin: 'gdpr', hw: 'RAK_4631', f: ['ar']}).lineages, {core: 'ok', observer: 'board', gdpr: 'board'});
 });
 
 test('an old release keeps its core and Observer images, and has no gdpr', () => {
