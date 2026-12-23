@@ -31,8 +31,8 @@ auto-scope), install or clear flash, then the board. The answer is one file and 
 - `tools/test_build_index.py` — checks the image names it reads, a pre-release revision
   (`lou-20rc`) against the feature code `rc`: `python3 tools/test_build_index.py`; and the index over several repositories (L24-45): a revision grouped over the lineages, a pointer release skipped, a repository with no releases, the lineage from a release's firmware-index.json.
 - `tools/host_images.py` — copies the hosted release's ESP32 images and nRF52 DFU `.zip`s into
-  the site, each checked against its sha256, and writes `fw/hosted.json` (tag, folder, one row per
-  image) for the regional sites' flashers.
+  the site, each checked against its sha256, and writes `fw/hosted.json` (tag, old folder, one row per
+  image with its `lineage`, `repo` and `path`) for the regional sites' flashers.
 - `tools/test_flasher.mjs` — checks the flasher's chip, partition-table and checksum logic:
   `node tools/test_flasher.mjs [<a -merged.bin>]` (without one, a made 16 MB table).
 - `.github/workflows/index.yml` — runs `build_index.py` hourly and on demand, commits
@@ -71,7 +71,10 @@ English `?lang=en#f=obs,ar,rc&install=new&hw=heltec_v4`.
 
 GitHub Pages, source "GitHub Actions" (Settings → Pages). `deploy.yml` builds the site from the
 page, `index.json`, `strings.js`, `releases.js`, `flasher.js`, `vendor/` and the hosted release's ESP32 images, `.bin` and
-`-merged.bin` under `fw/<tag>/` (284 files, 449 MB at lou-15). GitHub's release downloads
+`-merged.bin` (284 files, 449 MB at lou-15; 322 files, 381 MB at lou-22). An image of the old repository
+MeshCore-lou is under `fw/<tag>/`, where every link made before the lineages points; an image of
+MeshCore-lou-core, -observer or -gdpr under `fw/<lineage>/<tag>/`, since the Observer and gdpr files
+share names (L24-57). index.json gives each hosted image its `path`. GitHub's release downloads
 cannot be read by another site's page, so the page can only flash images served from here.
 The nRF52 DFU packages (41 `.zip`, 15 MB) are hosted too, for the regional sites' serial DFU.
 
@@ -92,4 +95,4 @@ python3 -m http.server
 ```
 
 Locally the hosted images are missing, so the button fails at "Hämtar filen" unless a copy of
-`fw/<tag>/` is put next to the page.
+the image's `path` is put next to the page.

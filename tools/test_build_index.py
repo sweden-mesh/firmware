@@ -129,6 +129,28 @@ class Lineages(unittest.TestCase):
         self.assertEqual(r["sources"][0]["lineage"], None)
         self.assertEqual(sorted((i["lineage"], i["repo"]) for i in r["images"]),
                          [("core", OLD_REPO), ("observer", OLD_REPO)])
+        # the old repository's images stay where every link before the lineages points
+        self.assertEqual(sorted(i["path"] for i in r["images"]),
+                         sorted(f"fw/v1.19.0-lou-22/{n}" for n in OLD22))
+
+    def test_only_the_hosted_releases_served_images_get_a_path(self):
+        uf2 = "RAK_4631_repeater-nrf52840-v1.19.0-lou-22-asarrc-a3c149c.uf2"
+        lists = {OLD_REPO: [release(OLD_REPO, "v1.19.0-lou-22", OLD22 + [uf2]),
+                            release(OLD_REPO, "v1.19.0-lou-21", [n.replace("lou-22", "lou-21") for n in OLD22],
+                                    published="2026-12-01T00:00:00Z")]}
+        index, _ = run(lists)
+        r = by_tag(index)
+        self.assertEqual(sorted(i["file"] for i in r["v1.19.0-lou-22"]["images"] if "path" in i), sorted(OLD22))
+        self.assertFalse(any("path" in i for i in r["v1.19.0-lou-21"]["images"]))
+
+    def test_a_hosted_images_folder_carries_its_own_releases_tag(self):
+        core_bin = CORE_BIN.replace("v1.19.0", "v1.18.9")
+        lists = {CORE: [release(CORE, "v1.18.9-lou-24", [core_bin])],
+                 OBS: [release(OBS, "v1.19.0-lou-24", [OBS_BIN])]}
+        r = run(lists)[0]["releases"][0]
+        self.assertEqual(r["tag"], "v1.19.0-lou-24")
+        self.assertEqual(sorted(i["path"] for i in r["images"]),
+                         [f"fw/core/v1.18.9-lou-24/{core_bin}", f"fw/observer/v1.19.0-lou-24/{OBS_BIN}"])
 
     def test_a_pointer_release_is_no_row(self):
         lists = {OLD_REPO: [release(OLD_REPO, "v1.19.0-lou-24", POINTER, published="2027-01-20T00:00:00Z"),
@@ -160,6 +182,10 @@ class Lineages(unittest.TestCase):
         self.assertEqual(sorted((i["lineage"], i["base"], i["repo"]) for i in r["images"]),
                          [("core", "core", CORE), ("gdpr", "observer", GDPR), ("observer", "observer", OBS)])
         self.assertEqual(sorted(s["lineage"] for s in r["sources"]), ["core", "gdpr", "observer"])
+        # one folder per lineage and source tag: the Observer and gdpr files share a name
+        self.assertEqual(sorted(i["path"] for i in r["images"]),
+                         [f"fw/core/v1.19.0-lou-24/{CORE_BIN}", f"fw/gdpr/v1.19.0-lou-24/{OBS_BIN}",
+                          f"fw/observer/v1.19.0-lou-24/{OBS_BIN}"])
 
     def test_the_lineage_comes_from_the_releases_index(self):
         lists = {GDPR: [release(GDPR, "v1.19.0-lou-24rc1", [OBS_BIN.replace("lou-24", "lou-24rc1")],

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import '../releases.js';
 import {readFileSync} from 'node:fs';
 
-const {offered, imageCode, boardCodes, lineageOf, lineageImages, repeaterLineages, notesUrl} = globalThis;
+const {offered, imageCode, boardCodes, lineageOf, lineageImages, repeaterLineages, notesUrl, hostedUrl} = globalThis;
 const rel = (tag, published, more = {}) => ({tag, published, prerelease: false, images: [], ...more});
 const pre = (tag, published) => rel(tag, published, {prerelease: true});
 const tags = list => list.map(r => r.tag);
@@ -121,4 +121,26 @@ test('the release notes link goes to the repository the file came from', () => {
   assert.equal(notesUrl(lou24, file(lou24, 'core', 'RAK_4631', 'uf2')), 'https://github.com/sweden-mesh/MeshCore-lou-core/releases/tag/v1.19.0-lou-24');
   assert.equal(notesUrl(lou22, file(lou22, 'core', 'RAK_4631', 'uf2')), lou22.url);
   assert.equal(notesUrl({url: 'u'}, {repo: 'x'}), 'u');   // a row without sources (old index)
+});
+
+test('each lineage flashes from its own folder, so Observer and gdpr files of one name both work', () => {
+  const at = (lineage, form) => hostedUrl(lou24, file(lou24, lineage, 'Heltec_v3', form));
+  assert.equal(at('core', 'bin'), 'fw/core/v1.19.0-lou-24/Heltec_v3_repeater-1.19.0-lou-24-asarrc.bin');
+  assert.equal(at('observer', 'bin'), 'fw/observer/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc.bin');
+  assert.equal(at('gdpr', 'bin'), 'fw/gdpr/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc.bin');
+  assert.equal(at('gdpr', 'merged'), 'fw/gdpr/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc-merged.bin');
+  // every served image of the fixture has a path of its own
+  const served = lou24.images.filter(i => hostedUrl(lou24, i));
+  assert.equal(new Set(served.map(i => hostedUrl(lou24, i))).size, served.length);
+  assert.equal(served.filter(i => i.mcu.startsWith('esp32')).length, 6);
+  // a release not hosted here flashes nothing
+  assert.equal(hostedUrl(lou22, file(lou22, 'observer', 'Heltec_v3', 'bin')), null);
+  // an image of a lineage repository without a path is not served (an index from before L24-57)
+  assert.equal(hostedUrl(lou24, {...file(lou24, 'gdpr', 'Heltec_v3', 'bin'), path: undefined}), null);
+});
+
+test('an index from before the repositories flashes from the release folder, as before', () => {
+  const old = {tag: 'v1.19.0-lou-22', hosted: 'fw/v1.19.0-lou-22/'};
+  assert.equal(hostedUrl(old, {file: 'a.bin', base: 'observer'}), 'fw/v1.19.0-lou-22/a.bin');
+  assert.equal(hostedUrl({...old, hosted: null}, {file: 'a.bin'}), null);
 });

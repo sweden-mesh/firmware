@@ -7,11 +7,16 @@ index.json, and write fw/hosted.json for the regional sites' flashers.
 
 Every ESP32 image and nRF52 .zip index.json lists for <tag> must be in <downloaded dir> with
 the sha256 GitHub reported for it; the first missing or different file stops the build, so the
-site never serves an image the page would refuse. They land in <site dir>/fw/<tag>/.
+site never serves an image the page would refuse. Each lands at its `path` (L24-57):
+fw/<tag>/<file> for an image of the old repository MeshCore-lou, where every link made before
+the lineages points, and fw/<lineage>/<its tag>/<file> for an image of a lineage's own
+repository, since the Observer and gdpr images share file names. <downloaded dir> holds them
+under the same paths, without the leading fw/.
 
-<site dir>/fw/hosted.json is what a regional site's flasher reads: the hosted tag, the folder,
-and one row per image (hw, base, features, mcu, form, file, size, sha256), without the
-GitHub URLs, which a page cannot read anyway.
+<site dir>/fw/hosted.json is what a regional site's flasher reads: the hosted tag, the old
+folder (`base`), and one row per image (hw, base, features, mcu, form, file, size, sha256,
+lineage, repo, path), without the GitHub URLs, which a page cannot read anyway. A flasher from
+before the lineages reads `base` + `file`, which is the image's path for the old repository.
 """
 import hashlib
 import json
@@ -29,12 +34,27 @@ def sha256(path):
 
 
 def hosted(image):
-    """ESP32 app and merged images, and nRF52 DFU packages (serial DFU needs the .zip). Not the
-    gdpr lineage's yet: its files share the Observer images' names (fw/<lineage>/ is L24-57)."""
-    return image.get("lineage") != "gdpr" and (image["mcu"].startswith("esp32") or (image["mcu"].startswith("nrf52") and image["form"] == "zip"))
+    """ESP32 app and merged images, and nRF52 DFU packages (serial DFU needs the .zip), of
+    every lineage."""
+    return image["mcu"].startswith("esp32") or (image["mcu"].startswith("nrf52") and image["form"] == "zip")
 
 
+OLD_REPO = "sweden-mesh/MeshCore-lou"
 ROW = ("hw", "board", "base", "features", "mcu", "form", "file", "size", "sha256")
+
+
+def hosted_path(image, tag):
+    """Where the site serves an image: the old repository's (or an index's from before the
+    repositories) in fw/<tag>/, as before; a lineage repository's in fw/<lineage>/<tag>/."""
+    repo = image.get("repo", OLD_REPO)
+    if repo == OLD_REPO:
+        return f"fw/{tag}/{image['file']}"
+    return f"fw/{image['lineage']}/{tag}/{image['file']}"
+
+
+def lineage(image):
+    """As the page's lineageOf: an index from before the lineages has none."""
+    return image.get("lineage") or ("observer" if image["base"] == "observer" else "core")
 
 
 def hosted_release(index, tag):
@@ -46,13 +66,15 @@ def hosted_images(index, tag):
 
 
 def downloads(index, tag):
-    """(repo, tag, file) of each hosted image: a lou revision's images come from up to four
-    repositories, and each source release has its own tag (index.json from before them: one)."""
+    """(repo, tag, file, path) of each hosted image: a lou revision's images come from up to
+    four repositories, and each source release has its own tag (index.json from before them:
+    one). The path is index.json's (build_index.py writes it with hosted_path), else made here."""
     release = hosted_release(index, tag)
     tags = {s["repo"]: s["tag"] for s in release.get("sources", [])}
     for i in hosted_images(index, tag):
         repo = i.get("repo", index["repo"])
-        yield repo, tags.get(repo, tag), i["file"]
+        own = tags.get(repo, tag)
+        yield repo, own, i["file"], i.get("path") or hosted_path(i, own)
 
 
 def main():
@@ -67,28 +89,33 @@ def main():
     images = hosted_images(index, tag)
     if not images:
         sys.exit(f"{tag}: no ESP32 images in index.json")
-    dest = Path(site) / "fw" / tag
-    dest.mkdir(parents=True, exist_ok=True)
+    paths = [d[3] for d in downloads(index, tag)]
+    if len(set(paths)) != len(paths):
+        sys.exit(f"two images at one path: {sorted(p for p in paths if paths.count(p) > 1)[0]}")
     total = 0
-    for image in images:
-        path = Path(src) / image["file"]
+    for image, rel in zip(images, paths):
+        path = Path(src) / rel.removeprefix("fw/")
         if not path.is_file():
-            sys.exit(f"missing: {image['file']}")
+            sys.exit(f"missing: {rel}")
         if not image["sha256"]:
-            sys.exit(f"no sha256 in index.json: {image['file']}")
+            sys.exit(f"no sha256 in index.json: {rel}")
         if sha256(path) != image["sha256"]:
-            sys.exit(f"sha256 differs: {image['file']}")
-        shutil.copyfile(path, dest / image["file"])
+            sys.exit(f"sha256 differs: {rel}")
+        dest = Path(site) / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, dest)
         total += image["size"]
     with open(Path(site) / "fw" / "hosted.json", "w") as f:
         json.dump({
             "repo": hosted_release(index, tag).get("repo", index["repo"]),
             "tag": tag,
             "base": f"fw/{tag}/",
-            "images": [{k: i[k] for k in ROW} for i in images],
+            "images": [{**{k: i[k] for k in ROW}, "lineage": lineage(i),
+                        "repo": i.get("repo", index["repo"]), "path": rel}
+                       for i, rel in zip(images, paths)],
         }, f, separators=(",", ":"))
         f.write("\n")
-    print(f"{tag}: {len(images)} images, {total / 1e6:.0f} MB, in {dest}")
+    print(f"{tag}: {len(images)} images, {total / 1e6:.0f} MB, in {len(set(p.rsplit('/', 1)[0] for p in paths))} folders")
 
 
 if __name__ == "__main__":

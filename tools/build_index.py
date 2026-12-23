@@ -17,7 +17,8 @@ The page reads this file instead of GitHub's API, so a visitor makes one request
 this site and is never rate limited. GITHUB_TOKEN, when set, raises the API limit for
 this script; the releases are public either way.
 
-The latest full release gets "hosted": "fw/<tag>/", where the site serves its ESP32 images.
+The latest full release gets "hosted": "fw/<tag>/", and each image the site serves of it a
+"path" (host_images.hosted_path: fw/<tag>/ for the old repository, fw/<lineage>/<tag>/ else).
 
 Image names: <board>-<mcu>-v<x.y.z>-lou-<nn>-<features>-<hash>[-merged].<ext>, and the
 older -ar-<nn>-<hash> names, which carried every feature. A pre-release has rc or rc<n> on
@@ -29,6 +30,8 @@ import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
+
+import host_images
 
 OLD_REPO = "sweden-mesh/MeshCore-lou"
 REPOS = ["sweden-mesh/MeshCore-lou-core", "sweden-mesh/MeshCore-lou-observer",
@@ -182,6 +185,11 @@ def build(repos, get_json):
     hosted = next((r for r in releases if not r["prerelease"]), None)
     if hosted:
         hosted["hosted"] = f"fw/{hosted['tag']}/"
+        # Each hosted image's own place on the site (L24-57): Observer and gdpr share file names.
+        tags = {s["repo"]: s["tag"] for s in hosted["sources"]}
+        for i in hosted["images"]:
+            if host_images.hosted(i):
+                i["path"] = host_images.hosted_path(i, tags[i["repo"]])
     return {
         "repo": OLD_REPO,   # the page's "all releases" link until it shows the lineages (L24-46)
         "repos": list(repos),

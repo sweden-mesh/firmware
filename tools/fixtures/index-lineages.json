@@ -54,7 +54,8 @@
      "size": 1500000,
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "repo": "sweden-mesh/MeshCore-lou-core",
-     "lineage": "core"
+     "lineage": "core",
+     "path": "fw/core/v1.19.0-lou-24/Heltec_v3_repeater-1.19.0-lou-24-asarrc.bin"
     },
     {
      "board": "Heltec_v3_observer_mqtt",
@@ -69,7 +70,8 @@
      "size": 1500000,
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "repo": "sweden-mesh/MeshCore-lou-observer",
-     "lineage": "observer"
+     "lineage": "observer",
+     "path": "fw/observer/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc.bin"
     },
     {
      "board": "Heltec_v3_observer_mqtt",
@@ -84,7 +86,8 @@
      "size": 1500000,
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "repo": "sweden-mesh/MeshCore-lou-gdpr",
-     "lineage": "gdpr"
+     "lineage": "gdpr",
+     "path": "fw/gdpr/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc.bin"
     },
     {
      "board": "Heltec_v3_repeater",
@@ -99,7 +102,8 @@
      "size": 1500000,
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "repo": "sweden-mesh/MeshCore-lou-core",
-     "lineage": "core"
+     "lineage": "core",
+     "path": "fw/core/v1.19.0-lou-24/Heltec_v3_repeater-1.19.0-lou-24-asarrc-merged.bin"
     },
     {
      "board": "Heltec_v3_observer_mqtt",
@@ -114,7 +118,8 @@
      "size": 1500000,
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "repo": "sweden-mesh/MeshCore-lou-observer",
-     "lineage": "observer"
+     "lineage": "observer",
+     "path": "fw/observer/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc-merged.bin"
     },
     {
      "board": "Heltec_v3_observer_mqtt",
@@ -129,7 +134,8 @@
      "size": 1500000,
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "repo": "sweden-mesh/MeshCore-lou-gdpr",
-     "lineage": "gdpr"
+     "lineage": "gdpr",
+     "path": "fw/gdpr/v1.19.0-lou-24/Heltec_v3_observer_mqtt-1.19.0-lou-24-asarrc-merged.bin"
     },
     {
      "board": "RAK_4631_repeater",
@@ -159,7 +165,8 @@
      "size": 1500000,
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "repo": "sweden-mesh/MeshCore-lou-core",
-     "lineage": "core"
+     "lineage": "core",
+     "path": "fw/core/v1.19.0-lou-24/RAK_4631_repeater-1.19.0-lou-24-asarrc.zip"
     }
    ],
    "hosted": "fw/v1.19.0-lou-24/"

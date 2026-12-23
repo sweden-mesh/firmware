@@ -55,4 +55,9 @@
   // The release notes of the repository an image came from, else the release's own link.
   globalThis.notesUrl = (release, img) =>
     ((release.sources || []).find(s => s.repo === img.repo) || {}).url || release.url;
+  // Where the site serves an image of the hosted release (L24-57): its `path` (fw/<lineage>/<tag>/
+  // for a lineage's repository, fw/<tag>/ for the old one); an index from before the repositories
+  // has no path and its images sit in the release's folder. null: not served here.
+  globalThis.hostedUrl = (release, img) =>
+    !release.hosted ? null : img.path || (img.repo ? null : release.hosted + img.file);
 }

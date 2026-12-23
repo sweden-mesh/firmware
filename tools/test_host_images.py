@@ -1,22 +1,39 @@
 #!/usr/bin/env python3
 """What host_images.py downloads and hosts for a lou revision whose images come from several
-repositories: each from its own release, and no gdpr image yet (its files share the Observer
-names; fw/<lineage>/ is L24-57).
+repositories: each from its own release, each lineage in its own folder (L24-57), since the
+Observer and gdpr images share file names; the old repository's images where they always were.
 
     python3 tools/test_host_images.py
 """
+import contextlib
+import hashlib
+import io
+import json
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
+import host_images
 from host_images import downloads, hosted_images
 
 OLD = "sweden-mesh/MeshCore-lou"
+CORE, OBS, GDPR = (f"sweden-mesh/MeshCore-lou-{x}" for x in ("core", "observer", "gdpr"))
+FIXTURE = Path(__file__).parent / "fixtures" / "index-lineages.json"
 
 
-def row(file, repo=None, lineage=None, mcu="esp32s3", form="bin"):
-    r = {"file": file, "mcu": mcu, "form": form}
+def row(file, repo=None, lineage=None, mcu="esp32s3", form="bin", base="observer"):
+    r = {"file": file, "mcu": mcu, "form": form, "base": base}
     if repo:
         r["repo"], r["lineage"] = repo, lineage
     return r
+
+
+def three_lineages():
+    return {"repo": OLD, "releases": [{"tag": "v1.19.0-lou-24", "sources": [
+        {"repo": CORE, "tag": "v1.18.9-lou-24"}, {"repo": OBS, "tag": "v1.19.0-lou-24"},
+        {"repo": GDPR, "tag": "v1.19.1-lou-24"}], "images": [
+        row("c.bin", CORE, "core", base="core"), row("o.bin", OBS, "observer"), row("o.bin", GDPR, "gdpr")]}]}
 
 
 class Downloads(unittest.TestCase):
@@ -24,17 +41,98 @@ class Downloads(unittest.TestCase):
         index = {"repo": OLD, "releases": [{"tag": "v1.19.0-lou-22", "images": [
             row("a.bin"), row("b.uf2", mcu="nrf52840", form="uf2"), row("b.zip", mcu="nrf52840", form="zip")]}]}
         self.assertEqual(list(downloads(index, "v1.19.0-lou-22")),
-                         [(OLD, "v1.19.0-lou-22", "a.bin"), (OLD, "v1.19.0-lou-22", "b.zip")])
+                         [(OLD, "v1.19.0-lou-22", "a.bin", "fw/v1.19.0-lou-22/a.bin"),
+                          (OLD, "v1.19.0-lou-22", "b.zip", "fw/v1.19.0-lou-22/b.zip")])
 
-    def test_each_image_from_its_own_release_and_no_gdpr(self):
-        core, obs, gdpr = (f"sweden-mesh/MeshCore-lou-{x}" for x in ("core", "observer", "gdpr"))
-        index = {"repo": OLD, "releases": [{"tag": "v1.19.0-lou-24", "sources": [
-            {"repo": core, "tag": "v1.18.9-lou-24"}, {"repo": obs, "tag": "v1.19.0-lou-24"},
-            {"repo": gdpr, "tag": "v1.19.1-lou-24"}], "images": [
-            row("c.bin", core, "core"), row("o.bin", obs, "observer"), row("o.bin", gdpr, "gdpr")]}]}
-        self.assertEqual([i["file"] for i in hosted_images(index, "v1.19.0-lou-24")], ["c.bin", "o.bin"])
+    def test_the_old_repository_keeps_its_folder(self):
+        index = {"repo": OLD, "releases": [{"tag": "v1.19.0-lou-22", "sources": [
+            {"repo": OLD, "tag": "v1.19.0-lou-22"}], "images": [row("o.bin", OLD, "observer")]}]}
+        self.assertEqual(list(downloads(index, "v1.19.0-lou-22")),
+                         [(OLD, "v1.19.0-lou-22", "o.bin", "fw/v1.19.0-lou-22/o.bin")])
+
+    def test_each_image_from_its_own_release_in_its_lineages_folder(self):
+        index = three_lineages()
+        self.assertEqual([i["file"] for i in hosted_images(index, "v1.19.0-lou-24")], ["c.bin", "o.bin", "o.bin"])
         self.assertEqual(list(downloads(index, "v1.19.0-lou-24")),
-                         [(core, "v1.18.9-lou-24", "c.bin"), (obs, "v1.19.0-lou-24", "o.bin")])
+                         [(CORE, "v1.18.9-lou-24", "c.bin", "fw/core/v1.18.9-lou-24/c.bin"),
+                          (OBS, "v1.19.0-lou-24", "o.bin", "fw/observer/v1.19.0-lou-24/o.bin"),
+                          (GDPR, "v1.19.1-lou-24", "o.bin", "fw/gdpr/v1.19.1-lou-24/o.bin")])
+
+    def test_the_fixtures_paths_are_the_ones_hosted(self):
+        index = json.loads(FIXTURE.read_text())
+        release = next(r for r in index["releases"] if r.get("hosted"))
+        paths = [d[3] for d in downloads(index, release["tag"])]
+        self.assertEqual(paths, [i["path"] for i in hosted_images(index, release["tag"])])
+        self.assertEqual(len(set(paths)), len(paths))
+        self.assertEqual({p.split("/")[1] for p in paths}, {"core", "observer", "gdpr"})
+
+
+class Site(unittest.TestCase):
+    """main() on downloaded files: copied to their paths, checked, hosted.json per lineage."""
+
+    def host(self, index, files):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "index.json").write_text(json.dumps(index))
+            for rel, data in files.items():
+                (tmp / "dl" / rel).parent.mkdir(parents=True, exist_ok=True)
+                (tmp / "dl" / rel).write_bytes(data)
+            sys.argv = ["host_images.py", str(tmp / "index.json"), index["releases"][0]["tag"],
+                        str(tmp / "dl"), str(tmp / "site")]
+            with contextlib.redirect_stdout(io.StringIO()):
+                host_images.main()
+            site = {str(p.relative_to(tmp / "site")): p.read_bytes()
+                    for p in (tmp / "site").rglob("*") if p.is_file()}
+            return site, json.loads(site.pop("fw/hosted.json"))
+
+    def checked(self, index, data):
+        for r in index["releases"]:
+            for i in r["images"]:
+                i.update(hw="Heltec_v3", board=i["file"], features="asarrc", size=len(data[i.get("repo")]),
+                         sha256=hashlib.sha256(data[i.get("repo")]).hexdigest())
+        return index
+
+    def test_observer_and_gdpr_files_of_one_name_both_served(self):
+        data = {CORE: b"core", OBS: b"observer", GDPR: b"gdpr"}
+        index = self.checked(three_lineages(), data)
+        site, hosted = self.host(index, {"core/v1.18.9-lou-24/c.bin": b"core",
+                                         "observer/v1.19.0-lou-24/o.bin": b"observer",
+                                         "gdpr/v1.19.1-lou-24/o.bin": b"gdpr"})
+        self.assertEqual(site, {"fw/core/v1.18.9-lou-24/c.bin": b"core",
+                                "fw/observer/v1.19.0-lou-24/o.bin": b"observer",
+                                "fw/gdpr/v1.19.1-lou-24/o.bin": b"gdpr"})
+        self.assertEqual([(r["lineage"], r["repo"], r["path"]) for r in hosted["images"]],
+                         [("core", CORE, "fw/core/v1.18.9-lou-24/c.bin"),
+                          ("observer", OBS, "fw/observer/v1.19.0-lou-24/o.bin"),
+                          ("gdpr", GDPR, "fw/gdpr/v1.19.1-lou-24/o.bin")])
+
+    def test_an_old_release_reads_as_before(self):
+        # A flasher from before the lineages reads base + file: for the old repository that is the path.
+        data = {None: b"x"}
+        index = self.checked({"repo": OLD, "releases": [{"tag": "v1.19.0-lou-22", "images": [
+            row("o.bin"), row("c.bin", base="core")]}]}, data)
+        site, hosted = self.host(index, {"v1.19.0-lou-22/o.bin": b"x", "v1.19.0-lou-22/c.bin": b"x"})
+        self.assertEqual(sorted(site), ["fw/v1.19.0-lou-22/c.bin", "fw/v1.19.0-lou-22/o.bin"])
+        self.assertEqual(hosted["base"], "fw/v1.19.0-lou-22/")
+        self.assertEqual([hosted["base"] + r["file"] for r in hosted["images"]], [r["path"] for r in hosted["images"]])
+        self.assertEqual([r["lineage"] for r in hosted["images"]], ["observer", "core"])
+
+    def test_a_wrong_file_stops_the_build(self):
+        data = {CORE: b"core", OBS: b"observer", GDPR: b"gdpr"}
+        index = self.checked(three_lineages(), data)
+        with self.assertRaises(SystemExit) as e:
+            # the Observer file where the gdpr one belongs: one download folder would do this
+            self.host(index, {"core/v1.18.9-lou-24/c.bin": b"core", "observer/v1.19.0-lou-24/o.bin": b"observer",
+                              "gdpr/v1.19.1-lou-24/o.bin": b"observer"})
+        self.assertIn("sha256 differs: fw/gdpr/", str(e.exception))
+
+    def test_two_images_at_one_path_stop_the_build(self):
+        index = three_lineages()
+        index["releases"][0]["images"][2]["path"] = "fw/observer/v1.19.0-lou-24/o.bin"
+        index = self.checked(index, {CORE: b"c", OBS: b"o", GDPR: b"o"})
+        with self.assertRaises(SystemExit) as e:
+            self.host(index, {"core/v1.18.9-lou-24/c.bin": b"c", "observer/v1.19.0-lou-24/o.bin": b"o"})
+        self.assertIn("two images at one path", str(e.exception))
 
 
 if __name__ == "__main__":

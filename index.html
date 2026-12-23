@@ -351,7 +351,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
 </footer>
 
 <script src="strings.js?v=10"></script>
-<script src="releases.js?v=7"></script>
+<script src="releases.js?v=8"></script>
 
 <script>
 const INDEX = 'index.json';
@@ -568,7 +568,7 @@ function renderResult(){
   } else if (esp){
     how = `<ol class="how"><li>${t('how.esp.1', {flasher: STOCK_FLASHER})}</li>
       ${base === 'observer' ? `<li>${t('how.esp.ota')}</li>` : ''}</ol>
-      ${lineage === 'gdpr' && 'serial' in navigator && release.hosted ? `<p class="hint">${t('res.noflash.gdpr')}</p>` : ''}
+      ${lineage === 'gdpr' && 'serial' in navigator && release.hosted && !canFlash(img) ? `<p class="hint">${t('res.noflash.gdpr')}</p>` : ''}
       <p class="note">${t('how.esp.note', {mcu})}</p>`;
   } else {
     how = `<ol class="how"><li>${t('how.uf2.1')}</li><li>${t('how.uf2.copy')}</li></ol>
@@ -592,9 +592,9 @@ function renderResult(){
 
 // The page flashes ESP32 images of the release hosted next to it, in browsers with Web Serial.
 // Tested on a Xiao S3 WIO 2026-11-25 (two updates, settings kept).
-// The gdpr images are not hosted yet: they carry the Observer images' names (fw/<lineage>/, L24-57).
+// Each lineage's images have their own folder (fw/<lineage>/<tag>/, L24-57), so gdpr flashes too.
 function canFlash(img){
-  return img.mcu.startsWith('esp32') && release.hosted && lineageOf(img) !== 'gdpr' && 'serial' in navigator;
+  return img.mcu.startsWith('esp32') && !!hostedUrl(release, img) && 'serial' in navigator;
 }
 
 async function startFlash(img, fresh){
@@ -610,7 +610,7 @@ async function startFlash(img, fresh){
   log.textContent = '';
   try {
     const {flash} = await import('./flasher.js?v=3');
-    await flash({port, img, url: release.hosted + img.file, fresh,
+    await flash({port, img, url: hostedUrl(release, img), fresh,
       onStep: t => step.textContent = t,
       onProgress: f => bar.value = f,
       onLog: l => log.textContent += l + '\n', t});

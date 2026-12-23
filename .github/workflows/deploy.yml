@@ -1,7 +1,8 @@
 # Publishes the site: the page, index.json, and the ESP32 images of the latest full release,
 # so the page can read them (GitHub's release downloads cannot be read by another site's
 # page). The images go into the Pages artifact only, never into git. One release is hosted at
-# a time: Pages sites may be 1 GB.
+# a time: Pages sites may be 1 GB. Each lineage repository's images go in fw/<lineage>/<tag>/,
+# the old repository's stay in fw/<tag>/ (tools/host_images.py).
 name: Deploy the site
 
 on:
@@ -42,7 +43,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: fw-cache
-          key: fw-hosted-v2-${{ steps.release.outputs.tag }}   # the set of files is part of the key
+          key: fw-hosted-v3-${{ steps.release.outputs.tag }}   # the set of files and their folders are part of the key
 
       - name: Download the ESP32 images and nRF52 DFU packages
         if: steps.cache.outputs.cache-hit != 'true'
@@ -51,11 +52,15 @@ jobs:
         run: |
           mkdir -p fw-cache
           # Exactly the files host_images.py checks: the names come from the same rule. A lou
-          # revision's images may come from several repositories, each release with its own tag.
+          # revision's images may come from several repositories, each release with its own tag,
+          # and each lands in the folder of its site path (fw/<lineage>/<tag>/ for a lineage's
+          # repository, L24-57), since the Observer and gdpr files share names.
           python3 tools/host_images.py --list index.json "${{ steps.release.outputs.tag }}" > fw-list.tsv
           cut -f1,2 fw-list.tsv | sort -u | while IFS=$'\t' read -r repo tag; do
+            dir=$(awk -F'\t' -v r="$repo" -v t="$tag" '$1 == r && $2 == t {sub(/^fw\//, "", $4); sub(/\/[^\/]*$/, "", $4); print $4; exit}' fw-list.tsv)
+            mkdir -p "fw-cache/$dir"
             awk -F'\t' -v r="$repo" -v t="$tag" '$1 == r && $2 == t {print "-p"; print $3}' fw-list.tsv \
-              | tr '\n' '\0' | xargs -0 gh release download "$tag" -R "$repo" -D fw-cache
+              | tr '\n' '\0' | xargs -0 gh release download "$tag" -R "$repo" -D "fw-cache/$dir"
           done
 
       - name: Build the site and check every image
