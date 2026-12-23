@@ -3,7 +3,7 @@
 index.json, and write fw/hosted.json for the regional sites' flashers.
 
     python3 tools/host_images.py index.json <tag> <downloaded dir> <site dir>
-    python3 tools/host_images.py --list index.json <tag>    (the file names to download, one a line)
+    python3 tools/host_images.py --list index.json <tag>    (repo, tag and file to download, tab-separated, one a line)
 
 Every ESP32 image and nRF52 .zip index.json lists for <tag> must be in <downloaded dir> with
 the sha256 GitHub reported for it; the first missing or different file stops the build, so the
@@ -29,24 +29,38 @@ def sha256(path):
 
 
 def hosted(image):
-    """ESP32 app and merged images, and nRF52 DFU packages (serial DFU needs the .zip)."""
-    return image["mcu"].startswith("esp32") or (image["mcu"].startswith("nrf52") and image["form"] == "zip")
+    """ESP32 app and merged images, and nRF52 DFU packages (serial DFU needs the .zip). Not the
+    gdpr lineage's yet: its files share the Observer images' names (fw/<lineage>/ is L24-57)."""
+    return image.get("lineage") != "gdpr" and (image["mcu"].startswith("esp32") or (image["mcu"].startswith("nrf52") and image["form"] == "zip"))
 
 
 ROW = ("hw", "board", "base", "features", "mcu", "form", "file", "size", "sha256")
 
 
+def hosted_release(index, tag):
+    return next(r for r in index["releases"] if r["tag"] == tag)
+
+
 def hosted_images(index, tag):
-    release = next(r for r in index["releases"] if r["tag"] == tag)
-    return [i for i in release["images"] if hosted(i)]
+    return [i for i in hosted_release(index, tag)["images"] if hosted(i)]
+
+
+def downloads(index, tag):
+    """(repo, tag, file) of each hosted image: a lou revision's images come from up to four
+    repositories, and each source release has its own tag (index.json from before them: one)."""
+    release = hosted_release(index, tag)
+    tags = {s["repo"]: s["tag"] for s in release.get("sources", [])}
+    for i in hosted_images(index, tag):
+        repo = i.get("repo", index["repo"])
+        yield repo, tags.get(repo, tag), i["file"]
 
 
 def main():
     if sys.argv[1] == "--list":
         # The download takes its names from here, so it fetches exactly what the check
         # below wants. A name pattern missed lou-22's companions (no chip in their names).
-        for image in hosted_images(json.load(open(sys.argv[2])), sys.argv[3]):
-            print(image["file"])
+        for row in downloads(json.load(open(sys.argv[2])), sys.argv[3]):
+            print("\t".join(row))
         return
     index_path, tag, src, site = sys.argv[1:5]
     index = json.load(open(index_path))
@@ -68,7 +82,7 @@ def main():
         total += image["size"]
     with open(Path(site) / "fw" / "hosted.json", "w") as f:
         json.dump({
-            "repo": index["repo"],
+            "repo": hosted_release(index, tag).get("repo", index["repo"]),
             "tag": tag,
             "base": f"fw/{tag}/",
             "images": [{k: i[k] for k in ROW} for i in images],

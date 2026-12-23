@@ -1,4 +1,4 @@
-# Keeps index.json in step with the releases of the source repository: hourly, and on
+# Keeps index.json in step with the releases of the source repositories: hourly, and on
 # demand. It runs here rather than in the visitor's browser because GitHub's release
 # downloads cannot be read by another site's page, and the API limits each visitor.
 name: Update the firmware index
@@ -25,7 +25,7 @@ jobs:
       - name: Build index.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 tools/build_index.py sweden-mesh/MeshCore-lou > index.json.new
+        run: python3 tools/build_index.py > index.json.new   # its default list: the three lou repositories and MeshCore-lou
       - name: Commit when the releases changed
         id: commit
         run: |
@@ -38,7 +38,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add index.json
-          git commit -m "index: the releases of sweden-mesh/MeshCore-lou"
+          git commit -m "index: the releases of the lou repositories"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

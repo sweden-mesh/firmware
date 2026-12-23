@@ -661,6 +661,10 @@ async function load(){
     const r = await fetch(INDEX, {cache: 'no-cache'});
     if (!r.ok) throw new Error(t('load.status', {status: r.status}));
     index = await r.json();
+    // The gdpr lineage's images share the Observer images' boards and features: not offered until
+    // the page has a lineage choice (L24-46).
+    for (const rel of index.releases) rel.images = rel.images.filter(i => i.lineage !== 'gdpr');
+    index.releases = index.releases.filter(rel => rel.images.length);
   } catch (e){
     $('out').innerHTML = `<p class="hint">${t('load.fail', {error: e.message})}</p>`;
     return;

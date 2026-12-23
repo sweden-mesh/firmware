@@ -50,11 +50,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p fw-cache
-          repo=$(python3 -c 'import json; print(json.load(open("index.json"))["repo"])')
-          tag="${{ steps.release.outputs.tag }}"
-          # Exactly the files host_images.py checks: the names come from the same rule.
-          python3 tools/host_images.py --list index.json "$tag" | sed 's/^/-p\n/' | tr '\n' '\0' \
-            | xargs -0 gh release download "$tag" -R "$repo" -D fw-cache
+          # Exactly the files host_images.py checks: the names come from the same rule. A lou
+          # revision's images may come from several repositories, each release with its own tag.
+          python3 tools/host_images.py --list index.json "${{ steps.release.outputs.tag }}" > fw-list.tsv
+          cut -f1,2 fw-list.tsv | sort -u | while IFS=$'\t' read -r repo tag; do
+            awk -F'\t' -v r="$repo" -v t="$tag" '$1 == r && $2 == t {print "-p"; print $3}' fw-list.tsv \
+              | tr '\n' '\0' | xargs -0 gh release download "$tag" -R "$repo" -D fw-cache
+          done
 
       - name: Build the site and check every image
         run: |

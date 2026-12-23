@@ -1,5 +1,7 @@
-// Checks the flasher's pure parts against a real merged image:
-//   node tools/test_flasher.mjs <a -merged.bin of the hosted release>
+// Checks the flasher's pure parts against a merged image:
+//   node tools/test_flasher.mjs [<a -merged.bin of the hosted release>]
+// Without one (node --test tools/*.mjs), against a made image holding the 16 MB table of the
+// lou ESP32-S3 builds, which is all these checks read of it.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chipName, parsePartitions, updatePlan, mergedNeeds, sha256} from '../flasher.js';
@@ -7,7 +9,24 @@ import '../strings.js';
 
 const t = (key, vars) => globalThis.translate('sv', key, vars);
 
-const merged = new Uint8Array(readFileSync(process.argv[2]));
+function madeImage(){
+  const image = new Uint8Array(0x8000 + 0xc00).fill(0xff);
+  const view = new DataView(image.buffer);
+  [['nvs', 1, 2, 0x9000, 0x5000], ['otadata', 1, 0, 0xe000, 0x2000], ['app0', 0, 0x10, 0x10000, 0x640000],
+   ['app1', 0, 0x11, 0x650000, 0x640000], ['spiffs', 1, 0x82, 0xc90000, 0x360000],
+   ['coredump', 1, 3, 0xff0000, 0x10000]].forEach(([label, type, subtype, offset, size], n) => {
+    const o = 0x8000 + 32 * n;
+    image.fill(0, o, o + 32);
+    view.setUint16(o, 0x50aa, true);
+    image[o + 2] = type; image[o + 3] = subtype;
+    view.setUint32(o + 4, offset, true); view.setUint32(o + 8, size, true);
+    image.set(new TextEncoder().encode(label), o + 12);
+  });
+  return image;
+}
+
+const merged = process.argv[2]
+  ? new Uint8Array(readFileSync(process.argv[2])) : madeImage();
 const table = merged.subarray(0x8000, 0x8000 + 0xc00);
 
 assert.equal(chipName('esp32'), 'ESP32');

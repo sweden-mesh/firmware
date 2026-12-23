@@ -21,14 +21,16 @@ then the board. The answer is one file and how to flash it.
   by GitHub's API.
 - `flasher.js` — flashes an ESP32 board from the page over Web Serial (Chrome, Edge), with
   `vendor/esptool-js-0.7.0/` (see its README).
-- `tools/build_index.py` — writes `index.json` from the releases.
+- `tools/build_index.py` — writes `index.json` from the releases of MeshCore-lou-core, -observer,
+  -gdpr and the old MeshCore-lou, one row per lou revision, each image with its `repo` and `lineage`.
+- `tools/test_host_images.py` — what the deploy downloads and hosts: `python3 tools/test_host_images.py`.
 - `tools/test_build_index.py` — checks the image names it reads, a pre-release revision
-  (`lou-20rc`) against the feature code `rc`: `python3 tools/test_build_index.py`.
+  (`lou-20rc`) against the feature code `rc`: `python3 tools/test_build_index.py`; and the index over several repositories (L24-45): a revision grouped over the lineages, a pointer release skipped, a repository with no releases, the lineage from a release's firmware-index.json.
 - `tools/host_images.py` — copies the hosted release's ESP32 images and nRF52 DFU `.zip`s into
   the site, each checked against its sha256, and writes `fw/hosted.json` (tag, folder, one row per
   image) for the regional sites' flashers.
 - `tools/test_flasher.mjs` — checks the flasher's chip, partition-table and checksum logic:
-  `node tools/test_flasher.mjs <a -merged.bin>`.
+  `node tools/test_flasher.mjs [<a -merged.bin>]` (without one, a made 16 MB table).
 - `.github/workflows/index.yml` — runs `build_index.py` hourly and on demand, commits
   `index.json` when the releases changed, and then publishes the site. A new release shows up
   within the hour; run the workflow to see it now.

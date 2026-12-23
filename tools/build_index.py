@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
-"""Write index.json: every firmware image in the releases of the source repository.
+"""Write index.json: every firmware image in the releases of the source repositories.
 
-    python3 tools/build_index.py [owner/repo] > index.json
+    python3 tools/build_index.py [owner/repo ...] > index.json
+
+With no repository named, the three lou repositories (one lineage each) and the old
+sweden-mesh/MeshCore-lou, which held core and Observer in one release up to lou-23 and stays
+listed while the field uses those images. Releases are grouped by lou revision (lou-24,
+lou-24rc2): one row per revision, its images from every repository that released it, each
+image with its `repo` and `lineage` (core, observer, gdpr). The lineage is the release's own
+firmware-index.json's when it names one, else the repository's (MeshCore-lou-<lineage>), else,
+in the old repository, the image's base. Where the old repository and a lineage's own
+repository both have a revision, that lineage's images come from its own. A release with no
+images (a pointer release in MeshCore-lou) is no row, and a repository with no releases adds none.
 
 The page reads this file instead of GitHub's API, so a visitor makes one request to
 this site and is never rate limited. GITHUB_TOKEN, when set, raises the API limit for
@@ -20,7 +30,10 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 
-REPO = sys.argv[1] if len(sys.argv) > 1 else "sweden-mesh/MeshCore-lou"
+OLD_REPO = "sweden-mesh/MeshCore-lou"
+REPOS = ["sweden-mesh/MeshCore-lou-core", "sweden-mesh/MeshCore-lou-observer",
+         "sweden-mesh/MeshCore-lou-gdpr", OLD_REPO]
+REVISION = re.compile(r"-lou-(\d+(?:rc\d*)?)$")
 NAME = re.compile(
     r"^(?P<board>.+?)-(?P<mcu>esp32s3|esp32c6|esp32c3|esp32|nrf52840|rp2040|stm32\w*)"
     r"-v(?P<base_version>\d+\.\d+\.\d+)-(?:lou-(?P<rev>\d+(?:rc\d*)?)-(?P<features>[a-z]+)|ar-(?P<old_rev>\d+))"
@@ -35,10 +48,13 @@ COMPANION = re.compile(
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        req.add_header("Authorization", f"Bearer {token}")
+    req = urllib.request.Request(url)
+    if url.startswith("https://api.github.com/"):
+        # Never on a release download: it redirects to a signed URL that takes no token.
+        req.add_header("Accept", "application/vnd.github+json")
+        token = os.environ.get("GITHUB_TOKEN")
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req, timeout=60) as resp:
         return json.load(resp)
 
@@ -95,37 +111,87 @@ def image(asset):
     }
 
 
-def main():
-    releases = []
-    page = 1
+def repo_lineage(repo):
+    m = re.fullmatch(r"[^/]+/MeshCore-lou-(\w+)", repo)
+    return m[1] if m else None
+
+
+def releases_of(repo, get_json):
+    """Every release of repo that is not a draft, all pages; [] for a repository with none."""
+    out, page = [], 1
     while True:
-        batch = get(f"https://api.github.com/repos/{REPO}/releases?per_page=50&page={page}")
+        batch = get_json(f"https://api.github.com/repos/{repo}/releases?per_page=50&page={page}")
         if not batch:
-            break
-        for r in batch:
-            if r["draft"]:
-                continue
-            images = exact_mcus([i for i in map(image, r["assets"]) if i])
-            if images:
-                releases.append({
-                    "tag": r["tag_name"],
-                    "prerelease": r["prerelease"],
-                    "published": r["published_at"] or r["created_at"],
-                    "url": r["html_url"],
-                    "images": sorted(images, key=lambda i: (i["board"], i["features"], i["form"])),
-                })
+            return out
+        out += [r for r in batch if not r["draft"]]
         page += 1
+
+
+def release_lineage(repo, release, get_json):
+    """The lineage the release's firmware-index.json names (release-candidate.sh writes `repo` and
+    `lineage`, format 1), else the repository's; None in the old repository, which held two."""
+    own = repo_lineage(repo)
+    if own is None:
+        return None
+    asset = next((a for a in release["assets"] if a["name"] == "firmware-index.json"), None)
+    if asset:
+        index = get_json(asset["browser_download_url"])
+        if index.get("lineage"):
+            return index["lineage"]
+    return own
+
+
+def build(repos, get_json):
+    groups = {}
+    for repo in repos:
+        for r in releases_of(repo, get_json):
+            images = exact_mcus([i for i in map(image, r["assets"]) if i])
+            if not images:
+                continue   # a pointer release: manifests only
+            lineage = release_lineage(repo, r, get_json)
+            for i in images:
+                i["repo"] = repo
+                i["lineage"] = lineage or ("observer" if i["base"] == "observer" else "core")
+            m = REVISION.search(r["tag_name"])
+            groups.setdefault(m[1] if m else r["tag_name"], []).append({
+                "repo": repo, "lineage": lineage, "tag": r["tag_name"], "prerelease": r["prerelease"],
+                "published": r["published_at"] or r["created_at"], "url": r["html_url"], "images": images})
+    releases = []
+    for sources in groups.values():
+        # A lineage's own repository wins over the old one for the same revision.
+        own = {s["lineage"] for s in sources if s["lineage"]}
+        for s in sources:
+            if s["lineage"] is None:
+                s["images"] = [i for i in s["images"] if i["lineage"] not in own]
+        sources = [s for s in sources if s["images"]]
+        first = next((s for s in sources if s["lineage"] == "observer"), sources[0])
+        releases.append({
+            "tag": first["tag"],
+            "prerelease": any(s["prerelease"] for s in sources),
+            "published": max(s["published"] or "" for s in sources),
+            "url": first["url"],
+            "repo": first["repo"],
+            "sources": [{k: s[k] for k in ("repo", "lineage", "tag", "prerelease", "published", "url")}
+                        for s in sources],
+            "images": sorted((i for s in sources for i in s["images"]),
+                             key=lambda i: (i["lineage"], i["board"], i["features"], i["form"])),
+        })
     releases.sort(key=lambda r: r["published"] or "", reverse=True)
     # The site hosts the ESP32 images of one release, the latest full one, next to the page
     # (deploy.yml); the page offers to flash only the images of the release marked here.
     hosted = next((r for r in releases if not r["prerelease"]), None)
     if hosted:
         hosted["hosted"] = f"fw/{hosted['tag']}/"
-    json.dump({
-        "repo": REPO,
+    return {
+        "repo": OLD_REPO,   # the page's "all releases" link until it shows the lineages (L24-46)
+        "repos": list(repos),
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "releases": releases,
-    }, sys.stdout, indent=1)
+    }
+
+
+def main():
+    json.dump(build(sys.argv[1:] or REPOS, get), sys.stdout, indent=1)
     sys.stdout.write("\n")
 
 
