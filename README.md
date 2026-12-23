@@ -35,6 +35,9 @@ auto-scope), install or clear flash, then the board. The answer is one file and 
   image with its `lineage`, `repo` and `path`) for the regional sites' flashers.
 - `tools/test_flasher.mjs` — checks the flasher's chip, partition-table and checksum logic:
   `node tools/test_flasher.mjs [<a -merged.bin>]` (without one, a made 16 MB table).
+- `tools/test_flash_update.mjs` — runs a whole update and a new install against a fake board:
+  what is written where, and what a refused board is left with.
+- `tools/test_esp_steps.mjs` — the written ESP32 steps: the page's flasher first, esptool folded.
 - `.github/workflows/index.yml` — runs `build_index.py` hourly and on demand, commits
   `index.json` when the releases changed, and then publishes the site. A new release shows up
   within the hour; run the workflow to see it now.
@@ -52,7 +55,9 @@ that the board's chip matches the image and that the file matches its sha256, th
   writes the merged image at `0x0`.
 
 Tested on a Xiao S3 WIO on 2026-11-25 (two updates, settings kept) and shown to everyone since.
-Other chips and browsers get the download link and written steps, as do older releases. After
+The written steps put this button first for an ESP32 update; the esptool commands, which do the
+same by hand, are folded under "Med esptool". A browser without Web Serial is told to open the
+page in Chrome or Edge. Other chips get the download link and written steps, as do older releases. After
 flashing the page lets go of the port, so a terminal can open it without a reload.
 
 After the file, step 5 writes the console commands for the features chosen: the county's

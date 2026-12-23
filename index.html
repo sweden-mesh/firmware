@@ -137,6 +137,9 @@ dialog.keydlg::backdrop{background:rgb(8 16 14/.55)}
 .keydlg ul{margin:8px 0 0;padding-left:20px;font-size:.93rem}
 .keydlg li{margin:4px 0}
 .keydlg .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line)}
+details.esptool{margin-top:14px;font-size:.93rem}
+details.esptool summary{cursor:pointer;color:var(--muted)}
+details.esptool p{margin:8px 0 0}
 details.ver{margin-top:18px;font-size:.9rem}
 details.ver summary{cursor:pointer;color:var(--muted)}
 .alt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:56px 0 40px}
@@ -350,8 +353,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=10"></script>
-<script src="releases.js?v=8"></script>
+<script src="strings.js?v=11"></script>
+<script src="releases.js?v=9"></script>
 
 <script>
 const INDEX = 'index.json';
@@ -566,10 +569,10 @@ function renderResult(){
     how = `<ol class="how"><li>${t('how.espnew.1', {flasher: STOCK_FLASHER})}</li>
       <li>${t('how.espnew.2')}</li></ol>`;
   } else if (esp){
-    how = `<ol class="how"><li>${t('how.esp.1', {flasher: STOCK_FLASHER})}</li>
-      ${base === 'observer' ? `<li>${t('how.esp.ota')}</li>` : ''}</ol>
+    how = `${espUpdateSteps({t, hosted: !!hostedUrl(release, img), serial: 'serial' in navigator,
+        observer: base === 'observer', flasher: STOCK_FLASHER})}
       ${lineage === 'gdpr' && 'serial' in navigator && release.hosted && !canFlash(img) ? `<p class="hint">${t('res.noflash.gdpr')}</p>` : ''}
-      <p class="note">${t('how.esp.note', {mcu})}</p>`;
+      ${espToolPart({t, file: img.file})}`;
   } else {
     how = `<ol class="how"><li>${t('how.uf2.1')}</li><li>${t('how.uf2.copy')}</li></ol>
       ${dfu ? `<p class="hint">${t('how.uf2.dfu', {url: dfu.url, size: mb(dfu.size)})}</p>` : ''}
@@ -581,7 +584,7 @@ function renderResult(){
     ${image !== code ? `<p class="hint">${t(image.includes('as') ? 'res.full.as' : 'res.full')}</p>` : ''}
     ${canFlash(img) ? `<div class="flash"><button type="button" class="btn btn-main" id="flash-btn">${t('res.flash')}</button>
       <a class="btn btn-quiet" href="${img.url}" download>${t('res.download', {size: mb(img.size)})}</a>
-      <p class="hint">${t('res.flash.hint')} ${t(fresh ? 'res.flash.hint.new' : 'res.flash.hint.update')}</p>
+      ${fresh ? `<p class="hint">${t('res.flash.hint')} ${t('res.flash.hint.new')}</p>` : ''}
       <div id="flash-run" hidden><progress id="flash-bar" max="1" value="0"></progress><p id="flash-step" class="flash-step"></p>
       <details class="flash-log"><summary>${t('res.log')}</summary><pre id="flash-log"></pre></details></div></div>`
     : `<a class="btn btn-main" href="${img.url}" download>${t('res.download', {size: mb(img.size)})}</a>`}

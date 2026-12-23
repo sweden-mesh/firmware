@@ -544,7 +544,7 @@ globalThis.FAQ = {
     {
      "id": "ud-2",
      "q": "How do I flash an ESP32 board?",
-     "a": "In Chrome or Edge, press \"Flash via USB\" on the page and choose the port. The page checks the file's checksum, the chip and the flash size before it writes. You can also write the file with MeshCore's web flasher or esptool."
+     "a": "In Chrome or Edge, press \"Flash via USB\" on the page and choose the port. The page checks the file's checksum, the chip and the flash size before it writes. With \"Update\" it also makes sure the new version starts. If the page cannot flash your board, the commands are under \"With esptool\" below the file."
     },
     {
      "id": "ud-3",
@@ -559,7 +559,7 @@ globalThis.FAQ = {
     {
      "id": "ud-5",
      "q": "I flashed a new version but <code>ver</code> still shows the old one.",
-     "a": "The node was once updated over Wi-Fi and boots from its second app slot. Run <code>esptool.py --chip &lt;mcu&gt; erase_region 0xe000 0x2000</code> and restart; the settings are kept."
+     "a": "Flash it again from the page: choose \"Update\" and press \"Flash via USB\". The page makes sure the new version starts, and your settings are kept. The node was updated over Wi-Fi before and still starts the copy it got then.<details class=\"esptool\"><summary>With esptool</summary><p>This command makes the board start the file you wrote over USB. The settings are kept.</p><pre>esptool.py erase_region 0xe000 0x2000</pre></details>"
     },
     {
      "id": "ud-6",
@@ -1136,7 +1136,7 @@ globalThis.FAQ = {
     {
      "id": "ud-2",
      "q": "Hur flashar jag ett ESP32-kort?",
-     "a": "I Chrome eller Edge trycker du på ”Flasha via USB” på sidan och väljer porten. Sidan kontrollerar filens kontrollsumma, kretsen och flashminnets storlek innan den skriver. Du kan också skriva filen med MeshCores webbflashare eller esptool."
+     "a": "I Chrome eller Edge trycker du på ”Flasha via USB” på sidan och väljer porten. Sidan kontrollerar filens kontrollsumma, kretsen och flashminnets storlek innan den skriver. Med ”Uppdatera” ser den också till att den nya versionen startar. Kan sidan inte flasha ditt kort finns kommandona under ”Med esptool” nedanför filen."
     },
     {
      "id": "ud-3",
@@ -1151,7 +1151,7 @@ globalThis.FAQ = {
     {
      "id": "ud-5",
      "q": "Jag har flashat en ny version men <code>ver</code> visar fortfarande den gamla.",
-     "a": "Noden har någon gång uppdaterats över wifi och startar från sin andra programplats. Kör <code>esptool.py --chip &lt;mcu&gt; erase_region 0xe000 0x2000</code> och starta om. Inställningarna finns kvar."
+     "a": "Flasha den igen från sidan: välj ”Uppdatera” och tryck på ”Flasha via USB”. Sidan ser till att den nya versionen startar, och dina inställningar finns kvar. Noden har uppdaterats över wifi tidigare och startar fortfarande kopian den fick då.<details class=\"esptool\"><summary>Med esptool</summary><p>Det här kommandot gör att kortet startar filen du skrev över USB. Inställningarna finns kvar.</p><pre>esptool.py erase_region 0xe000 0x2000</pre></details>"
     },
     {
      "id": "ud-6",
