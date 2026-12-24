@@ -1,4 +1,4 @@
-// Copied from sweden-mesh/meshcore-regional-template, assets/js/flasher/dfu.js at 2a2d3e6: change it there first.
+// Copied from sweden-mesh/meshcore-regional-template, assets/js/flasher/dfu.js: change it there first.
 // nRF52 serial DFU over Web Serial, for the Adafruit nRF52 bootloader that MeshCore's nRF52
 // boards ship with (RAK4631, Heltec T114/T096, XIAO nRF52840, T-Echo and others). The same
 // "legacy" protocol adafruit-nrfutil speaks with `dfu serial --touch 1200`:
@@ -82,13 +82,25 @@ export async function readPackage(zipBytes) {
   return { firmware, dat, initData: app.init_packet_data || {} };
 }
 
+// `promise`, or `late()` after `ms`: a port that hangs must not hang the page.
+async function within(promise, ms, late) {
+  let timer;
+  const out = new Promise((resolve) => { timer = setTimeout(() => resolve(late), ms); });
+  try {
+    const r = await Promise.race([promise, out]);
+    return r === late ? late() : r;
+  } finally { clearTimeout(timer); }
+}
+const CLOSE_MS = 2000;
+const closePort = (port) => within(Promise.resolve().then(() => port.close()).catch(() => { /* the board restarted */ }), CLOSE_MS, () => {});
+
 // Ask the running application to restart into its bootloader. The board may be gone before its port
 // is closed: that is the restart, not a fault. A port that cannot be opened (another program has
 // it) is one.
 export async function touch(port, sleep = (ms) => new Promise((r) => setTimeout(r, ms))) {
   await port.open({ baudRate: 1200 });
   await sleep(100);
-  try { await port.close(); } catch { /* the board restarted */ }
+  await closePort(port);
 }
 
 // Read one SLIP frame (an ACK) from the bootloader; resolves with its ack number.
@@ -115,42 +127,60 @@ async function readAck(reader, timeoutMs) {
   return (out[0] >> 3) & 0x07;
 }
 
-// The board leaves the port when it starts the new image: a pending read then ends or fails.
-async function leaves(reader, timeoutMs) {
-  let timer;
-  const late = new Promise((r) => { timer = setTimeout(() => r(false), timeoutMs); });
+// The board leaves the port when it starts the new image: the reading then ends, or fails with
+// NetworkError. Any other fault (a garbled byte, a full buffer) says nothing about the board: the
+// port goes on with a new stream, and so does the reading. `io.reader` is the one in use.
+async function leaves(port, io, timeoutMs) {
+  let over = false;
   const gone = (async () => {
-    try { while (!(await reader.read()).done); } catch { /* the device is lost */ }
-    return true;
+    while (!over) {
+      try {
+        if ((await io.reader.read()).done) return true;
+      } catch (e) {
+        if (over) return false;
+        if (e?.name === "NetworkError" || !port.readable) return true;
+        io.reader.releaseLock();
+        await new Promise((r) => setTimeout(r, 20));
+        if (over) return false;
+        if (!port.readable) return true;
+        io.reader = port.readable.getReader();
+      }
+    }
+    return false;
   })();
-  try { return await Promise.race([gone, late]); } finally { clearTimeout(timer); }
+  return within(gone, timeoutMs, () => { over = true; return false; });
 }
 
 // Send the package to a board already in its bootloader, on `port` (not yet open).
-// progress(sentBytes, totalBytes).
+// progress(sentBytes, totalBytes); onSent() when everything is sent and the start is awaited.
 //
 // An ACK says that a packet arrived, not that it was used: a bootloader still inside a transfer
 // that was cut off acknowledges a whole new one and throws it away (seen on a XIAO nRF52840,
 // 2026-12-24). So the update has worked only when the board leaves the port to start the image;
 // "dfu-not-started" otherwise. The way out is a reset, after which a new transfer is taken.
-export async function flash(port, { firmware, dat }, { progress = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), ackTimeoutMs = 3000, startTimeoutMs } = {}) {
+export async function flash(port, { firmware, dat }, { progress = () => {}, onSent = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), ackTimeoutMs = 3000, startTimeoutMs } = {}) {
   await port.open({ baudRate: 115200 });
-  const reader = port.readable.getReader(), writer = port.writable.getWriter();
+  const io = { reader: port.readable.getReader() }, writer = port.writable.getWriter();
   try {
     await sleep(100);
     const list = packets(firmware, dat);
     let sent = 0;
     for (const [i, p] of list.entries()) {
-      await writer.write(p.bytes);
-      await readAck(reader, ackTimeoutMs);
+      await within(writer.write(p.bytes), ackTimeoutMs, () => {
+        writer.abort().catch(() => {});      // not awaited: it waits for the write that hangs
+        throw new Error("dfu-timeout");
+      });
+      await readAck(io.reader, ackTimeoutMs);
       if (p.waitMs) await sleep(p.waitMs);
       if (i >= 2 && i < list.length - 1) sent = Math.min(firmware.length, sent + PACKET_MAX);
       progress(sent, firmware.length);
     }
     // The bootloader checks the image and starts it: the time nrfutil gives it, and 10 s more.
     const start = startTimeoutMs ?? 10_000 + (Math.floor(firmware.length / PAGE) + 1) * (PAGE_ERASE_MS + PAGE_WRITE_MS);
-    if (!await leaves(reader, start)) throw new Error("dfu-not-started");
+    onSent();
+    if (!await leaves(port, io, start)) throw new Error("dfu-not-started");
   } finally {
-    try { reader.releaseLock(); writer.releaseLock(); await port.close(); } catch { /* the board restarted */ }
+    for (const end of [io.reader, writer]) try { end.releaseLock(); } catch { /* the board restarted */ }
+    await closePort(port);
   }
 }

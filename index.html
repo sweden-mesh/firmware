@@ -361,7 +361,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=14"></script>
+<script src="strings.js?v=15"></script>
 <script src="releases.js?v=11"></script>
 
 <script>
@@ -642,7 +642,11 @@ function askAgain(btn){
   btn.hidden = false;
   btn.focus();
   return new Promise((ok, no) => {
-    btn.onclick = () => navigator.serial.requestPort().then(ok, no).finally(() => btn.hidden = true);
+    btn.disabled = false;
+    btn.onclick = () => {
+      btn.disabled = true;   // one window for one click
+      navigator.serial.requestPort().then(ok, no).finally(() => btn.hidden = true);
+    };
   });
 }
 

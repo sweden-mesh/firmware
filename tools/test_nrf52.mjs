@@ -32,19 +32,32 @@ const pack = (m = manifest, fw = firmware) => zip([['manifest.json', enc.encode(
 const PACKETS = 2 + 3 + 1;   // start, init, 1300 bytes in packets of 512, stop
 
 // `end`: what the board does after the last packet. `lostAt`: the cable comes out at that packet.
-function board(log, name, {end = 'restart', lostAt = -1} = {}){
+function board(log, name, {end = 'restart', lostAt = -1, hangAt = -1, stuck = false, noOpen = false} = {}){
   let line, n = 0;
-  return {
-    async open({baudRate}){ log.push(`${name} open ${baudRate}`); },
-    async close(){ log.push(`${name} close`); },
-    readable: new ReadableStream({start(c){ line = c; }}),
+  const stream = () => new ReadableStream({start(c){ line = c; }});
+  const port = {
+    async open({baudRate}){
+      if (noOpen) throw new DOMException('Failed to open serial port.', 'NetworkError');
+      log.push(`${name} open ${baudRate}`);
+    },
+    close(){ log.push(`${name} close`); return stuck ? new Promise(() => {}) : Promise.resolve(); },
+    readable: stream(),
     writable: new WritableStream({write(b){
       const lost = () => line.error(new DOMException('The device has been lost.', 'NetworkError'));
+      if (n === hangAt) return new Promise(() => {});
       if (n++ === lostAt) return lost();
       line.enqueue(new Uint8Array([0xc0, (((b[1] & 7) + 1) % 8) << 3, 0, 0, 0, 0xc0]));
-      if (n === PACKETS){ log.push(`${name} got all`); if (end === 'restart') setTimeout(lost, 3); }
+      if (n === PACKETS){ log.push(`${name} got all`); if (end === 'restart') setTimeout(lost, 3);
+        // A garbled byte: the stream fails, and the port goes on with a new one, as in Chrome.
+        if (end.startsWith('noise')) setTimeout(() => {
+          const old = line;
+          port.readable = stream();
+          old.error(new DOMException('Framing error', 'FramingError'));
+          if (end === 'noise-restart') setTimeout(lost, 40);
+        }, 3); }
     }}),
   };
+  return port;
 }
 
 function setup({bytes = pack(), sha256, status = 200, boot = {}, ...over} = {}){
@@ -61,7 +74,7 @@ test('an update: file checked, board restarted, new port asked for, written', as
   const {log, bar, run} = setup();
   await run();
   assert.deepEqual(log, [t('fl.fetch'), 'fetch', t('fl.check'), t('fl.dfu.restart'), 'app open 1200', 'app close',
-    t('fl.dfu.pick'), 'ask', t('fl.dfu.write'), 'boot open 115200', 'boot got all', 'boot close']);
+    t('fl.dfu.pick'), 'ask', t('fl.dfu.write'), 'boot open 115200', 'boot got all', t('fl.dfu.start'), 'boot close']);
   assert.equal(bar.at(-1), 1);
   assert.ok(bar.every((f, i) => f >= 0 && f <= 1 && (!i || f >= bar[i - 1])));
 });
@@ -97,6 +110,29 @@ test('the cable out in the middle: the board has no firmware, and how to go on',
 test('every packet taken and no restart is not done', async () => {
   const {run} = setup({boot: {end: 'stay'}});
   await assert.rejects(run(), {message: t('fl.dfu-not-started')});
+});
+
+test('a garbled byte is no restart', async () => {
+  await assert.rejects(setup({boot: {end: 'noise-stay'}, dfuOptions: {startTimeoutMs: 120}}).run(), {message: t('fl.dfu-not-started')});
+  await setup({boot: {end: 'noise-restart'}, dfuOptions: {startTimeoutMs: 2000}}).run();
+});
+
+for (const [name, boot, key] of [
+  ['the new port cannot be opened', {noOpen: true}, 'fl.dfu-timeout'],
+  ['the cable is lost at the first packet', {lostAt: 0}, 'fl.dfu-timeout'],
+  ['the first packet hangs', {hangAt: 0}, 'fl.dfu-timeout'],
+  ['a packet hangs in the middle', {hangAt: 3}, 'fl.dfu-closed'],
+]) test(`${name}: how to go on, in the page's own words`, async () => {
+  const {run} = setup({boot, dfuOptions: {startTimeoutMs: 30, ackTimeoutMs: 40}});
+  await assert.rejects(run(), {message: t(key)});
+});
+
+test('a board already in update mode that cannot be opened: how to go on', async () => {
+  await assert.rejects(setup({inBoot: true, port: board([], 'boot', {noOpen: true})}).run(), {message: t('fl.dfu-timeout')});
+});
+
+test('a port that never closes does not hold the page', async () => {
+  await setup({boot: {stuck: true}}).run();
 });
 
 test('a port another program holds: the browser\'s own words, since nothing was written', async () => {
