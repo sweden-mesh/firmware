@@ -361,7 +361,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=15"></script>
+<script src="strings.js?v=16"></script>
 <script src="releases.js?v=11"></script>
 
 <script>
@@ -634,7 +634,8 @@ function fileHolds({base, code, image, split}){
 // for the person who tries it (FLASH-11).
 const RP2 = new URLSearchParams(location.search).has('rp2');
 
-// The page flashes ESP32 images and updates nRF52 boards (their DFU package) of the release hosted next to it, in browsers with Web Serial.
+// The page flashes ESP32 images, updates nRF52 boards (their DFU package) and, when asked for, saves
+// the .uf2 on RP2040 and RP2350 boards, all from the release hosted next to it, in browsers with Web Serial.
 // Tested on a Xiao S3 WIO 2026-11-25 (two updates, settings kept).
 // Each lineage's images have their own folder (fw/<lineage>/<tag>/, L24-57), so gdpr flashes too.
 function canFlash(img){
@@ -670,6 +671,7 @@ async function startFlash(img, fresh){
   $('flash-run').hidden = false;
   step.className = 'flash-step';
   log.textContent = '';
+  let sure = true;
   try {
     const common = {port, img, url: hostedUrl(release, img), t,
       onStep: t => { step.textContent = t; log.textContent += t + '\n'; }, onProgress: f => bar.value = f};
@@ -678,13 +680,13 @@ async function startFlash(img, fresh){
       await flashNrf52({...common, inBoot: $('flash-inboot').checked, askAgain: () => askAgain($('flash-again'))});
     } else if (rp){
       const {flashRp2} = await import('./rp2.js?v=1');
-      await flashRp2({...common, askDrive: async () => drive || askAgain($('flash-again'), pickDrive)});
+      sure = await flashRp2({...common, askDrive: async () => drive || askAgain($('flash-again'), pickDrive)});
     } else {
-      const {flash} = await import('./flasher.js?v=4');
+      const {flash} = await import('./flasher.js?v=5');
       await flash({...common, fresh, onLog: l => log.textContent += l + '\n'});
     }
-    step.textContent = t('res.flash.done');
-    step.classList.add('ok');
+    step.textContent = t(sure ? 'res.flash.done' : 'fl.rp.see');
+    if (sure) step.classList.add('ok');
   } catch (e){
     step.textContent = e.message || String(e);
     step.classList.add('bad');

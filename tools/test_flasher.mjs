@@ -2,9 +2,10 @@
 //   node tools/test_flasher.mjs [<a -merged.bin of the hosted release>]
 // Without one (node --test tools/*.mjs), against a made image holding the 16 MB table of the
 // lou ESP32-S3 builds, which is all these checks read of it.
+import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {chipName, parsePartitions, updatePlan, mergedNeeds, sha256} from '../flasher.js';
+import {chipName, parsePartitions, updatePlan, mergedNeeds, sha256, fetchImage} from '../flasher.js';
 import '../strings.js';
 
 const t = (key, vars) => globalThis.translate('sv', key, vars);
@@ -51,3 +52,18 @@ assert.equal(parsePartitions(new Uint8Array(0xc00).fill(0xff)).length, 0);
 assert.equal(mergedNeeds(merged), 16 * 1048576);
 assert.equal((await sha256(new TextEncoder().encode('abc'))).slice(0, 16), 'ba7816bf8f01cfea');
 console.log('flasher: all checks pass');
+
+test('a file that can not be fetched: no connection, a lost one and a missing file are said, not the browser\'s own error', async () => {
+  const kept = globalThis.fetch;
+  const lost = () => { throw new TypeError('Failed to fetch'); };
+  try {
+    for (const [answer, status] of [
+      [async () => lost(), 'offline'],
+      [async () => ({ok: true, arrayBuffer: async () => lost()}), 'offline'],
+      [async () => new Response('', {status: 404}), 404],
+    ]){
+      globalThis.fetch = answer;
+      await assert.rejects(fetchImage('x', 'no', () => {}, t), {message: t('fl.fetch.fail', {status})});
+    }
+  } finally { globalThis.fetch = kept; }
+});

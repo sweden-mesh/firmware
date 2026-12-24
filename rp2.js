@@ -4,21 +4,32 @@
 //
 // The restart is arduino-pico's (cores/rp2040/SerialUSB.cpp): 1200 baud, then DTR low.
 
-import {fetchImage} from './flasher.js?v=4';
+import {fetchImage} from './flasher.js?v=5';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const LEAVES_MS = 20_000;
+const LEAVES_MS = 20_000, OPEN_MS = 10_000, SAVE_MS = 180_000;
 
-async function restart(port, sleep){
-  await port.open({baudRate: 1200});
+// `promise`, or an error after `ms`: a port or a drive that hangs must not hang the page.
+async function within(promise, ms){
+  let timer;
+  const out = new Promise((_, no) => { timer = setTimeout(() => no(new Error('timeout')), ms); });
+  try { return await Promise.race([promise, out]); } finally { clearTimeout(timer); }
+}
+
+async function restart(port, sleep, openMs){
+  const opening = port.open({baudRate: 1200});
+  try { await within(opening, openMs); } catch (e){
+    opening.then(() => port.close()).catch(() => {});   // opened too late: the next try needs it free
+    throw e;
+  }
   // From here the board may be gone at any moment: that is the restart, not a fault.
   try {
-    await port.setSignals({dataTerminalReady: true});
+    await within(port.setSignals({dataTerminalReady: true}), 2000);
     await sleep(100);
-    await port.setSignals({dataTerminalReady: false});
+    await within(port.setSignals({dataTerminalReady: false}), 2000);
     await sleep(100);
   } catch { /* the board restarted */ }
-  await Promise.race([Promise.resolve().then(() => port.close()).catch(() => {}), sleep(2000)]);
+  await within(Promise.resolve().then(() => port.close()), 2000).catch(() => {});
 }
 
 // What the drive says it is: its INFO_UF2.TXT has "Board-ID: RPI-RP2" or "Board-ID: RP2350". A
@@ -30,22 +41,29 @@ async function chipOf(drive){
   return {'RPI-RP2': 'rp2040', RP2350: 'rp2350'}[id] || null;
 }
 
-// The drive goes when the board starts the new firmware.
+// The drive goes when the board starts the new firmware: 'gone', 'there' after `ms`, or 'unknown'
+// when the page may no longer look (the person took the permission back).
 async function leaves(drive, sleep, ms){
   for (let left = ms; left > 0; left -= 500){
-    try { await (await drive.getFileHandle('INFO_UF2.TXT')).getFile(); } catch { return true; }
+    try { await (await drive.getFileHandle('INFO_UF2.TXT')).getFile(); } catch (e){
+      return e?.name === 'NotAllowedError' || e?.name === 'SecurityError' ? 'unknown' : 'gone';
+    }
     await sleep(500);
   }
-  return false;
+  return 'there';
 }
 
 // `port` comes from the click, or null when the board already is a drive. The browser opens its
 // folder window only from a click: askDrive() shows that button and gives the drive picked.
-export async function flashRp2({port, img, url, askDrive, onStep, onProgress, t, sleep = wait, leavesMs = LEAVES_MS}){
+//
+// Gives true when the whole file was saved and the drive went. The board may also restart before the
+// browser has finished the save, which looks the same as a cable pulled out: then it gives false,
+// and the person has to see whether the board starts.
+export async function flashRp2({port, img, url, askDrive, onStep, onProgress, t, sleep = wait, leavesMs = LEAVES_MS, openMs = OPEN_MS, saveMs = SAVE_MS}){
   const bytes = await fetchImage(url, img.sha256, onStep, t);
   if (port){
     onStep(t('fl.rp.restart'));
-    try { await restart(port, sleep); } catch { throw new Error(t('fl.rp.port')); }
+    try { await restart(port, sleep, openMs); } catch { throw new Error(t('fl.rp.port')); }
   }
   onStep(t('fl.rp.pick'));
   let drive;
@@ -54,15 +72,17 @@ export async function flashRp2({port, img, url, askDrive, onStep, onProgress, t,
   if (!chip) throw new Error(t('fl.rp.notdrive'));
   if (chip !== img.mcu) throw new Error(t('fl.rp.chip', {have: chip.toUpperCase(), want: img.mcu.toUpperCase()}));
   onStep(t('fl.rp.write'));
-  let sent = false;
+  let out, saved = false;
+  try { out = await within(drive.getFileHandle('firmware.uf2', {create: true}).then(f => f.createWritable()), openMs); }
+  catch { throw new Error(t('fl.rp.cut')); }
   try {
-    const out = await (await drive.getFileHandle('firmware.uf2', {create: true})).createWritable();
-    await out.write(bytes);
-    sent = true;
-    onProgress(0.9);
-    await out.close();   // the board may restart at the last block, before the file is closed
-  } catch { if (!sent) throw new Error(t('fl.rp.cut')); }
-  onStep(t('fl.dfu.start'));
-  if (!await leaves(drive, sleep, leavesMs)) throw new Error(t('fl.rp.stays'));
+    await within(out.write(bytes).then(() => { onProgress(0.9); return out.close(); }), saveMs);
+    saved = true;
+  } catch { /* the drive went, is full, or hangs: where it is now tells which */ }
+  onStep(t('fl.rp.look'));
+  const now = await leaves(drive, sleep, leavesMs);
+  if (now === 'there') throw new Error(t(saved ? 'fl.rp.stays' : 'fl.rp.cut'));
+  if (now === 'unknown' || !saved) return false;
   onProgress(1);
+  return true;
 }

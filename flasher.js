@@ -59,9 +59,10 @@ export async function sha256(bytes){
 
 export async function fetchImage(url, expected, onStep, t){
   onStep(t('fl.fetch'));
-  const r = await fetch(url, {cache: 'no-cache'});
+  const lost = () => { throw new Error(t('fl.fetch.fail', {status: 'offline'})); };
+  const r = await fetch(url, {cache: 'no-cache'}).catch(lost);
   if (!r.ok) throw new Error(t('fl.fetch.fail', {status: r.status}));
-  const bytes = new Uint8Array(await r.arrayBuffer());
+  const bytes = new Uint8Array(await r.arrayBuffer().catch(lost));
   onStep(t('fl.check'));
   if (await sha256(bytes) !== expected) throw new Error(t('fl.sha'));
   return bytes;

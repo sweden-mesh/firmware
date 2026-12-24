@@ -92,14 +92,21 @@ async function within(promise, ms, late) {
   } finally { clearTimeout(timer); }
 }
 const OPEN_MS = 10_000, CLOSE_MS = 2000;
-const openPort = (port, baudRate) => within(port.open({ baudRate }), OPEN_MS, () => { throw new Error("dfu-timeout"); });
+// A port that opens after the limit is closed again, or the next try would find it taken.
+const openPort = (port, baudRate, ms = OPEN_MS) => {
+  const opening = port.open({ baudRate });
+  return within(opening, ms, () => {
+    opening.then(() => port.close()).catch(() => {});
+    throw new Error("dfu-timeout");
+  });
+};
 const closePort = (port) => within(Promise.resolve().then(() => port.close()).catch(() => { /* the board restarted */ }), CLOSE_MS, () => {});
 
 // Ask the running application to restart into its bootloader. The board may be gone before its port
 // is closed: that is the restart, not a fault. A port that cannot be opened (another program has
 // it) is one.
-export async function touch(port, sleep = (ms) => new Promise((r) => setTimeout(r, ms))) {
-  await openPort(port, 1200);
+export async function touch(port, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), openMs = OPEN_MS) {
+  await openPort(port, 1200, openMs);
   await sleep(100);
   await closePort(port);
 }

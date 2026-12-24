@@ -4,7 +4,7 @@
 // The order protects the board: the file is fetched and checked before the board is asked to
 // restart, and "done" waits until the board has left the port to start the new version.
 
-import {fetchImage} from './flasher.js?v=4';
+import {fetchImage} from './flasher.js?v=5';
 import {readPackage, touch, flash} from './dfu.js';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
