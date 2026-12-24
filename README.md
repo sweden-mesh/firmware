@@ -43,6 +43,11 @@ board has images for in index.json can be chosen; the rest says why not (`resolv
   `node tools/test_flasher.mjs [<a -merged.bin>]` (without one, a made 16 MB table).
 - `tools/test_flash_update.mjs` — runs a whole update and a new install against a fake board:
   what is written where, and what a refused board is left with.
+- `nrf52.js` — updates an nRF52 board from the page over Web Serial, with `dfu.js` and `zip.js`, which are copies from
+  sweden-mesh/meshcore-regional-template (change them there first). After an interrupted update the board needs two
+  presses on reset before the next try.
+- `tools/test_nrf52.mjs` — a whole nRF52 update against a made-up board, every fault's text, and that the deploy takes
+  along every module: `node --test tools/test_nrf52.mjs`.
 - `tools/test_esp_steps.mjs` — the written ESP32 steps: the page's flasher first, esptool folded.
 - `.github/workflows/index.yml` — runs `build_index.py` hourly and on demand, commits
   `index.json` when the releases changed, and then publishes the site. A new release shows up

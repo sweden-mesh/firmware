@@ -549,7 +549,7 @@ globalThis.FAQ = {
     {
      "id": "ud-3",
      "q": "How do I flash an nRF52 or RP2040 board?",
-     "a": "nRF52: double-click reset so the board shows up as a USB drive, and copy the <code>.uf2</code> file to it. RP2040: hold BOOTSEL while you connect it, then copy the <code>.uf2</code>. The board restarts by itself."
+     "a": "nRF52: choose your board on this page and press <b>Flash via USB</b> in Chrome or Edge. Or double-click reset so the board shows up as a USB drive, and copy the <code>.uf2</code> file to it. RP2040: hold BOOTSEL while you connect it, then copy the <code>.uf2</code>. The board restarts by itself."
     },
     {
      "id": "ud-4",
@@ -1141,7 +1141,7 @@ globalThis.FAQ = {
     {
      "id": "ud-3",
      "q": "Hur flashar jag ett nRF52- eller RP2040-kort?",
-     "a": "nRF52: dubbelklicka på reset så att kortet dyker upp som en USB-enhet, och kopiera dit <code>.uf2</code>-filen. RP2040: håll ned BOOTSEL medan du ansluter kortet och kopiera sedan <code>.uf2</code>-filen. Kortet startar om av sig självt."
+     "a": "nRF52: välj ditt kort på sidan och tryck på <b>Flasha via USB</b> i Chrome eller Edge. Eller dubbelklicka på reset så att kortet dyker upp som en USB-enhet, och kopiera dit <code>.uf2</code>-filen. RP2040: håll ned BOOTSEL medan du ansluter kortet och kopiera sedan <code>.uf2</code>-filen. Kortet startar om av sig självt."
     },
     {
      "id": "ud-4",

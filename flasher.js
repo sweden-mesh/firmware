@@ -57,7 +57,7 @@ export async function sha256(bytes){
   return Array.from(d, b => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function fetchImage(url, expected, onStep, t){
+export async function fetchImage(url, expected, onStep, t){
   onStep(t('fl.fetch'));
   const r = await fetch(url, {cache: 'no-cache'});
   if (!r.ok) throw new Error(t('fl.fetch.fail', {status: r.status}));
