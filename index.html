@@ -640,9 +640,9 @@ function canFlash(img){
 // The bootloader is a new port, and the browser opens its port window only from a click.
 function askAgain(btn){
   btn.hidden = false;
+  btn.disabled = false;
   btn.focus();
   return new Promise((ok, no) => {
-    btn.disabled = false;
     btn.onclick = () => {
       btn.disabled = true;   // one window for one click
       navigator.serial.requestPort().then(ok, no).finally(() => btn.hidden = true);

@@ -131,6 +131,11 @@ test('a board already in update mode that cannot be opened: how to go on', async
   await assert.rejects(setup({inBoot: true, port: board([], 'boot', {noOpen: true})}).run(), {message: t('fl.dfu-timeout')});
 });
 
+test('a board gone before its last answer is read has started', async () => {
+  await setup({boot: {lostAt: PACKETS - 1}}).run();
+  await assert.rejects(setup({boot: {lostAt: PACKETS - 2}}).run(), {message: t('fl.dfu-closed')});
+});
+
 test('a port that never closes does not hold the page', async () => {
   await setup({boot: {stuck: true}}).run();
 });

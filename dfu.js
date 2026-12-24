@@ -91,14 +91,15 @@ async function within(promise, ms, late) {
     return r === late ? late() : r;
   } finally { clearTimeout(timer); }
 }
-const CLOSE_MS = 2000;
+const OPEN_MS = 10_000, CLOSE_MS = 2000;
+const openPort = (port, baudRate) => within(port.open({ baudRate }), OPEN_MS, () => { throw new Error("dfu-timeout"); });
 const closePort = (port) => within(Promise.resolve().then(() => port.close()).catch(() => { /* the board restarted */ }), CLOSE_MS, () => {});
 
 // Ask the running application to restart into its bootloader. The board may be gone before its port
 // is closed: that is the restart, not a fault. A port that cannot be opened (another program has
 // it) is one.
 export async function touch(port, sleep = (ms) => new Promise((r) => setTimeout(r, ms))) {
-  await port.open({ baudRate: 1200 });
+  await openPort(port, 1200);
   await sleep(100);
   await closePort(port);
 }
@@ -159,7 +160,7 @@ async function leaves(port, io, timeoutMs) {
 // 2026-12-24). So the update has worked only when the board leaves the port to start the image;
 // "dfu-not-started" otherwise. The way out is a reset, after which a new transfer is taken.
 export async function flash(port, { firmware, dat }, { progress = () => {}, onSent = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), ackTimeoutMs = 3000, startTimeoutMs } = {}) {
-  await port.open({ baudRate: 115200 });
+  await openPort(port, 115200);
   const io = { reader: port.readable.getReader() }, writer = port.writable.getWriter();
   try {
     await sleep(100);
@@ -170,7 +171,13 @@ export async function flash(port, { firmware, dat }, { progress = () => {}, onSe
         writer.abort().catch(() => {});      // not awaited: it waits for the write that hangs
         throw new Error("dfu-timeout");
       });
-      await readAck(io.reader, ackTimeoutMs);
+      try {
+        await readAck(io.reader, ackTimeoutMs);
+      } catch (e) {
+        // A board quick enough to start the image may be gone before its last ACK is read.
+        if (i === list.length - 1 && (e?.name === "NetworkError" || e?.message === "dfu-closed")) return;
+        throw e;
+      }
       if (p.waitMs) await sleep(p.waitMs);
       if (i >= 2 && i < list.length - 1) sent = Math.min(firmware.length, sent + PACKET_MAX);
       progress(sent, firmware.length);
