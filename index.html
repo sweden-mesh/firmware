@@ -602,7 +602,7 @@ function renderResult(s){
       ${dfu ? `<p class="hint">${t('how.uf2.dfu', {url: dfu.url, size: mb(dfu.size)})}</p>` : ''}
       ${fresh ? `<p class="note">${t('how.uf2.new')}</p>` : ''}`;
   }
-  const usb = esp ? img : dfu;   // what the page writes over USB: an nRF52 board takes the DFU package
+  const usb = esp || rp ? img : dfu;   // what the page writes over USB: an nRF52 board takes the DFU package
   out.innerHTML = `<div class="result">
     <h3>${pretty(hw)}: ${t('res.' + code)}${LINEAGE_NAME[lineage] && base !== 'companion' ? ', ' + LINEAGE_NAME[lineage] : ''}</h3>
     <p class="meta">${release.tag} · ${t(fresh ? 'res.new' : 'res.update')} · <a href="${notesUrl(release, img)}">${t('res.notes')}</a></p>
@@ -610,9 +610,9 @@ function renderResult(s){
     ${canFlash(usb) ? `<div class="flash"><button type="button" class="btn btn-main" id="flash-btn">${t('res.flash')}</button>
       <a class="btn btn-quiet" href="${img.url}" download>${t('res.download', {size: mb(img.size)})}</a>
       ${fresh && esp ? `<p class="hint">${t('res.flash.hint')} ${t('res.flash.hint.new')}</p>` : ''}
-      ${esp ? '' : `<p class="hint"><label><input type="checkbox" id="flash-inboot"> ${t('res.flash.inboot')}</label></p>`}
+      ${esp ? '' : `<p class="hint"><label><input type="checkbox" id="flash-inboot"> ${t(rp ? 'res.flash.isdrive' : 'res.flash.inboot')}</label></p>`}
       <div id="flash-run" hidden><progress id="flash-bar" max="1" value="0"></progress><p id="flash-step" class="flash-step"></p>
-      <p><button type="button" class="btn btn-main" id="flash-again" hidden>${t('res.flash.again')}</button></p>
+      <p><button type="button" class="btn btn-main" id="flash-again" hidden>${t(rp ? 'res.flash.drive' : 'res.flash.again')}</button></p>
       <details class="flash-log"><summary>${t('res.log')}</summary><pre id="flash-log"></pre></details></div></div>`
     : `<a class="btn btn-main" href="${img.url}" download>${t('res.download', {size: mb(img.size)})}</a>`}
     <p class="file">${img.file}${img.sha256 ? `<br>sha256 ${img.sha256}` : ''}</p>
@@ -630,29 +630,38 @@ function fileHolds({base, code, image, split}){
     + (lacks.length ? `<p class="hint holds">${t('res.lacks', {names: names(lacks)})}</p>` : '');
 }
 
+// RP2040 and RP2350 boards are not tried yet (no board here): only shown with ?rp2 in the address,
+// for the person who tries it (FLASH-11).
+const RP2 = new URLSearchParams(location.search).has('rp2');
+
 // The page flashes ESP32 images and updates nRF52 boards (their DFU package) of the release hosted next to it, in browsers with Web Serial.
 // Tested on a Xiao S3 WIO 2026-11-25 (two updates, settings kept).
 // Each lineage's images have their own folder (fw/<lineage>/<tag>/, L24-57), so gdpr flashes too.
 function canFlash(img){
+  if (img && RP2 && img.mcu.startsWith('rp2') && img.form === 'uf2') return !!hostedUrl(release, img) && 'serial' in navigator && 'showDirectoryPicker' in window;
   return !!img && (img.mcu.startsWith('esp32') || (img.mcu.startsWith('nrf52') && img.form === 'zip')) && !!hostedUrl(release, img) && 'serial' in navigator;
 }
 
 // The bootloader is a new port, and the browser opens its port window only from a click.
-function askAgain(btn){
+function askAgain(btn, ask = () => navigator.serial.requestPort()){
   btn.hidden = false;
   btn.disabled = false;
   btn.focus();
   return new Promise((ok, no) => {
     btn.onclick = () => {
       btn.disabled = true;   // one window for one click
-      navigator.serial.requestPort().then(ok, no).finally(() => btn.hidden = true);
+      ask().then(ok, no).finally(() => btn.hidden = true);
     };
   });
 }
 
 async function startFlash(img, fresh){
-  let port;
-  try { port = await navigator.serial.requestPort(); } catch { return; }   // the user closed the picker
+  let port = null, drive = null;
+  const rp = img.mcu.startsWith('rp2'), pickDrive = () => window.showDirectoryPicker({mode: 'readwrite'});
+  try {
+    if (rp && $('flash-inboot').checked) drive = await pickDrive();
+    else port = await navigator.serial.requestPort();
+  } catch { return; }   // the user closed the picker
   const btn = $('flash-btn'), step = $('flash-step'), bar = $('flash-bar'), log = $('flash-log');
   flashing = true;
   const locked = [...document.querySelectorAll('#valj input, #valj select')].filter(e => !e.disabled);
@@ -667,6 +676,9 @@ async function startFlash(img, fresh){
     if (img.mcu.startsWith('nrf52')){
       const {flashNrf52} = await import('./nrf52.js?v=1');
       await flashNrf52({...common, inBoot: $('flash-inboot').checked, askAgain: () => askAgain($('flash-again'))});
+    } else if (rp){
+      const {flashRp2} = await import('./rp2.js?v=1');
+      await flashRp2({...common, askDrive: async () => drive || askAgain($('flash-again'), pickDrive)});
     } else {
       const {flash} = await import('./flasher.js?v=4');
       await flash({...common, fresh, onLog: l => log.textContent += l + '\n'});

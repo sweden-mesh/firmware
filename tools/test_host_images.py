@@ -37,6 +37,11 @@ def three_lineages():
 
 
 class Downloads(unittest.TestCase):
+    def test_what_the_page_writes_over_usb_is_hosted(self):
+        kinds = [("esp32s3", "bin"), ("esp32c3", "merged"), ("nrf52840", "zip"), ("rp2040", "uf2"), ("rp2350", "uf2"),
+                 ("nrf52840", "uf2"), ("rp2040", "bin"), ("stm32wle5", "hex"), ("unknown", "uf2")]
+        self.assertEqual([k for k in kinds if host_images.hosted({"mcu": k[0], "form": k[1]})], kinds[:5])
+
     def test_an_index_from_before_the_lineages(self):
         index = {"repo": OLD, "releases": [{"tag": "v1.19.0-lou-22", "images": [
             row("a.bin"), row("b.uf2", mcu="nrf52840", form="uf2"), row("b.zip", mcu="nrf52840", form="zip")]}]}

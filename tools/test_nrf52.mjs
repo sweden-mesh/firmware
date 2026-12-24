@@ -163,6 +163,6 @@ test('the deploy takes along every module the page loads', () => {
     seen.add(f);
     for (const m of read(f).matchAll(/(?:import\(|from )['"]\.\/([\w-]+\.js)/g)) todo.push(m[1]);
   }
-  for (const f of ['nrf52.js', 'dfu.js', 'zip.js', 'flasher.js']) assert.ok(seen.has(f), f + ' is loaded');
+  for (const f of ['nrf52.js', 'rp2.js', 'dfu.js', 'zip.js', 'flasher.js']) assert.ok(seen.has(f), f + ' is loaded');
   for (const f of seen) assert.ok(listed.includes(f), f + ' is deployed');
 });

@@ -158,7 +158,7 @@ class Chips(unittest.TestCase):
         r = run({CORE: [release(CORE, "v1.19.0-lou-24", names)]},
                 heads={names[0]: bytes(32), names[1]: uf2(0xe48bff56)})[0]["releases"][0]
         self.assertEqual([i["mcu"] for i in r["images"]], ["rp2040", "rp2040"])
-        self.assertFalse(any("path" in i for i in r["images"]))   # not flashed from the page
+        self.assertTrue(any("path" in i for i in r["images"]))   # not flashed from the page
 
     def test_an_image_that_does_not_say_is_unknown_and_not_hosted(self):
         names = companion_files("Odd", ".bin", "-merged.bin")

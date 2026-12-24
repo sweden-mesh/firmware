@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Copy a release's ESP32 images and nRF52 DFU packages into the site, each checked against
+"""Copy a release's ESP32 images, nRF52 DFU packages and RP2040/RP2350 files into the site, each checked against
 index.json, and write fw/hosted.json for the regional sites' flashers.
 
     python3 tools/host_images.py index.json <tag> <downloaded dir> <site dir>
     python3 tools/host_images.py --list index.json <tag>    (repo, tag and file to download, tab-separated, one a line)
 
-Every ESP32 image and nRF52 .zip index.json lists for <tag> must be in <downloaded dir> with
+Every ESP32 image, nRF52 .zip and RP2040/RP2350 .uf2 index.json lists for <tag> must be in <downloaded dir> with
 the sha256 GitHub reported for it; the first missing or different file stops the build, so the
 site never serves an image the page would refuse. Each lands at its `path` (L24-57):
 fw/<tag>/<file> for an image of the old repository MeshCore-lou, where every link made before
@@ -34,9 +34,10 @@ def sha256(path):
 
 
 def hosted(image):
-    """ESP32 app and merged images, and nRF52 DFU packages (serial DFU needs the .zip), of
-    every lineage."""
-    return image["mcu"].startswith("esp32") or (image["mcu"].startswith("nrf52") and image["form"] == "zip")
+    """ESP32 app and merged images, nRF52 DFU packages (serial DFU needs the .zip), and the .uf2
+    of RP2040 and RP2350 boards, of every lineage."""
+    form = {"nrf52": "zip", "rp2": "uf2"}
+    return image["mcu"].startswith("esp32") or any(image["mcu"].startswith(m) and image["form"] == f for m, f in form.items())
 
 
 OLD_REPO = "sweden-mesh/MeshCore-lou"
