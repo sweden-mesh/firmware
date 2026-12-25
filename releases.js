@@ -140,3 +140,11 @@
     `<pre class="cmds">esptool.py write_flash 0x10000 ${file}\nesptool.py erase_region 0xe000 0x2000</pre>` +
     `<p>${t('how.esptool.2')}</p></details>`;
 }
+
+// The same way first for every board the page can flash: its own button, then whatever else works
+// (operator 2026-12-24). A browser without Web Serial is sent to one that has it. Nothing at all for a
+// file the page does not serve. `step`, `other`: the text keys of the page's way and of the heading after it.
+{
+  globalThis.pageFirst = ({t, can, hosted, step, other}) =>
+    can || hosted ? `<p>${t(can ? step : 'how.page.browser')}</p><h4>${t(other)}</h4>` : '';
+}
