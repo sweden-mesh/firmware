@@ -361,7 +361,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=17"></script>
+<script src="strings.js?v=18"></script>
 <script src="releases.js?v=12"></script>
 
 <script>
@@ -588,7 +588,7 @@ function renderResult(s){
     how = `${notHere('STM32')}<ol class="how"><li>${t('how.stm.1')}</li>
       <li>${t(fresh ? 'how.stm.2.new' : 'how.stm.2')}</li></ol>`;
   } else if (rp){
-    how = `${canFlash(img) ? '' : notHere(mcu.toUpperCase())}<ol class="how"><li>${t('how.rp.1')}</li><li>${t('how.uf2.copy')}</li></ol>
+    how = `${RP2 ? '' : notHere(mcu.toUpperCase())}<ol class="how"><li>${t('how.rp.1')}</li><li>${t('how.uf2.copy')}</li></ol>
       ${fresh ? `<p class="note">${t('how.rp.new')}</p>` : ''}`;
   } else if (esp && fresh){
     how = `${first(img, 'how.espnew.page', 'how.espnew.or')}<ol class="how"><li>${t('how.espnew.1', {flasher: STOCK_FLASHER})}</li>
@@ -599,7 +599,7 @@ function renderResult(s){
       ${lineage === 'gdpr' && 'serial' in navigator && release.hosted && !canFlash(img) ? `<p class="hint">${t('res.noflash.gdpr')}</p>` : ''}
       ${espToolPart({t, file: img.file})}`;
   } else {
-    how = `${first(dfu, 'how.nrf.page', 'how.nrf.or')}
+    how = `${dfu ? first(dfu, 'how.nrf.page', 'how.nrf.or') : `<p class="hint">${t('how.nopage.board')}</p>`}
       <ol class="how"><li>${t('how.uf2.1')}</li><li>${t('how.uf2.copy')}</li></ol>
       ${dfu ? `<p class="hint">${t('how.uf2.dfu', {url: dfu.url, size: mb(dfu.size)})}</p>` : ''}
       ${fresh ? `<p class="note">${t('how.uf2.new')}</p>` : ''}`;
