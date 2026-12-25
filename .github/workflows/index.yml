@@ -22,6 +22,8 @@ jobs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # a run that waited for another one starts from that one's commit
       - name: Build index.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
