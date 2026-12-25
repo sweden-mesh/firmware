@@ -120,6 +120,31 @@ test('a drive that goes after a while is waited for, and one that stays is given
   await assert.rejects(setup({askDrive: async () => slow, leavesMs: 1500}).run(), {message: t('fl.rp.stays')});
 });
 
+test('a drive that stops answering never locks the page', async () => {
+  const hang = () => new Promise(() => {}), disk = drive([], {hangs: 'write', lostAt: null}), real = disk.getFileHandle;
+  let looks = 0;
+  disk.getFileHandle = (name, o) => name === 'INFO_UF2.TXT' && ++looks > 1 ? hang() : real(name, o);
+  assert.equal(await setup({askDrive: async () => disk}).run(), false);
+  await assert.rejects(setup({askDrive: async () => ({getFileHandle: hang})}).run(), {message: t('fl.rp.notdrive')});
+  // Saved, and then silent: nobody has seen the board start, so it is not called done.
+  const saved = drive([], {lostAt: null}), first = saved.getFileHandle;
+  looks = 0;
+  saved.getFileHandle = (name, o) => name === 'INFO_UF2.TXT' && ++looks > 1 ? hang() : first(name, o);
+  assert.equal(await setup({askDrive: async () => saved}).run(), false);
+});
+
+test('a save that takes too long is stopped, and does not go on behind the next try', async () => {
+  const seen = [];
+  const slow = {async getFileHandle(name){
+    if (name === 'INFO_UF2.TXT') return {getFile: async () => ({text: async () => 'Board-ID: RPI-RP2'})};
+    return {createWritable: async () => ({write: () => new Promise(r => setTimeout(r, 40)), close: async () => seen.push('close'), abort: async () => seen.push('abort')})};
+  }};
+  const {bar, run} = setup({askDrive: async () => slow});
+  await assert.rejects(run(), {message: t('fl.rp.cut')});
+  await new Promise(r => setTimeout(r, 60));
+  assert.deepEqual([seen, bar], [['abort'], []]);
+});
+
 test('RP2350 files go to an RP2350', async () => {
   const {log, run} = setup({mcu: 'rp2350', disk: {id: 'RP2350'}});
   await run();

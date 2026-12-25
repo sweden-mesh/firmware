@@ -34,19 +34,19 @@ async function restart(port, sleep, openMs){
 
 // What the drive says it is: its INFO_UF2.TXT has "Board-ID: RPI-RP2" or "Board-ID: RP2350". A
 // folder without that file is not the board, and nothing is written there.
-async function chipOf(drive){
+async function chipOf(drive, ms){
   let text;
-  try { text = await (await (await drive.getFileHandle('INFO_UF2.TXT')).getFile()).text(); } catch { return null; }
+  try { text = await within(drive.getFileHandle('INFO_UF2.TXT').then(f => f.getFile()).then(f => f.text()), ms); } catch { return null; }
   const id = (/^Board-ID:\s*(\S+)/m.exec(text) || [])[1];
   return {'RPI-RP2': 'rp2040', RP2350: 'rp2350'}[id] || null;
 }
 
 // The drive goes when the board starts the new firmware: 'gone', 'there' after `ms`, or 'unknown'
-// when the page may no longer look (the person took the permission back).
-async function leaves(drive, sleep, ms){
+// when the page may no longer look (the person took the permission back) or the drive hangs.
+async function leaves(drive, sleep, ms, lookMs){
   for (let left = ms; left > 0; left -= 500){
-    try { await (await drive.getFileHandle('INFO_UF2.TXT')).getFile(); } catch (e){
-      return e?.name === 'NotAllowedError' || e?.name === 'SecurityError' ? 'unknown' : 'gone';
+    try { await within(drive.getFileHandle('INFO_UF2.TXT').then(f => f.getFile()), lookMs); } catch (e){
+      return e?.name === 'NotAllowedError' || e?.name === 'SecurityError' || e?.message === 'timeout' ? 'unknown' : 'gone';
     }
     await sleep(500);
   }
@@ -68,19 +68,22 @@ export async function flashRp2({port, img, url, askDrive, onStep, onProgress, t,
   onStep(t('fl.rp.pick'));
   let drive;
   try { drive = await askDrive(); } catch { throw new Error(t('fl.rp.nopick')); }
-  const chip = await chipOf(drive);
+  const chip = await chipOf(drive, openMs);
   if (!chip) throw new Error(t('fl.rp.notdrive'));
   if (chip !== img.mcu) throw new Error(t('fl.rp.chip', {have: chip.toUpperCase(), want: img.mcu.toUpperCase()}));
   onStep(t('fl.rp.write'));
-  let out, saved = false;
+  let out, saved = false, over = false;
   try { out = await within(drive.getFileHandle('firmware.uf2', {create: true}).then(f => f.createWritable()), openMs); }
   catch { throw new Error(t('fl.rp.cut')); }
   try {
-    await within(out.write(bytes).then(() => { onProgress(0.9); return out.close(); }), saveMs);
+    await within(out.write(bytes).then(() => { if (over) return; onProgress(0.9); return out.close(); }), saveMs);
     saved = true;
-  } catch { /* the drive went, is full, or hangs: where it is now tells which */ }
+  } catch {   // the drive went, is full, or hangs: where it is now tells which
+    over = true;
+    Promise.resolve().then(() => out.abort()).catch(() => {});   // not awaited: it waits for a write that hangs
+  }
   onStep(t('fl.rp.look'));
-  const now = await leaves(drive, sleep, leavesMs);
+  const now = await leaves(drive, sleep, leavesMs, openMs);
   if (now === 'there') throw new Error(t(saved ? 'fl.rp.stays' : 'fl.rp.cut'));
   if (now === 'unknown' || !saved) return false;
   onProgress(1);
