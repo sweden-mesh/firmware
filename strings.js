@@ -136,7 +136,7 @@ sv: {
 
   'ver.h': 'Version',
   'ver.hint': 'Den senaste fullständiga versionen väljs om du inte väljer en annan. Alla filer finns bland ',
-  'ver.all': 'versionerna på GitHub (fram till lou-23 i MeshCore-lou)',
+  'ver.all': 'versionerna på GitHub',
 
   'key.h': 'Din nya privata nyckel',
   'key.p': 'Spara den nu. Den visas bara den här gången, och den skapades här i din webbläsare: den har inte skickats någonstans.',
@@ -409,7 +409,7 @@ en: {
 
   'ver.h': 'Version',
   'ver.hint': 'The latest full release is used unless you choose another. All files are in ',
-  'ver.all': 'the releases on GitHub (up to lou-23 in MeshCore-lou)',
+  'ver.all': 'the releases on GitHub',
 
   'key.h': 'Your new private key',
   'key.p': 'Save it now. It is shown only this once, and it was created here in your browser: it has not been sent anywhere.',
