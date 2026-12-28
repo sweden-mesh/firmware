@@ -596,7 +596,6 @@ function renderResult(s){
   } else if (esp){
     how = `${espUpdateSteps({t, hosted: !!hostedUrl(release, img), serial: 'serial' in navigator,
         observer: base === 'observer', flasher: STOCK_FLASHER})}
-      ${lineage === 'gdpr' && 'serial' in navigator && release.hosted && !canFlash(img) ? `<p class="hint">${t('res.noflash.gdpr')}</p>` : ''}
       ${espToolPart({t, file: img.file})}`;
   } else {
     how = `${dfu ? first(dfu, 'how.nrf.page', 'how.nrf.or') : `<p class="hint">${t('how.nopage.board')}</p>`}
