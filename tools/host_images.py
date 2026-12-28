@@ -35,7 +35,10 @@ def sha256(path):
 
 def hosted(image):
     """ESP32 app and merged images, nRF52 DFU packages (serial DFU needs the .zip), and the .uf2
-    of RP2040 and RP2350 boards, of every lineage."""
+    of RP2040 and RP2350 boards, of every lineage. Not ESP32-P4: the page has never flashed one, so
+    it gives the file and the ordinary tool's steps instead."""
+    if image["mcu"] == "esp32p4":
+        return False
     form = {"nrf52": "zip", "rp2": "uf2"}
     return image["mcu"].startswith("esp32") or any(image["mcu"].startswith(m) and image["form"] == f for m, f in form.items())
 

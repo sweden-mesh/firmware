@@ -60,6 +60,9 @@ class Companions(unittest.TestCase):
         i = parse("heltec_v4_repeater-esp32s3-v1.19.0-lou-22rc-asarrc-a3c149c.bin")
         self.assertEqual((i["type"], i["features"]), ("repeater", "asarrc"))
         self.assertIsNone(parse("heltec_v4_repeater-v1.19.0-lou-22rc-a3c149c.bin"))
+        for form in ("", "-merged"):   # a chip the list did not know left its boards out of the page
+            i = parse(f"EtherMesh_1W_repeater_observer_mqtt-esp32p4-v1.19.0-lou-24-asarrc-208067e{form}.bin")
+            self.assertEqual((i["mcu"], i["hw"], i["features"]), ("esp32p4", "EtherMesh_1W", "asarrc"))
 
     def test_the_exact_esp32_comes_from_the_boards_repeater(self):
         images = exact_mcus([parse("heltec_v4_repeater-esp32s3-v1.19.0-lou-22rc-asarrc-a3c149c.bin"),
@@ -134,7 +137,7 @@ class Chips(unittest.TestCase):
     """The chip of a companion board with no repeater image in the release: read from its image."""
 
     def test_the_header_says_the_chip(self):
-        self.assertEqual([chip_of(esp(n)) for n in (0, 5, 9, 13)], ["esp32", "esp32c3", "esp32s3", "esp32c6"])
+        self.assertEqual([chip_of(esp(n)) for n in (0, 5, 9, 13, 18)], ["esp32", "esp32c3", "esp32s3", "esp32c6", "esp32p4"])
         self.assertEqual([chip_of(uf2(n)) for n in (0xe48bff56, 0xe48bff59)], ["rp2040", "rp2350"])
         for head in (esp(999), uf2(1), bytes(32), b"\xe9", b""):
             self.assertIsNone(chip_of(head))

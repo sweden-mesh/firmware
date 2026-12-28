@@ -43,7 +43,7 @@ REPOS = ["sweden-mesh/MeshCore-lou-core", "sweden-mesh/MeshCore-lou-observer",
          "sweden-mesh/MeshCore-lou-gdpr", OLD_REPO]
 REVISION = re.compile(r"-lou-(\d+(?:rc\d*)?)$")
 NAME = re.compile(
-    r"^(?P<board>.+?)-(?P<mcu>esp32s3|esp32c6|esp32c3|esp32|nrf52840|rp2040|stm32\w*)"
+    r"^(?P<board>.+?)-(?P<mcu>esp32\w*|nrf52840|rp2040|stm32\w*)"
     r"-v(?P<base_version>\d+\.\d+\.\d+)-(?:lou-(?P<rev>\d+(?:rc\d*)?)-(?P<features>[a-z]+)|ar-(?P<old_rev>\d+))"
     r"-[0-9a-f]+(?P<merged>-merged)?\.(?P<ext>bin|uf2|zip|hex)$")
 
@@ -69,7 +69,7 @@ def get(url):
 
 # The chip id in an ESP app image's header (esp_chip_id_t), and the family id in a UF2 block.
 ESP_CHIPS = {0: "esp32", 2: "esp32s2", 5: "esp32c3", 9: "esp32s3", 12: "esp32c2", 13: "esp32c6",
-             16: "esp32h2", 23: "esp32c5"}
+             16: "esp32h2", 18: "esp32p4", 23: "esp32c5"}
 UF2_FAMILIES = {0xe48bff56: "rp2040", 0xe48bff59: "rp2350", 0xada52840: "nrf52840"}
 
 
