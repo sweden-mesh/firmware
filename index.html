@@ -361,7 +361,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=19"></script>
+<script src="strings.js?v=20"></script>
 <script src="releases.js?v=12"></script>
 
 <script>
@@ -600,6 +600,7 @@ function renderResult(s){
   } else {
     how = `${dfu ? first(dfu, 'how.nrf.page', 'how.nrf.or') : `<p class="hint">${t('how.nopage.board')}</p>`}
       <ol class="how"><li>${t('how.uf2.1')}</li><li>${t('how.uf2.copy')}</li></ol>
+      <p class="hint">${t('how.uf2.current')}</p>
       ${dfu ? `<p class="hint">${t('how.uf2.dfu', {url: dfu.url, size: mb(dfu.size)})}</p>` : ''}
       ${fresh ? `<p class="note">${t('how.uf2.new')}</p>` : ''}`;
   }
