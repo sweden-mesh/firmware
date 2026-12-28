@@ -33,14 +33,15 @@ def sha256(path):
     return h.hexdigest()
 
 
+FLASHED_ESP32 = {"esp32"} | {"esp32" + x for x in ("s2", "s3", "c2", "c3", "c5", "c6", "h2")}
+
+
 def hosted(image):
     """ESP32 app and merged images, nRF52 DFU packages (serial DFU needs the .zip), and the .uf2
-    of RP2040 and RP2350 boards, of every lineage. Not ESP32-P4: the page has never flashed one, so
-    it gives the file and the ordinary tool's steps instead."""
-    if image["mcu"] == "esp32p4":
-        return False
+    of RP2040 and RP2350 boards, of every lineage. An ESP32 that flasher.js (chipName) does not know,
+    today the P4, is not hosted: the page then gives the file and the ordinary tool's steps instead."""
     form = {"nrf52": "zip", "rp2": "uf2"}
-    return image["mcu"].startswith("esp32") or any(image["mcu"].startswith(m) and image["form"] == f for m, f in form.items())
+    return image["mcu"] in FLASHED_ESP32 or any(image["mcu"].startswith(m) and image["form"] == f for m, f in form.items())
 
 
 OLD_REPO = "sweden-mesh/MeshCore-lou"
