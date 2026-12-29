@@ -51,7 +51,7 @@
   // then the program, byte for byte, so the site serves that file alone (host_images.py --once) and the
   // program is cut out of it: `from` is where it starts. Any other image is a file of its own.
   globalThis.servedIn = (release, img) => {
-    const whole = img.form === 'bin' && img.mcu.startsWith('esp32') && (release.images || []).find(i =>
+    const whole = img.mcu.startsWith('esp32') && (release.images || []).find(i =>
       i.form === 'merged' && i.repo === img.repo && lineageOf(i) === lineageOf(img) &&
       i.file === img.file.replace(/\.bin$/, '-merged.bin'));
     return {url: hostedUrl(release, whole || img), from: whole ? 0x10000 : 0};

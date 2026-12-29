@@ -4,11 +4,13 @@ pre-release, lou-20rc), and that is never the feature code rc, which is its own 
 
     python3 tools/test_build_index.py
 """
+import contextlib
+import io
 import re
 import unittest
 from pathlib import Path
 
-from build_index import NAME, OLD_REPO, REPOS, build, chip_of, chips_read, exact_mcus, image
+from build_index import NAME, OLD_REPO, REPOS, build, chip_of, chips_read, exact_mcus, image, images_of
 
 HEAD = "Heltec_v3_repeater_observer_mqtt-esp32s3-v1.18.0-"
 
@@ -44,6 +46,23 @@ class Names(unittest.TestCase):
 
     def test_old_names_carry_every_feature(self):
         self.assertEqual(parse("Heltec_v3_repeater_observer_mqtt-esp32s3-v1.17.1-ar-14-ac8f1a6.bin")["features"], "arrc")
+
+    def test_the_pico_2s_chip_is_known(self):
+        got = parse("Pico2W_repeater-rp2350-v1.19.0-lou-24-asarrc-2368e57.uf2")
+        self.assertEqual([got[k] for k in ("hw", "type", "mcu", "form", "features")],
+                         ["Pico2W", "repeater", "rp2350", "uf2", "asarrc"])
+
+    def test_a_firmware_file_that_is_not_understood_is_named_in_the_run(self):
+        names = ["Pico2W_repeater-rp2350-v1.19.0-lou-24-asarrc-2368e57.uf2",
+                 "New_repeater-newchip9-v1.19.0-lou-24-asarrc-2368e57.bin",
+                 "Heltec_v3_repeater-arrc.json", "SHA256SUMS", "firmware-index.json"]
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            got = images_of("r/x", {"tag_name": "v1", "assets": [
+                {"name": n, "browser_download_url": "u", "size": 1, "digest": "sha256:ab"} for n in names]})
+        self.assertEqual([i["file"] for i in got], names[:1])
+        self.assertEqual(err.getvalue().splitlines(),
+                         ["::warning::r/x v1: not on the page, name not understood: " + names[1]])
 
 
 class Companions(unittest.TestCase):

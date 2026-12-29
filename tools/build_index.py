@@ -43,7 +43,7 @@ REPOS = ["sweden-mesh/MeshCore-lou-core", "sweden-mesh/MeshCore-lou-observer",
          "sweden-mesh/MeshCore-lou-gdpr", OLD_REPO]
 REVISION = re.compile(r"-lou-(\d+(?:rc\d*)?)$")
 NAME = re.compile(
-    r"^(?P<board>.+?)-(?P<mcu>esp32\w*|nrf52840|rp2040|stm32\w*)"
+    r"^(?P<board>.+?)-(?P<mcu>esp32\w*|nrf52840|rp2040|rp2350|stm32\w*)"
     r"-v(?P<base_version>\d+\.\d+\.\d+)-(?:lou-(?P<rev>\d+(?:rc\d*)?)-(?P<features>[a-z]+)|ar-(?P<old_rev>\d+))"
     r"-[0-9a-f]+(?P<merged>-merged)?\.(?P<ext>bin|uf2|zip|hex)$")
 
@@ -168,6 +168,20 @@ def repo_lineage(repo):
     return m[1] if m else None
 
 
+def images_of(repo, release):
+    """The release's images. A firmware file whose name is not understood is left out, and the
+    workflow run says so: a new chip's boards were missing from the page without a word."""
+    images = []
+    for asset in release["assets"]:
+        i = image(asset)
+        if i:
+            images.append(i)
+        elif re.search(r"-lou-\d.*\.(bin|uf2|zip|hex)$", asset["name"]):
+            print(f"::warning::{repo} {release['tag_name']}: not on the page, name not understood: {asset['name']}",
+                  file=sys.stderr)
+    return images
+
+
 def releases_of(repo, get_json):
     """Every release of repo that is not a draft, all pages; [] for a repository with none."""
     out, page = [], 1
@@ -208,7 +222,7 @@ def build(repos, get_json, read=read_head, known=None):
     groups = {}
     for repo in repos:
         for r in releases_of(repo, get_json):
-            images = read_chips(exact_mcus([i for i in map(image, r["assets"]) if i]), known, read)
+            images = read_chips(exact_mcus(images_of(repo, r)), known, read)
             if not images:
                 continue   # a pointer release: manifests only
             lineage = release_lineage(repo, r, get_json)
