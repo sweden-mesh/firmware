@@ -146,51 +146,70 @@ class Site(unittest.TestCase):
             self.host(index, {"core/v1.18.9-lou-24/c.bin": b"c", "observer/v1.19.0-lou-24/o.bin": b"o"})
         self.assertIn("two images at one path", str(e.exception))
 
-    def once(self, files, listed=None, limit=None):
-        """--once on a site that holds `files`; gives what is left, or raises SystemExit."""
+    def once(self, files, limit=None, mode="--once"):
+        """--once or --fits on a site that holds `files`; gives what is left and hosted.json's paths, or raises."""
         index = {"repo": OLD, "releases": [{"tag": "v1-lou-25", "images": [
             {**row(Path(p).name, OBS if "observer" in p else CORE, "observer" if "observer" in p else "core",
                    mcu="nrf52840" if p.endswith("zip") else "esp32s3",
                    form="zip" if p.endswith("zip") else "merged" if "-merged" in p else "bin"), "path": p}
-            for p in (listed or files) if p.startswith("fw/")]}]}
+            for p in files if p.startswith("fw/")]}]}
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp) / "site"
             for rel, data in files.items():
                 (site / rel).parent.mkdir(parents=True, exist_ok=True)
                 (site / rel).write_bytes(data)
             (Path(tmp) / "index.json").write_text(json.dumps(index))
-            sys.argv = ["host_images.py", "--once", str(Path(tmp) / "index.json"), "v1-lou-25", str(site)]
+            (site / "fw/hosted.json").write_text(json.dumps({"tag": "t", "images": [
+                {"path": i["path"]} for i in index["releases"][0]["images"]]}))
+            sys.argv = ["host_images.py", mode, str(Path(tmp) / "index.json"), "v1-lou-25", str(site)]
             with contextlib.redirect_stdout(io.StringIO()), \
                     unittest.mock.patch.object(host_images, "LIMIT", limit or host_images.LIMIT):
                 host_images.main()
-            return sorted(str(p.relative_to(site)) for p in site.rglob("*") if p.is_file())
+            rows = json.loads((site / "fw/hosted.json").read_text())
+            self.assertEqual(rows["tag"], "t")
+            (site / "fw/hosted.json").unlink()
+            return (sorted(str(p.relative_to(site)) for p in site.rglob("*") if p.is_file()),
+                    sorted(i["path"] for i in rows["images"]))
+
+    SITE = {"index.html": b"page", "fw/core/a.bin": b"core", "fw/core/a-merged.bin": b"h" * 0x10000 + b"core",
+            "fw/observer/a.bin": b"obs", "fw/observer/a-merged.bin": b"h" * 0x10000 + b"obs",
+            "fw/core/alone.bin": b"no merged file", "fw/core/n.zip": b"nrf"}
 
     def test_a_program_is_served_from_its_merged_file(self):
-        head = b"h" * 0x10000
-        left = self.once({"index.html": b"page", "fw/core/a.bin": b"core", "fw/core/a-merged.bin": head + b"core",
-                          "fw/observer/a.bin": b"obs", "fw/observer/a-merged.bin": head + b"obs",
-                          "fw/core/alone.bin": b"no merged file", "fw/core/n.zip": b"nrf"})
-        self.assertEqual(left, ["fw/core/a-merged.bin", "fw/core/alone.bin", "fw/core/n.zip",
-                                "fw/observer/a-merged.bin", "index.html"])
+        kept = ["fw/core/a-merged.bin", "fw/core/alone.bin", "fw/core/n.zip", "fw/observer/a-merged.bin"]
+        self.assertEqual(self.once(self.SITE), (kept + ["index.html"], kept))
+
+    def test_fits_says_the_same_and_changes_nothing(self):
+        images = sorted(p for p in self.SITE if p.startswith("fw/"))
+        self.assertEqual(self.once(self.SITE, mode="--fits"), (sorted(self.SITE), images))
 
     def test_a_program_that_is_not_the_end_of_its_merged_file_stops_the_build(self):
         for merged in (b"h" * 0x10000 + b"other", b"h" * 0xffff + b"core", b"core"):
-            with self.assertRaises(SystemExit) as e:
-                self.once({"fw/core/a.bin": b"core", "fw/core/a-merged.bin": merged})
-            self.assertIn("not the end of its merged file: fw/core/a.bin", str(e.exception))
+            for mode in ("--fits", "--once"):
+                with self.assertRaises(SystemExit) as e:
+                    self.once({"fw/core/a.bin": b"core", "fw/core/a-merged.bin": merged}, mode=mode)
+                self.assertIn("not the end of its merged file: fw/core/a.bin", str(e.exception))
 
     def test_a_site_over_the_limit_stops_the_build(self):
-        files = {"index.html": b"12345", "fw/core/a.zip": b"12345"}
-        self.assertEqual(len(self.once(files, limit=10)), 2)
-        with self.assertRaises(SystemExit) as e:
-            self.once(files, limit=9)
-        self.assertIn("GitHub Pages allows 1 GB", str(e.exception))
+        # The size that counts is without the programs: 4 + 0x10004 + 0x10003 + 14 + 3, and hosted.json's own.
+        rows = len(json.dumps({"tag": "t", "images": [{"path": p} for p in self.SITE if p.startswith("fw/")]}))
+        size = sum(len(d) for p, d in self.SITE.items() if p not in ("fw/core/a.bin", "fw/observer/a.bin")) + rows
+        for mode in ("--fits", "--once"):
+            self.once(self.SITE, limit=size, mode=mode)
+            with self.assertRaises(SystemExit) as e:
+                self.once(self.SITE, limit=size - 1, mode=mode)
+            self.assertIn("GitHub Pages allows 1 GB", str(e.exception))
         self.assertLess(host_images.LIMIT, 1_000_000_000)
 
-    def test_the_deploy_does_it_after_the_upload_to_r2_and_before_the_pages_artifact(self):
-        text = (Path(__file__).parent.parent / ".github/workflows/deploy.yml").read_text()
-        order = [text.index(x) for x in ("aws s3 sync", "host_images.py --once", "upload-pages-artifact@")]
-        self.assertEqual(order, sorted(order))
+    def test_the_deploy_checks_before_the_upload_to_r2_and_takes_away_after_it(self):
+        lines = [l.strip().removeprefix("run: ") for l in
+                 (Path(__file__).parent.parent / ".github/workflows/deploy.yml").read_text().splitlines()]
+        end = ' index.json "${{ steps.release.outputs.tag }}" _site'
+        upload = next(n for n, l in enumerate(lines) if l.startswith("aws s3 cp _site/fw/hosted.json"))
+        self.assertLess(lines.index("python3 tools/host_images.py --fits" + end), upload)
+        once = lines.index("python3 tools/host_images.py --once" + end)
+        self.assertLess(upload, once)
+        self.assertLess(once, next(n for n, l in enumerate(lines) if "upload-pages-artifact@" in l))
 
 
 if __name__ == "__main__":

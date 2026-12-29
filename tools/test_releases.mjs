@@ -4,6 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../releases.js';
 import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 
 const {offered, imageCode, resolve, lineageOf, lineageImages, repeaterLineages, notesUrl, hostedUrl, servedIn} = globalThis;
 const rel = (tag, published, more = {}) => ({tag, published, prerelease: false, images: [], ...more});
@@ -141,6 +143,24 @@ test('an ESP32 program is cut out of its merged file, every other image is a fil
   assert.deepEqual(servedIn(release([img, {...whole, lineage: 'gdpr'}]), img), own);
   assert.deepEqual(servedIn(release([img, {...whole, repo: 'other'}]), img), own);
   assert.deepEqual(servedIn(release([img, {...whole, file: 'b-merged.bin'}]), img), own);
+  // only an ESP32 has such a pair, whatever the names say
+  assert.deepEqual(servedIn(release([{...img, mcu: 'rp2350'}, whole]), {...img, mcu: 'rp2350'}), own);
   const nrf = {...img, file: 'a.zip', form: 'zip', mcu: 'nrf52840', path: 'fw/core/a.zip'};
   assert.deepEqual(servedIn(release([nrf, whole]), nrf), {url: nrf.path, from: 0});
+});
+
+test('the page asks for no file that the deploy takes away, and the flash button uses servedIn', () => {
+  // the same rule twice: tools/host_images.py twice() and servedIn(). Here on every image of the fixture.
+  const gone = new Set(JSON.parse(execFileSync('python3', ['-c',
+    'import json, sys; sys.path.insert(0, sys.argv[1]); from host_images import twice; ' +
+    'print(json.dumps([p for p, _ in twice(json.load(open(sys.argv[2])), sys.argv[3])]))',
+    fileURLToPath(new URL('.', import.meta.url)), fileURLToPath(new URL('fixtures/index-lineages.json', import.meta.url)), lou24.tag],
+    {encoding: 'utf8'})));
+  assert.ok(gone.size >= 3);
+  for (const img of lou24.images.filter(i => hostedUrl(lou24, i))){
+    const {url, from} = servedIn(lou24, img);
+    assert.ok(!gone.has(url), url);
+    assert.equal(from > 0, gone.has(img.path), img.file);
+  }
+  assert.match(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /img, \.\.\.servedIn\(release, img\), t,/);
 });

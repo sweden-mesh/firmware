@@ -38,7 +38,8 @@ board has images for in index.json can be chosen; the rest says why not (`resolv
   (`lou-20rc`) against the feature code `rc`: `python3 tools/test_build_index.py`; and the index over several repositories (L24-45): a revision grouped over the lineages, a pointer release skipped, a repository with no releases, the lineage from a release's firmware-index.json.
 - `tools/host_images.py` — copies the hosted release's ESP32 images and nRF52 DFU `.zip`s into
   the site, each checked against its sha256, and writes `fw/hosted.json` (tag, old folder, one row per
-  image with its `lineage`, `repo` and `path`) for the regional sites' flashers.
+  image with its `lineage`, `repo` and `path`) for the regional sites' flashers. `--once` then takes
+  away each ESP32 program that its `-merged.bin` also holds; `--fits` checks that, and the size, first.
 - `tools/test_flasher.mjs` — checks the flasher's chip, partition-table and checksum logic:
   `node tools/test_flasher.mjs [<a -merged.bin>]` (without one, a made 16 MB table).
 - `tools/test_flash_update.mjs` — runs a whole update and a new install against a fake board:
@@ -87,7 +88,8 @@ English `?lang=en#f=obs,ar,rc&install=new&hw=heltec_v4`.
 
 GitHub Pages, source "GitHub Actions" (Settings → Pages). `deploy.yml` builds the site from the
 page, `index.json`, `strings.js`, `releases.js`, `flasher.js`, `vendor/` and the hosted release's ESP32 images, `.bin` and
-`-merged.bin` (284 files, 449 MB at lou-15; 322 files, 381 MB at lou-22). An image of the old repository
+`-merged.bin` (422 files, 556 MB at lou-24). R2 gets them all. On Pages, which allows 1 GB, an ESP32 program is
+served only inside its `-merged.bin`, from byte 0x10000, and the page cuts it out (314 MB at lou-24). An image of the old repository
 MeshCore-lou is under `fw/<tag>/`, where every link made before the lineages points; an image of
 MeshCore-lou-core, -observer or -gdpr under `fw/<lineage>/<tag>/`, since the Observer and gdpr files
 share names (L24-57). index.json gives each hosted image its `path`. GitHub's release downloads

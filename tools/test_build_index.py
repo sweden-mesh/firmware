@@ -55,7 +55,7 @@ class Names(unittest.TestCase):
     def test_a_firmware_file_that_is_not_understood_is_named_in_the_run(self):
         names = ["Pico2W_repeater-rp2350-v1.19.0-lou-24-asarrc-2368e57.uf2",
                  "New_repeater-newchip9-v1.19.0-lou-24-asarrc-2368e57.bin",
-                 "Heltec_v3_repeater-arrc.json", "SHA256SUMS", "firmware-index.json"]
+                 "Heltec_v3_repeater-esp32s3-v1.19.0-lou-24-asarrc-2368e57.json", "SHA256SUMS", "firmware-index.json"]
         err = io.StringIO()
         with contextlib.redirect_stderr(err):
             got = images_of("r/x", {"tag_name": "v1", "assets": [
