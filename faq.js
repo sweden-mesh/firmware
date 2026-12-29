@@ -59,7 +59,7 @@ globalThis.FAQ = {
     {
      "id": "hw-9",
      "q": "Can I have lou without auto-reply, remote control and auto-scope?",
-     "a": "Yes, from lou-25: untick all three on this page. The file, <code>base</code>, is MeshCore or the Observer with lou's corrections, battery protection and radio watchdog. On nRF52 boards it also protects the settings during a power cut, and the Observer file updates itself over Wi-Fi with signed updates. If you want one of the three later, flash the full file as an update: the settings stay, and each feature is off until you switch it on."
+     "a": "Yes, from lou-25: untick all three on this page. The file, <code>base</code>, is MeshCore or the Observer with lou's corrections, battery protection and radio watchdog. On nRF52 boards it also protects the settings during a power cut, and the Observer file updates itself over Wi-Fi with signed updates. If you want one of the three later, flash the full file as an update: the settings stay. A feature you have not used before is off until you switch it on; one you have used comes back as you left it."
     },
     {
      "id": "hw-2",
@@ -656,7 +656,7 @@ globalThis.FAQ = {
     {
      "id": "hw-9",
      "q": "Kan jag få lou utan autosvar, fjärrstyrning och auto-scope?",
-     "a": "Ja, från lou-25: avmarkera alla tre på den här sidan. Filen, <code>base</code>, är MeshCore eller Observer med lou:s rättningar, batteriskydd och radiovakt. På kort med nRF52 skyddar den också inställningarna vid strömavbrott, och Observer-filen uppdaterar sig själv över wifi med signerade uppdateringar. Vill du ha någon av de tre senare flashar du den fullständiga filen som en uppdatering: inställningarna blir kvar, och varje funktion är avstängd tills du slår på den."
+     "a": "Ja, från lou-25: avmarkera alla tre på den här sidan. Filen, <code>base</code>, är MeshCore eller Observer med lou:s rättningar, batteriskydd och radiovakt. På kort med nRF52 skyddar den också inställningarna vid strömavbrott, och Observer-filen uppdaterar sig själv över wifi med signerade uppdateringar. Vill du ha någon av de tre senare flashar du den fullständiga filen som en uppdatering: inställningarna blir kvar. En funktion du inte har använt förut är avstängd tills du slår på den; en du har använt kommer tillbaka som du lämnade den."
     },
     {
      "id": "hw-2",
