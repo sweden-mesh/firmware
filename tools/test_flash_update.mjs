@@ -110,3 +110,18 @@ test('a new install erases everything and writes at 0x0', async () => {
   assert.deepEqual(b.writes, [[0, 5000]]);
   assert.ok(all(b.flash.subarray(5000), 0xff));
 });
+
+test('an update from the merged file writes the program alone, and its checksum is the program\'s', async () => {
+  const program = new Uint8Array(5000).map((_, i) => i * 7), whole = new Uint8Array(0x10000 + 5000).fill(0xee);
+  whole.set(program, 0x10000);
+  globalThis.fetch = async () => new Response(whole);
+  const go = async (b, sum) => flash({port: {board: b}, img: {mcu: 'esp32', sha256: sum}, url: 'x', from: 0x10000, fresh: false, t,
+                                      onStep(){}, onProgress(){}, onLog(){}});
+  const b = board('ESP32');
+  await go(b, await sha256(program));
+  assert.deepEqual(b.writes, [[0x10000, 5000], [0xe000, 0x2000]]);
+  assert.deepEqual(b.flash.slice(0x10000, 0x10000 + 5000), program);
+  const other = board('ESP32');
+  await assert.rejects(go(other, await sha256(whole)), {message: t('fl.sha')});
+  assert.equal(other.writes, null);
+});

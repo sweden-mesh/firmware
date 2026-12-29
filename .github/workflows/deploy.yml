@@ -94,6 +94,10 @@ jobs:
           aws s3 cp _site/fw/hosted.json s3://meshcore-fw/fw/hosted.json --endpoint-url "$ep" \
             --cache-control 'public, max-age=300' --content-type application/json
 
+      # After the upload: the regional flashers read both files of an ESP32 image from R2.
+      - name: Serve each program once, and stop if the site is too big
+        run: python3 tools/host_images.py --once index.json "${{ steps.release.outputs.tag }}" _site
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

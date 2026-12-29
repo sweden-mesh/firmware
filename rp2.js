@@ -4,7 +4,7 @@
 //
 // The restart is arduino-pico's (cores/rp2040/SerialUSB.cpp): 1200 baud, then DTR low.
 
-import {fetchImage} from './flasher.js?v=5';
+import {fetchImage} from './flasher.js?v=6';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const LEAVES_MS = 20_000, OPEN_MS = 10_000, SAVE_MS = 180_000;

@@ -4,6 +4,7 @@ index.json, and write fw/hosted.json for the regional sites' flashers.
 
     python3 tools/host_images.py index.json <tag> <downloaded dir> <site dir>
     python3 tools/host_images.py --list index.json <tag>    (repo, tag and file to download, tab-separated, one a line)
+    python3 tools/host_images.py --once index.json <tag> <site dir>
 
 Every ESP32 image, nRF52 .zip and RP2040/RP2350 .uf2 index.json lists for <tag> must be in <downloaded dir> with
 the sha256 GitHub reported for it; the first missing or different file stops the build, so the
@@ -17,6 +18,11 @@ under the same paths, without the leading fw/.
 folder (`base`), and one row per image (hw, base, features, mcu, form, file, size, sha256,
 lineage, repo, path), without the GitHub URLs, which a page cannot read anyway. A flasher from
 before the lineages reads `base` + `file`, which is the image's path for the old repository.
+
+--once makes a finished <site dir> fit in GitHub Pages' 1 GB. An ESP32 `-merged` file is 64 kB of
+bootloader and table and then the program, byte for byte, so the program's own file is taken away
+and the page cuts it out of the other (servedIn in releases.js). It stops if one is not so, or if
+the site is over LIMIT afterwards. Run it after the upload to R2, whose flashers read both files.
 """
 import hashlib
 import json
@@ -82,7 +88,34 @@ def downloads(index, tag):
         yield repo, own, i["file"], i.get("path") or hosted_path(i, own)
 
 
+APP0 = 0x10000   # as in flasher.js: where the program starts in a merged file
+LIMIT = 900_000_000   # bytes; GitHub Pages allows 1 GB
+
+
+def serve_once(index, tag, site):
+    paths = {(i.get("repo"), lineage(i), i["file"]): rel
+             for i, (_, _, _, rel) in zip(hosted_images(index, tag), downloads(index, tag))}
+    dropped = 0
+    for (repo, lin, file), rel in paths.items():
+        whole = paths.get((repo, lin, file.removesuffix(".bin") + "-merged.bin"))
+        if not whole:
+            continue
+        app, merged = site / rel, site / whole
+        if merged.read_bytes()[APP0:] != app.read_bytes():
+            sys.exit(f"the program is not the end of its merged file: {rel}")
+        app.unlink()
+        dropped += 1
+    size = sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
+    print(f"{dropped} programs served from their merged file, the site is {size / 1e6:.0f} MB")
+    if size > LIMIT:
+        sys.exit(f"the site is {size / 1e6:.0f} MB, over {LIMIT / 1e6:.0f}: GitHub Pages allows 1 GB. "
+                 "Host fewer images (hosted() in tools/host_images.py)")
+
+
 def main():
+    if sys.argv[1] == "--once":
+        serve_once(json.load(open(sys.argv[2])), sys.argv[3], Path(sys.argv[4]))
+        return
     if sys.argv[1] == "--list":
         # The download takes its names from here, so it fetches exactly what the check
         # below wants. A name pattern missed lou-22's companions (no chip in their names).

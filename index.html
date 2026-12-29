@@ -676,16 +676,16 @@ async function startFlash(img, fresh){
   log.textContent = '';
   let sure = true;
   try {
-    const common = {port, img, url: hostedUrl(release, img), t,
+    const common = {port, img, ...servedIn(release, img), t,
       onStep: t => { step.textContent = t; log.textContent += t + '\n'; }, onProgress: f => bar.value = f};
     if (img.mcu.startsWith('nrf52')){
-      const {flashNrf52} = await import('./nrf52.js?v=1');
+      const {flashNrf52} = await import('./nrf52.js?v=2');
       await flashNrf52({...common, inBoot: $('flash-inboot').checked, askAgain: () => askAgain($('flash-again'))});
     } else if (rp){
-      const {flashRp2} = await import('./rp2.js?v=1');
+      const {flashRp2} = await import('./rp2.js?v=2');
       sure = await flashRp2({...common, askDrive: async () => drive || askAgain($('flash-again'), pickDrive)});
     } else {
-      const {flash} = await import('./flasher.js?v=5');
+      const {flash} = await import('./flasher.js?v=6');
       await flash({...common, fresh, onLog: l => log.textContent += l + '\n'});
     }
     step.textContent = t(sure ? 'res.flash.done' : 'fl.rp.see');

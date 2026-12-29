@@ -57,12 +57,13 @@ export async function sha256(bytes){
   return Array.from(d, b => b.toString(16).padStart(2, '0')).join('');
 }
 
-export async function fetchImage(url, expected, onStep, t){
+// `from`: where the image starts in the file, for a program cut out of its `-merged` file.
+export async function fetchImage(url, expected, onStep, t, from = 0){
   onStep(t('fl.fetch'));
   const lost = () => { throw new Error(t('fl.fetch.fail', {status: 'offline'})); };
   const r = await fetch(url, {cache: 'no-cache'}).catch(lost);
   if (!r.ok) throw new Error(t('fl.fetch.fail', {status: r.status}));
-  const bytes = new Uint8Array(await r.arrayBuffer().catch(lost));
+  const bytes = new Uint8Array(await r.arrayBuffer().catch(lost)).slice(from);
   onStep(t('fl.check'));
   if (await sha256(bytes) !== expected) throw new Error(t('fl.sha'));
   return bytes;
@@ -71,10 +72,10 @@ export async function fetchImage(url, expected, onStep, t){
 // Flashes `img` (a row of index.json) from `url`. `fresh` is a new install. `port` comes
 // from navigator.serial.requestPort(), which must be called from the click itself.
 // onStep(text), onProgress(fraction), onLog(line); t(key, vars) gives the page's text for a key.
-export async function flash({port, img, url, fresh, onStep, onProgress, onLog, t}){
+export async function flash({port, img, url, from = 0, fresh, onStep, onProgress, onLog, t}){
   const {ESPLoader, Transport} = await import(ESPTOOL);
   const want = chipName(img.mcu);
-  const image = await fetchImage(url, img.sha256, onStep, t);
+  const image = await fetchImage(url, img.sha256, onStep, t, from);
   const terminal = {clean(){}, writeLine: l => onLog(l), write: l => onLog(l)};
   const transport = new Transport(port, false);
   try {

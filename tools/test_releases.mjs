@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import '../releases.js';
 import {readFileSync} from 'node:fs';
 
-const {offered, imageCode, resolve, lineageOf, lineageImages, repeaterLineages, notesUrl, hostedUrl} = globalThis;
+const {offered, imageCode, resolve, lineageOf, lineageImages, repeaterLineages, notesUrl, hostedUrl, servedIn} = globalThis;
 const rel = (tag, published, more = {}) => ({tag, published, prerelease: false, images: [], ...more});
 const pre = (tag, published) => rel(tag, published, {prerelease: true});
 const tags = list => list.map(r => r.tag);
@@ -123,4 +123,24 @@ test('an index from before the repositories flashes from the release folder, as 
   const old = {tag: 'v1.19.0-lou-22', hosted: 'fw/v1.19.0-lou-22/'};
   assert.equal(hostedUrl(old, {file: 'a.bin', base: 'observer'}), 'fw/v1.19.0-lou-22/a.bin');
   assert.equal(hostedUrl({...old, hosted: null}, {file: 'a.bin'}), null);
+});
+
+test('an ESP32 program is cut out of its merged file, every other image is a file of its own', () => {
+  for (const lineage of ['core', 'observer', 'gdpr']){
+    const at = form => servedIn(lou24, file(lou24, lineage, 'Heltec_v3', form));
+    assert.equal(at('bin').url, hostedUrl(lou24, file(lou24, lineage, 'Heltec_v3', 'merged')));
+    assert.equal(at('bin').from, 0x10000);
+    assert.deepEqual(at('merged'), {url: at('bin').url, from: 0});
+  }
+  const img = {file: 'a.bin', form: 'bin', mcu: 'esp32s3', repo: 'r', lineage: 'core', path: 'fw/core/a.bin'};
+  const whole = {...img, file: 'a-merged.bin', form: 'merged', path: 'fw/core/a-merged.bin'};
+  const release = images => ({hosted: 'fw/x/', images});
+  const own = {url: 'fw/core/a.bin', from: 0};
+  assert.deepEqual(servedIn(release([img, whole]), img), {url: whole.path, from: 0x10000});
+  assert.deepEqual(servedIn(release([img]), img), own);
+  assert.deepEqual(servedIn(release([img, {...whole, lineage: 'gdpr'}]), img), own);
+  assert.deepEqual(servedIn(release([img, {...whole, repo: 'other'}]), img), own);
+  assert.deepEqual(servedIn(release([img, {...whole, file: 'b-merged.bin'}]), img), own);
+  const nrf = {...img, file: 'a.zip', form: 'zip', mcu: 'nrf52840', path: 'fw/core/a.zip'};
+  assert.deepEqual(servedIn(release([nrf, whole]), nrf), {url: nrf.path, from: 0});
 });
