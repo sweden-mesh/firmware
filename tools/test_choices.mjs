@@ -136,3 +136,30 @@ test('no release: nothing to choose and no error', () => {
   const r = at(null, 'RAK_4631', ['ar']);
   assert.deepEqual([r.hw, r.boards, r.fits, r.choices], ['', [], false, []]);
 });
+
+// A made-up lou-25: every board also has base, the file with none of the three features (LOU-BASE-3).
+const lou25 = {tag: 'v1.19.0-lou-25', images: [...lou24.images, ...[...new Set(lou24.images.filter(i => i.base !== 'companion')
+  .map(i => [i.hw, i.lineage, i.mcu].join(' ')))].flatMap(k => { const [hw, lin, mcu] = k.split(' '); return rows(hw, lin, mcu, ['bin'], ['base']); })]};
+
+test('nothing ticked gives the file without the features, on every board and base firmware that has one', () => {
+  for (const {hw, lineage} of lou25.images.filter(i => i.features === 'base')){
+    const r = at(lou25, hw, [], lineage);
+    assert.deepEqual([r.plain, r.image, r.code, r.fits], [true, 'base', '', true], hw + ' ' + lineage);
+    assert.ok(r.images.some(i => i.features === r.image), hw);
+  }
+  // before lou-25 there is none, and the page leads to the firmware it is built on
+  assert.deepEqual([at(lou24, 'RAK_4631', []).plain, at(lou24, 'RAK_4631', []).image], [false, '']);
+  assert.equal(at(lou25, 'Xiao_C3', [], 'core', 'companion').plain, undefined);
+});
+
+test('the letters of base are no features: a ticked feature never gives the base file', () => {
+  assert.deepEqual(featuresOf('base'), []);
+  for (const hw of new Set(lou25.images.filter(i => i.base !== 'companion').map(i => i.hw))) for (const f of ALL.slice(1)){
+    const a = at(lou24, hw, f), b = at(lou25, hw, f);
+    assert.notEqual(b.image, 'base', hw + ' ' + f);
+    assert.deepEqual([b.image, b.fits, b.choices, b.most, b.split, states(b)], [a.image, a.fits, a.choices, a.most, a.split, states(a)], hw + ' ' + f);
+  }
+  // auto-scope ticked where only base and another feature exist: no file, and it says so
+  const odd = {tag: 'x', images: rows('B', 'core', 'esp32c3', ['bin'], ['base', 'ar'])};
+  assert.deepEqual([at(odd, 'B', ['as']).fits, at(odd, 'B', ['as']).image], [false, null]);
+});

@@ -57,6 +57,11 @@ globalThis.FAQ = {
      "a": "<code>ar</code> is auto-reply, <code>rc</code> is remote control and <code>arrc</code> is both. From lou-22 there is also <code>as</code>, auto-scope, and every board gets one file with all three, <code>asarrc</code>, each part off until you switch it on; the four smallest boards (RAK3x72, Tiny Relay, Wio-E5, Wio-E5 mini) get <code>asar</code> and <code>asrc</code>, since all three do not fit. The code is in the file name and in what <code>ver</code> prints, for example <code>esp32s3-v1.19.0-lou-22-asarrc-&lt;hash&gt;</code>."
     },
     {
+     "id": "hw-9",
+     "q": "Can I have lou without auto-reply, remote control and auto-scope?",
+     "a": "Yes, from lou-25: untick all three on this page. The file, <code>base</code>, is MeshCore or the Observer with lou's corrections, battery protection and radio watchdog. On nRF52 boards it also protects the settings during a power cut, and the Observer file updates itself over Wi-Fi with signed updates. If you want one of the three later, flash the full file as an update: the settings stay, and each feature is off until you switch it on."
+    },
+    {
      "id": "hw-2",
      "q": "Which image is right for my board?",
      "a": "Let the picker choose: node type, your hardware, base firmware, features, and update or new install give one file. Once you have chosen a board, it offers only what that board has. A board with Wi-Fi can become an Observer node, and any supported board can become a node without Wi-Fi."
@@ -647,6 +652,11 @@ globalThis.FAQ = {
      "id": "hw-1",
      "q": "Vad betyder <code>ar</code>, <code>rc</code> och <code>arrc</code>?",
      "a": "<code>ar</code> är autosvar, <code>rc</code> är fjärrstyrning och <code>arrc</code> är båda. Från lou-22 finns också <code>as</code>, auto-scope, och varje kort får en fil med alla tre, <code>asarrc</code>, där varje del är avstängd tills du slår på den; de fyra minsta korten (RAK3x72, Tiny Relay, Wio-E5, Wio-E5 mini) får <code>asar</code> och <code>asrc</code>, eftersom alla tre inte får plats. Koden står i filnamnet och i det <code>ver</code> skriver ut, till exempel <code>esp32s3-v1.19.0-lou-22-asarrc-&lt;hash&gt;</code>."
+    },
+    {
+     "id": "hw-9",
+     "q": "Kan jag få lou utan autosvar, fjärrstyrning och auto-scope?",
+     "a": "Ja, från lou-25: avmarkera alla tre på den här sidan. Filen, <code>base</code>, är MeshCore eller Observer med lou:s rättningar, batteriskydd och radiovakt. På kort med nRF52 skyddar den också inställningarna vid strömavbrott, och Observer-filen uppdaterar sig själv över wifi med signerade uppdateringar. Vill du ha någon av de tre senare flashar du den fullständiga filen som en uppdatering: inställningarna blir kvar, och varje funktion är avstängd tills du slår på den."
     },
     {
      "id": "hw-2",

@@ -361,8 +361,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.88rem;col
   <div class="wrap"><span data-i18n="footer"></span> <span id="gen"></span></div>
 </footer>
 
-<script src="strings.js?v=20"></script>
-<script src="releases.js?v=12"></script>
+<script src="strings.js?v=21"></script>
+<script src="releases.js?v=13"></script>
 
 <script>
 const INDEX = 'index.json';
@@ -563,7 +563,7 @@ function renderResult(s){
   writeHash(s);
   const out = $('out'), {base, lineage, code, image, images, hw} = s;
   if (!release){ out.innerHTML = `<div class="result neutral"><p class="meta" style="margin:0">${t('load.none')}</p></div>`; return; }
-  if (!code){
+  if (!code && !s.plain){
     out.innerHTML = lineage === 'gdpr' ? onward(t('res.onward.gdpr'), GDPR_HOME, 'MeshCore-observer-gdpr')
       : lineage === 'observer' ? onward(t('res.onward.obs'), OBSERVER_HOME, t('res.onward.obs.link'))
       : onward(t('res.onward.stock'), STOCK_FLASHER, t('res.onward.stock.link'));
@@ -606,7 +606,7 @@ function renderResult(s){
   }
   const usb = esp || rp ? img : dfu;   // what the page writes over USB: an nRF52 board takes the DFU package
   out.innerHTML = `<div class="result">
-    <h3>${pretty(hw)}: ${t('res.' + code)}${LINEAGE_NAME[lineage] && base !== 'companion' ? ', ' + LINEAGE_NAME[lineage] : ''}</h3>
+    <h3>${pretty(hw)}: ${t('res.' + (s.plain ? 'base' : code))}${LINEAGE_NAME[lineage] && base !== 'companion' ? ', ' + LINEAGE_NAME[lineage] : ''}</h3>
     <p class="meta">${release.tag} · ${t(fresh ? 'res.new' : 'res.update')} · <a href="${notesUrl(release, img)}">${t('res.notes')}</a></p>
     ${fileHolds(s)}${leftOutPart({t, parts: img.left_out})}
     ${canFlash(usb) ? `<div class="flash"><button type="button" class="btn btn-main" id="flash-btn">${t('res.flash')}</button>
@@ -622,8 +622,10 @@ function renderResult(s){
 }
 
 // What the file has beyond the ticked features, and, on a board where all do not fit, what it lacks.
-function fileHolds({base, code, image, split}){
+function fileHolds({base, code, image, split, plain}){
   if (base === 'companion') return '';
+  if (plain) return `<p class="hint holds">${t(base === 'observer' ? 'res.base.obs' : 'res.base.core')}</p>
+    ${base === 'observer' ? '' : `<p class="hint holds">${t('res.base.stock', {url: STOCK_FLASHER})}</p>`}`;
   const has = featuresOf(image), extra = has.filter(f => !code.includes(f));
   const lacks = split ? ['as', 'ar', 'rc'].filter(f => !has.includes(f)) : [];
   const on = {as: 'region client-default &lt;region&gt;', ar: 'set autoreply on', rc: `set ${cmdName()} on`};
@@ -707,9 +709,10 @@ function cmdName(){
 
 // The last step: the console commands for the features chosen, after flashing.
 function renderConfig(){
-  const {code, base, lineage, hw} = wanted();
-  const ready = release && code && hw && !$('out').querySelector('.neutral');
-  $('cfg').hidden = $('done').hidden = !ready;
+  const {code, base, lineage, hw, plain} = wanted();
+  const ready = release && (code || plain) && hw && !$('out').querySelector('.neutral');
+  $('done').hidden = !ready;
+  $('cfg').hidden = !ready || (plain && base === 'core');   // nothing to set
   if (!ready) return;
   const co = base === 'companion';
   $('cfg-co').hidden = !co;
@@ -763,11 +766,11 @@ function renderConfig(){
     lines.push(`set ${p}.pubkey ${ok ? key.toUpperCase() : t('cfg.key.placeholder')}`, `set ${p} on`);
   }
   if (obs || rc) lines.push('reboot');
-  $('cmds-h').textContent = t('cfg.cmds', {features: (obs ? LINEAGE_NAME[lineage] + ', ' : '') + t('res.' + code).toLowerCase()});
+  $('cmds-h').textContent = t('cfg.cmds', {features: (obs ? LINEAGE_NAME[lineage] + ', ' : '') + t('res.' + (plain ? 'base' : code)).toLowerCase()});
   $('cmds').textContent = lines.join('\n');
   const esc = s => s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const channel = '#test-' + (ar && $('lan').value ? countyScope($('lan').value) : esc(t('cfg.county.placeholder')));
-  $('done-text').innerHTML = t('done.congrats') + (ar ? t('done.ar', {channel}) : rc ? t('done.rc') : t('done.as'));
+  $('done-text').innerHTML = t('done.congrats') + (ar ? t('done.ar', {channel}) : rc ? t('done.rc') : as ? t('done.as') : t('done.base'));
 }
 
 function update(){

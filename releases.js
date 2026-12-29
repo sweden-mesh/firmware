@@ -14,10 +14,11 @@
 // code when the release has it, else the image of that base with the fewest features that holds
 // every ticked one; else the ticked code, so nothing is invented.
 {
-  const parts = globalThis.featuresOf = code => (code || '').match(/as|ar|rc/g) || [];
+  // 'base' (from lou-25) is the image with none of the three; the letters of its name are no features.
+  const parts = globalThis.featuresOf = code => code === 'base' ? [] : (code || '').match(/as|ar|rc/g) || [];
   globalThis.imageCode = (images, base, code) => {
-    if (!code) return code;
     const codes = (images || []).filter(i => i.base === base).map(i => i.features);
+    if (!code) return codes.includes('base') ? 'base' : code;
     if (codes.includes(code)) return code;
     const want = parts(code);
     const holding = codes.filter(c => want.every(p => parts(c).includes(p)))
@@ -109,8 +110,9 @@
     const code = inOrder(wish.f).join('');
     const choice = featureChoices(codes(own), codes(all), wish.f);
     // `code` is what is ticked (the commands follow it); `image` is the code of the file offered.
-    return {...out, base, lineage, lineages, code, ...choice, images: own,
-            image: choice.fits ? imageCode(own, base, code) : null};
+    const image = choice.fits ? imageCode(own, base, code) : null;
+    // `plain`: nothing is ticked, and there is a file with none of the three features.
+    return {...out, base, lineage, lineages, code, ...choice, images: own, image, plain: image === 'base'};
   };
 }
 
