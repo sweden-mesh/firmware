@@ -133,9 +133,9 @@
 // clears otadata, so the new image starts on a node once updated over Wi-Fi; a browser without Web
 // Serial is sent to one that has it. A file the page does not serve is written with another tool.
 {
-  globalThis.espUpdateSteps = ({t, hosted, serial, observer, flasher}) =>
+  globalThis.espUpdateSteps = ({t, hosted, serial, observer, base, flasher}) =>
     `<ol class="how"><li>${hosted ? t(serial ? 'how.esp.page' : 'how.esp.browser') : t('how.esp.file', {flasher})}</li>` +
-    `${observer ? `<li>${t('how.esp.ota')}</li>` : ''}</ol>`;
+    `${observer ? `<li>${t(base ? 'how.esp.ota.base' : 'how.esp.ota')}</li>` : ''}</ol>`;
   // The same by hand, folded. No --chip: esptool finds the chip itself. Every lou ESP32 table has otadata at 0xe000.
   globalThis.espToolPart = ({t, file}) =>
     `<details class="esptool"><summary>${t('how.esptool.h')}</summary><p>${t('how.esptool.1')}</p>` +

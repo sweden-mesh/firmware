@@ -39,6 +39,12 @@ for (const lang of ['sv', 'en']){
     assert.ok(!steps({}).includes('ota update'));
   });
 
+  test(`${lang}: the file without extras is reached by ota switch, never by ota update from a full one`, () => {
+    assert.ok(steps({observer: true, base: true}).includes('ota switch base'));
+    assert.ok(!steps({observer: true}).includes('ota switch'));
+    assert.ok(!steps({base: true}).includes('ota '), 'only an Observer updates over Wi-Fi');
+  });
+
   test(`${lang}: the esptool part is folded and holds both commands`, () => {
     const html = espToolPart({t, file: 'a-lou.bin'});
     assert.match(html, /^<details class="esptool"><summary>/);

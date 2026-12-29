@@ -59,7 +59,7 @@ globalThis.FAQ = {
     {
      "id": "hw-9",
      "q": "Can I have lou without auto-reply, remote control and auto-scope?",
-     "a": "Yes, from lou-25: untick all three on this page. The file, <code>base</code>, is MeshCore or the Observer with lou's corrections, battery protection and radio watchdog. On nRF52 boards it also protects the settings during a power cut, and the Observer file updates itself over Wi-Fi with signed updates. If you want one of the three later, flash the full file as an update: the settings stay. On an Observer with Wi-Fi you can type <code>ota switch full</code> instead (and <code>ota switch base</code> to go back); auto-reply and remote control are then off until you switch them on. After flashing, a feature you have not used before is off until you switch it on; one you have used comes back as you left it."
+     "a": "Yes, from lou-25: untick all three on this page. The file, <code>base</code>, is MeshCore or the Observer with lou's corrections and battery protection; MeshCore also gets lou's radio watchdog, the Observer has its own. On nRF52 boards it also protects the settings during a power cut, and the Observer file updates itself over Wi-Fi with signed updates. If you want one of the three later, flash a file that has it as an update: the settings stay. On an Observer with Wi-Fi you can type <code>ota switch full</code> instead (and <code>ota switch base</code> to go back); auto-reply and remote control are then off until you switch them on. After flashing, a feature you have not used before is off until you switch it on; one you have used comes back as you left it."
     },
     {
      "id": "hw-2",
@@ -656,7 +656,7 @@ globalThis.FAQ = {
     {
      "id": "hw-9",
      "q": "Kan jag få lou utan autosvar, fjärrstyrning och auto-scope?",
-     "a": "Ja, från lou-25: avmarkera alla tre på den här sidan. Filen, <code>base</code>, är MeshCore eller Observer med lou:s rättningar, batteriskydd och radiovakt. På kort med nRF52 skyddar den också inställningarna vid strömavbrott, och Observer-filen uppdaterar sig själv över wifi med signerade uppdateringar. Vill du ha någon av de tre senare flashar du den fullständiga filen som en uppdatering: inställningarna blir kvar. På en Observer med wifi kan du i stället skriva <code>ota switch full</code> (och <code>ota switch base</code> för att gå tillbaka); autosvar och fjärrstyrning är då avstängda tills du slår på dem. Efter flashning är en funktion du inte har använt förut avstängd tills du slår på den; en du har använt kommer tillbaka som du lämnade den."
+     "a": "Ja, från lou-25: avmarkera alla tre på den här sidan. Filen, <code>base</code>, är MeshCore eller Observer med lou:s rättningar och batteriskydd; MeshCore får också lou:s radiovakt, Observer har en egen. På kort med nRF52 skyddar den också inställningarna vid strömavbrott, och Observer-filen uppdaterar sig själv över wifi med signerade uppdateringar. Vill du ha någon av de tre senare flashar du en fil som har den som en uppdatering: inställningarna blir kvar. På en Observer med wifi kan du i stället skriva <code>ota switch full</code> (och <code>ota switch base</code> för att gå tillbaka); autosvar och fjärrstyrning är då avstängda tills du slår på dem. Efter flashning är en funktion du inte har använt förut avstängd tills du slår på den; en du har använt kommer tillbaka som du lämnade den."
     },
     {
      "id": "hw-2",
