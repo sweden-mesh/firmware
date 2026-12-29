@@ -205,11 +205,15 @@ class Site(unittest.TestCase):
         lines = [l.strip().removeprefix("run: ") for l in
                  (Path(__file__).parent.parent / ".github/workflows/deploy.yml").read_text().splitlines()]
         end = ' index.json "${{ steps.release.outputs.tag }}" _site'
-        upload = next(n for n, l in enumerate(lines) if l.startswith("aws s3 cp _site/fw/hosted.json"))
-        self.assertLess(lines.index("python3 tools/host_images.py --fits" + end), upload)
+        first, upload = (next(n for n, l in enumerate(lines) if l.startswith("aws s3 " + start))
+                         for start in ("sync _site/fw/", "cp _site/fw/hosted.json"))
+        self.assertLess(lines.index("python3 tools/host_images.py --fits" + end), first)
         once = lines.index("python3 tools/host_images.py --once" + end)
         self.assertLess(upload, once)
         self.assertLess(once, next(n for n, l in enumerate(lines) if "upload-pages-artifact@" in l))
+        # Only GitHub's own deploy step may fail and be tried again.
+        self.assertEqual([lines[n - 1] for n, l in enumerate(lines) if l.startswith("continue-on-error")],
+                         ["uses: actions/deploy-pages@v4"])
 
 
 if __name__ == "__main__":

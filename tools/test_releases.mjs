@@ -150,17 +150,23 @@ test('an ESP32 program is cut out of its merged file, every other image is a fil
 });
 
 test('the page asks for no file that the deploy takes away, and the flash button uses servedIn', () => {
-  // the same rule twice: tools/host_images.py twice() and servedIn(). Here on every image of the fixture.
-  const gone = new Set(JSON.parse(execFileSync('python3', ['-c',
-    'import json, sys; sys.path.insert(0, sys.argv[1]); from host_images import twice; ' +
-    'print(json.dumps([p for p, _ in twice(json.load(open(sys.argv[2])), sys.argv[3])]))',
-    fileURLToPath(new URL('.', import.meta.url)), fileURLToPath(new URL('fixtures/index-lineages.json', import.meta.url)), lou24.tag],
-    {encoding: 'utf8'})));
-  assert.ok(gone.size >= 3);
-  for (const img of lou24.images.filter(i => hostedUrl(lou24, i))){
-    const {url, from} = servedIn(lou24, img);
-    assert.ok(!gone.has(url), url);
-    assert.equal(from > 0, gone.has(img.path), img.file);
+  // The same rule twice: twice() in tools/host_images.py and servedIn(). Here on every hosted image of the
+  // fixture, and of lou-24 in the real index, which has the companions too.
+  const here = p => fileURLToPath(new URL(p, import.meta.url));
+  for (const file of ['fixtures/index-lineages.json', '../index.json']){
+    const release = JSON.parse(readFileSync(here(file), 'utf8')).releases.find(r => r.tag === lou24.tag);
+    const gone = new Set(JSON.parse(execFileSync('python3', ['-c',
+      'import json, sys; sys.path.insert(0, sys.argv[1]); from host_images import twice; ' +
+      'print(json.dumps([p for p, _ in twice(json.load(open(sys.argv[2])), sys.argv[3])]))',
+      here('.'), here(file), lou24.tag], {encoding: 'utf8'})));
+    assert.ok(gone.size >= 3);
+    for (const img of release.images.filter(i => hostedUrl(release, i))){
+      const {url, from} = servedIn(release, img);
+      assert.ok(!gone.has(url), url);
+      assert.equal(from > 0, gone.has(hostedUrl(release, img)), img.file);
+    }
+    if (file === '../index.json')
+      assert.ok([...gone].some(p => p.includes('companion')), 'companions are in the real index');
   }
-  assert.match(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /img, \.\.\.servedIn\(release, img\), t,/);
+  assert.match(readFileSync(here('../index.html'), 'utf8'), /img, \.\.\.servedIn\(release, img\), t,/);
 });
